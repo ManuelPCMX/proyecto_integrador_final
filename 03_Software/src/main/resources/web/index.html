@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bear · Sistema de cafetería</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- ======================= INICIO DE SESIÓN ======================= -->
+  <main id="vista-acceso" class="acceso" hidden>
+    <form id="form-acceso" class="tarjeta acceso-tarjeta" novalidate>
+      <img src="/logo-the-bear.jpg" alt="Logo de The Bear Coffee Shop" class="acceso-logo">
+      <h1>Sistema de cafetería</h1>
+      <p class="sutil">Inicie sesión con su usuario del personal.</p>
+      <label for="acceso-usuario">Usuario</label>
+      <input id="acceso-usuario" name="usuario" autocomplete="username" maxlength="60" required>
+      <label for="acceso-contrasena">Contraseña</label>
+      <input id="acceso-contrasena" name="contrasena" type="password" autocomplete="current-password" maxlength="128" required>
+      <p id="acceso-error" class="mensaje error" role="alert" hidden></p>
+      <button type="submit" class="boton primario">Iniciar sesión</button>
+    </form>
+  </main>
+
+  <!-- ======================= APLICACIÓN ======================= -->
+  <div id="vista-app" hidden>
+    <header class="cabecera">
+      <img src="/logo-the-bear.jpg" alt="" class="cabecera-logo">
+      <div class="cabecera-titulo">The Bear<small>Sistema de cafetería</small></div>
+      <nav class="pestanas" aria-label="Secciones">
+        <button class="pestana activa" data-seccion="caja">Caja</button>
+        <button class="pestana" data-seccion="pedidos">Pedidos <span id="contador-activos" class="insignia" hidden></span></button>
+        <button class="pestana" data-seccion="clientes">Clientes</button>
+        <button class="pestana" data-seccion="reportes" id="pestana-reportes" hidden>Reportes</button>
+      </nav>
+      <div class="usuario">
+        <span id="usuario-nombre"></span>
+        <button id="boton-salir" class="boton enlace">Salir</button>
+      </div>
+    </header>
+
+    <!-- -------- CAJA -------- -->
+    <section id="seccion-caja" class="seccion caja">
+      <div class="menu">
+        <h2>Menú</h2>
+        <h3>Bebidas</h3>
+        <div id="menu-bebidas" class="rejilla"></div>
+        <h3>Alimentos</h3>
+        <div id="menu-alimentos" class="rejilla"></div>
+      </div>
+      <aside class="tarjeta ticket" aria-label="Pedido actual">
+        <h2>Pedido actual</h2>
+        <ul id="ticket-lineas" class="ticket-lineas"></ul>
+        <p id="ticket-vacio" class="sutil">Toque un producto del menú para agregarlo.</p>
+        <label for="ticket-cliente">Cliente de lealtad (opcional)</label>
+        <div class="fila">
+          <input id="ticket-cliente" placeholder="C-0001 o correo" maxlength="120">
+          <button id="boton-verificar" class="boton">Verificar</button>
+        </div>
+        <p id="ticket-cliente-info" class="mensaje" hidden></p>
+        <label class="casilla"><input type="checkbox" id="ticket-llevar"> Para llevar</label>
+        <div class="totales">
+          <span>Subtotal estimado</span><strong id="ticket-subtotal">$0.00</strong>
+        </div>
+        <p class="sutil pequeno">El descuento de lealtad se aplica al registrar.</p>
+        <p id="ticket-error" class="mensaje error" role="alert" hidden></p>
+        <button id="boton-cobrar" class="boton primario ancho" disabled>Registrar pedido</button>
+        <button id="boton-vaciar" class="boton enlace ancho">Vaciar</button>
+      </aside>
+    </section>
+
+    <!-- -------- PEDIDOS -------- -->
+    <section id="seccion-pedidos" class="seccion" hidden>
+      <div class="encabezado-seccion">
+        <h2>Pedidos de hoy</h2>
+        <span class="sutil pequeno">Se actualiza cada 5 segundos</span>
+      </div>
+      <div id="avisos" class="avisos" aria-live="polite"></div>
+      <div class="tablero">
+        <div class="columna"><h3>Recibidos</h3><div id="col-RECIBIDO"></div></div>
+        <div class="columna"><h3>En preparación</h3><div id="col-EN_PREPARACION"></div></div>
+        <div class="columna"><h3>Listos</h3><div id="col-LISTO"></div></div>
+        <div class="columna cerrados"><h3>Entregados y cancelados</h3><div id="col-CERRADOS"></div></div>
+      </div>
+    </section>
+
+    <!-- -------- CLIENTES -------- -->
+    <section id="seccion-clientes" class="seccion dos-columnas" hidden>
+      <form id="form-cliente" class="tarjeta" novalidate>
+        <h2>Registrar cliente de lealtad</h2>
+        <label for="cli-nombre">Nombre completo</label>
+        <input id="cli-nombre" maxlength="60" required>
+        <label for="cli-correo">Correo</label>
+        <input id="cli-correo" type="email" maxlength="120" required>
+        <label for="cli-telefono">Teléfono</label>
+        <input id="cli-telefono" maxlength="20" required>
+        <label for="cli-contrasena">Contraseña para la app (8+ caracteres, letras y números)</label>
+        <input id="cli-contrasena" type="password" maxlength="64" autocomplete="new-password" required>
+        <p id="cli-mensaje" class="mensaje" role="alert" hidden></p>
+        <button class="boton primario" type="submit">Registrar</button>
+      </form>
+      <div class="tarjeta">
+        <h2>Consultar cliente</h2>
+        <form id="form-buscar" class="fila" novalidate>
+          <input id="buscar-cliente" placeholder="C-0001 o correo" maxlength="120" aria-label="Id o correo del cliente">
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <p id="buscar-error" class="mensaje error" role="alert" hidden></p>
+        <div id="perfil" class="perfil" hidden>
+          <div class="perfil-nivel" id="perfil-nivel"></div>
+          <h3 id="perfil-nombre"></h3>
+          <p id="perfil-datos" class="sutil"></p>
+          <div class="kpis">
+            <div><strong id="perfil-puntos"></strong><span>puntos</span></div>
+            <div><strong id="perfil-descuento"></strong><span>descuento</span></div>
+            <div><strong id="perfil-faltan"></strong><span>para el siguiente nivel</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------- REPORTES -------- -->
+    <section id="seccion-reportes" class="seccion" hidden>
+      <div class="encabezado-seccion">
+        <h2>Reporte de ventas de hoy</h2>
+        <button id="boton-reporte" class="boton primario">Actualizar reporte</button>
+      </div>
+      <p id="reporte-error" class="mensaje error" role="alert" hidden></p>
+      <div id="reporte" hidden>
+        <div class="kpis grandes">
+          <div><strong id="rep-ventas"></strong><span>ventas</span></div>
+          <div><strong id="rep-entregados"></strong><span>pedidos entregados</span></div>
+          <div><strong id="rep-promedio"></strong><span>ticket promedio</span></div>
+          <div><strong id="rep-iva"></strong><span>IVA incluido</span></div>
+        </div>
+        <div class="dos-columnas">
+          <div class="tarjeta"><h3>Más vendidos</h3><ol id="rep-top"></ol></div>
+          <div class="tarjeta"><h3>Otros pedidos</h3>
+            <p><strong id="rep-curso"></strong> en curso · <strong id="rep-cancelados"></strong> cancelados</p>
+            <p class="sutil pequeno" id="rep-dia"></p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- -------- PERSONALIZAR PRODUCTO -------- -->
+  <dialog id="dialogo-producto" aria-labelledby="dialogo-titulo">
+    <form method="dialog" id="form-producto">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-precio" class="sutil"></p>
+      <label for="dialogo-cantidad">Cantidad</label>
+      <input id="dialogo-cantidad" type="number" min="1" max="10" value="1">
+      <fieldset id="dialogo-extras">
+        <legend>Extras (máximo 3)</legend>
+        <div id="dialogo-lista-extras"></div>
+      </fieldset>
+      <p id="dialogo-total" class="dialogo-total"></p>
+      <div class="fila derecha">
+        <button value="cancelar" class="boton enlace" formnovalidate>Cancelar</button>
+        <button value="agregar" class="boton primario" id="dialogo-agregar">Agregar al pedido</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- -------- CONFIRMACIÓN -------- -->
+  <dialog id="dialogo-ticket" aria-labelledby="ticket-titulo">
+    <form method="dialog">
+      <h2 id="ticket-titulo">Pedido registrado</h2>
+      <div id="ticket-confirmado"></div>
+      <div class="fila derecha"><button class="boton primario">Aceptar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,18 @@
+THE BEAR · SISTEMA DE CAFETERÍA — PAQUETE DE INSTALACIÓN
+=========================================================
+
+Requisito: Java 17 o superior (java -version).
+
+1. Descomprima este paquete en una carpeta.
+2. (Opcional) Ajuste config/aplicacion.properties (puerto, carpeta de datos...).
+3. Inicie:
+     Windows:          doble clic en iniciar.bat
+     Linux / macOS:    ./iniciar.sh
+4. Abra en el navegador: http://127.0.0.1:8080/
+
+La primera vez se crea la carpeta "datos" con el menú y datos ficticios de prueba.
+Usuarios de demostración (cámbielos antes de un uso real; ver el Manual de Usuario):
+  barista: ana.barista   gerente: marta.gerente
+
+Respaldo:     ./respaldar.sh            (crea respaldos/datos-FECHA.tar.gz)
+Restauración: ./restaurar.sh respaldos/datos-FECHA.tar.gz
