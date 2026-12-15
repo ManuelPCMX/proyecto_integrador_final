@@ -1,0 +1,222 @@
+# Pipeline CI/CD de The Bear · Sistema de cafetería
+# Etapas: construcción → pruebas → calidad y seguridad → empaquetado → liberación (solo etiquetas v*)
+#         → despliegue al entorno de pruebas → operación (verificación de la versión liberada).
+# Reversión: ejecutar manualmente con "accion = revertir" y la versión anterior (ver Plan_de_Rollback.pdf).
+name: CI/CD
+
+on:
+  push:
+    branches: [main, "feature/**", "fix/**", "refactor/**", "demo/**"]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "desplegar = volver a desplegar la última versión; revertir = desplegar una versión anterior"
+        type: choice
+        options: [desplegar, revertir]
+        default: revertir
+      version:
+        description: "Etiqueta de la versión a desplegar (por ejemplo v1.0.0)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: 03_Software
+    shell: bash
+
+env:
+  JAVA_VERSION: "17"
+
+jobs:
+  # --------------------------------------------------------------------- CONSTRUCCIÓN
+  construccion:
+    name: 1 · Construcción
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Compilar código y pruebas (-Xlint:all -Werror)
+        run: ./scripts/compilar.sh
+      - name: Guardar clases compiladas
+        uses: actions/upload-artifact@v4
+        with: { name: clases, path: 03_Software/build, retention-days: 5 }
+
+  # --------------------------------------------------------------------- PRUEBAS
+  pruebas:
+    name: 2 · Pruebas automatizadas
+    needs: construccion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Compilar
+        run: ./scripts/compilar.sh
+      - name: Ejecutar pruebas JUnit (unitarias, integración, seguridad, rendimiento)
+        run: ./scripts/probar.sh
+      - name: Resumen de pruebas
+        if: always()
+        run: |
+          echo "### Pruebas JUnit" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^(OK|Tests run|FAILURES)|\[RNF\]" build/reportes/pruebas.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: reporte-pruebas, path: 03_Software/build/reportes/pruebas.txt, retention-days: 30 }
+
+  # --------------------------------------------------------------------- CALIDAD Y SEGURIDAD
+  calidad:
+    name: 3 · Calidad y seguridad
+    needs: construccion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Controles estáticos (Javadoc, secretos, arquitectura, XSS, tamaño, dependencias)
+        run: ./scripts/calidad.sh
+      - name: Resumen de calidad
+        if: always()
+        run: |
+          echo "### Calidad y seguridad" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' build/reportes/calidad.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publicar informe de calidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: informe-calidad, path: 03_Software/build/reportes, retention-days: 30 }
+
+  revision-dependencias:
+    name: 3b · Revisión de dependencias (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with: { fail-on-severity: high }
+
+  # --------------------------------------------------------------------- EMPAQUETADO
+  empaquetado:
+    name: 4 · Empaquetado
+    needs: [pruebas, calidad]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Compilar y empaquetar (JAR + ZIP instalable + SHA256)
+        run: ./scripts/compilar.sh && ./scripts/empaquetar.sh
+      - name: Prueba de humo del JAR empaquetado
+        run: ./scripts/prueba-humo.sh
+      - name: Guardar artefacto liberable
+        uses: actions/upload-artifact@v4
+        with:
+          name: thebear-cafeteria-${{ github.sha }}
+          path: |
+            03_Software/build/dist/*.jar
+            03_Software/build/dist/*.zip
+            03_Software/build/dist/SHA256SUMS.txt
+          retention-days: 30
+
+  # --------------------------------------------------------------------- LIBERACIÓN (solo etiquetas v*)
+  liberacion:
+    name: 5 · Liberación (release)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: empaquetado
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "thebear-cafeteria-${{ github.sha }}", path: dist }
+      - name: Verificar que la etiqueta coincide con la versión del código
+        run: |
+          VERSION_CODIGO=$(grep -o 'VERSION = "[^"]*"' src/main/java/com/thebear/cafeteria/config/Configuracion.java | cut -d'"' -f2)
+          test "v$VERSION_CODIGO" = "${GITHUB_REF_NAME}" || { echo "La etiqueta ${GITHUB_REF_NAME} no coincide con la versión $VERSION_CODIGO"; exit 1; }
+      - name: Crear la release de GitHub con los artefactos
+        env: { GH_TOKEN: "${{ github.token }}" }
+        working-directory: .
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "The Bear · Sistema de cafetería $GITHUB_REF_NAME" \
+            --notes-file 02_Gestion_CI_CD/Registro_de_Cambios/CHANGELOG.md \
+            --verify-tag
+
+  # --------------------------------------------------------------------- DESPLIEGUE AL ENTORNO DE PRUEBAS
+  despliegue:
+    name: 6 · Despliegue al entorno de pruebas
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: liberacion
+    runs-on: ubuntu-latest
+    environment: { name: pruebas }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Descargar el artefacto publicado en la release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download "$GITHUB_REF_NAME" --pattern "*.zip" --pattern "SHA256SUMS.txt" --dir build/despliegue
+      - name: Verificar integridad (SHA-256)
+        run: cd build/despliegue && grep '\.zip$' SHA256SUMS.txt | sha256sum -c -
+      - name: Instalar desde el ZIP y verificar
+        run: |
+          cd build/despliegue && unzip -q thebear-cafeteria-*.zip
+          ../../scripts/prueba-humo.sh "$(ls thebear-cafeteria-*/thebear-cafeteria-*.jar)" 18081
+
+  # --------------------------------------------------------------------- OPERACIÓN
+  operacion:
+    name: 7 · Operación (verificación de la versión liberada)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: despliegue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Comprobar el funcionamiento de la versión publicada
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern "*.jar" --dir build/operacion
+          ./scripts/prueba-humo.sh "$(ls build/operacion/*.jar)" 18082 | tee build/operacion/verificacion.txt
+          echo "### Versión $GITHUB_REF_NAME en operación" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' build/operacion/verificacion.txt >> "$GITHUB_STEP_SUMMARY"
+
+  # --------------------------------------------------------------------- REVERSIÓN (manual)
+  reversion:
+    name: Despliegue manual / reversión (rollback)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: { name: pruebas }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
+      - name: Elegir la versión
+        id: version
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ]; then VERSION=$(gh release list --limit 1 --json tagName --jq '.[0].tagName'); fi
+          echo "Acción: ${{ inputs.accion }} · versión: $VERSION"
+          echo "valor=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Descargar, verificar e instalar la versión elegida
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "${{ steps.version.outputs.valor }}" --pattern "*.zip" --pattern "SHA256SUMS.txt" --dir build/reversion
+          cd build/reversion && grep '\.zip$' SHA256SUMS.txt | sha256sum -c - && unzip -q thebear-cafeteria-*.zip
+          ../../scripts/prueba-humo.sh "$(ls thebear-cafeteria-*/thebear-cafeteria-*.jar)" 18083 | tee verificacion.txt
+          echo "### ${{ inputs.accion }}: ${{ steps.version.outputs.valor }} desplegada en el entorno de pruebas" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' verificacion.txt >> "$GITHUB_STEP_SUMMARY"

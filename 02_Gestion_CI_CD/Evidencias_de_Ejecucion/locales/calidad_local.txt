@@ -1,0 +1,6 @@
+[OK]   Javadoc sin advertencias
+[OK]   Sin secretos detectados
+[OK]   El dominio no depende de web, aplicación ni persistencia
+[OK]   Interfaz sin innerHTML, eval ni scripts en línea
+[OK]   Todas las clases tienen 500 líneas o menos
+[OK]   Sin dependencias externas en tiempo de ejecución
