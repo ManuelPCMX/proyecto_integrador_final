@@ -1,0 +1,9 @@
+# Revisión mensual de versiones de las acciones de GitHub y de JUnit (tarea de mantenimiento M-03)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+  - package-ecosystem: maven
+    directory: "/03_Software"
+    schedule: { interval: monthly }

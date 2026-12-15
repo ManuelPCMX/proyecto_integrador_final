@@ -124,7 +124,7 @@ REQUISITOS_NO_FUNCIONALES = [
      "scripts/calidad.sh (dependencias); pipeline etapa 6"),
     ("RNF-10", "Usabilidad", "Fácil de aprender para personal nuevo.",
      "Una persona nueva registra su primer pedido en ≤ 3 min sin ayuda; todos los campos con etiqueta", ORIGEN_PERSONA + " Ana", "Should",
-     "Prueba con usuario CP-18 (✍ la realiza el estudiante)"),
+     "Prueba con usuario CP-21 (✍ la realiza el estudiante)"),
     ("RNF-11", "Fiabilidad", "Sin pérdida de datos.",
      "Escritura atómica; respaldo y restauración verificados; un archivo dañado no detiene el sistema sin mensaje", ORIGEN_RIESGO, "Must",
      "PersistenciaTest.escrituraSeguraYArchivoDanado; Plan de respaldo"),
@@ -147,12 +147,15 @@ CASOS_DE_PRUEBA = [
     ("CP-11", "RF-06", "Reglas de cancelación por API", "Sesión de barista", "Cancelar en RECIBIDO; cancelar un pedido LISTO", "200 y luego 409 con mensaje", "Integración", "ApiIntegracionTest.reglasDeCancelacion"),
     ("CP-12", "RF-04…RF-07, RF-10", "Flujo completo de pedido con cliente ORO", "Sesión de barista", "Registrar, avanzar hasta ENTREGADO, consultar avisos y perfil", "Aviso de listo, 18 puntos sumados", "Integración (extremo a extremo de API)", "ApiIntegracionTest.flujoCompletoDePedido"),
     ("CP-13", "RF-07", "Aviso solo al estar listo", "—", "Cambiar a EN_PREPARACION, LISTO y ENTREGADO", "Un solo aviso (LISTO)", "Unitaria", "ReportesYObservadoresTest.pantallaAvisaSoloAlEstarListo"),
-    ("CP-14", "RF-08 / RNF-05", "Registro de cliente sin datos sensibles", "Sesión de barista", "POST /api/clientes válido, repetido e inválido", "201 sin hash ni teléfono; 409; 400", "Integración", "ApiIntegracionTest.registroDeClienteSinDatosSensibles"),
+    ("CP-14", "RF-08 / RF-09 / RNF-05", "Registro de cliente sin datos sensibles", "Sesión de barista", "POST /api/clientes válido, repetido e inválido", "201 sin hash ni teléfono; 409; 400", "Integración", "ApiIntegracionTest.registroDeClienteSinDatosSensibles"),
     ("CP-15", "RF-11", "Reporte protegido por rol", "Sesiones de barista y gerente", "GET /api/reportes/ventas-hoy con cada rol", "403 barista; 200 gerente con totales de lo entregado", "Integración", "ApiIntegracionTest.reportesSoloParaGerencia"),
     ("CP-16", "RF-12 / RNF-11", "Persistencia y archivo dañado", "Carpeta temporal", "Guardar, recrear repositorios; dañar un JSON", "Datos recuperados; error claro sin perder el archivo", "Integración", "PersistenciaTest.pedidosSobrevivenAlReinicio; escrituraSeguraYArchivoDanado"),
     ("CP-17", "RNF-03 / RNF-04", "Bloqueo y expiración de sesión", "Reloj ajustable", "5 fallos; esperar 5 min; 30 min sin actividad", "429 y desbloqueo; sesión expirada", "Unitaria (reloj simulado)", "SeguridadTest.bloqueaTrasCincoFallos; sesionesExpiranPorInactividad"),
     ("CP-18", "RNF-01 / RNF-06", "Rendimiento", "Servidor recién iniciado", "Medir arranque y 100 GET /api/menu", "Arranque < 3 s; p95 < 200 ms", "Rendimiento", "RendimientoTest.arranqueYTiempoDeRespuesta"),
     ("CP-19", "RNF-07", "Cabeceras y lista blanca", "Servidor iniciado", "GET / y /api/menu; pedir /../pom.xml", "Cabeceras presentes; 404", "Seguridad", "ApiIntegracionTest.cabecerasYArchivosEstaticos"),
+    ("CP-23", "RF-13", "Salud y versión sin sesión", "Servidor iniciado", "GET /api/salud y /api/version sin cookie", "200 con estado OK y versión 1.0.0", "Integración", "ApiIntegracionTest.saludYVersion"),
+    ("CP-24", "RNF-02", "Hash de contraseñas PBKDF2", "—", "Calcular hash dos veces de la misma contraseña y verificar correcta e incorrecta", "Formato pbkdf2$310000$…, sales distintas, verificación correcta", "Unitaria (seguridad)", "LealtadTest.hashDeContrasenas"),
+    ("CP-25", "RNF-08 / RNF-09", "Controles de calidad interna y portabilidad", "Código fuente", "Ejecutar scripts/calidad.sh", "6/6 controles OK: Javadoc, secretos, arquitectura, XSS, tamaño, dependencias", "Análisis estático", "scripts/calidad.sh"),
     ("CP-20", "RF-01…RF-11", "Recorrido de la interfaz web (sistema)", "Datos semilla, navegador", "Recorrer las 12 pantallas del manual: sesión, caja, extras, pedido, tablero, clientes, reporte",
      "Cada pantalla responde como indica el manual; sin errores de consola salvo 401/400 esperados", "Sistema (navegador automatizado)", "herramientas/capturar-pantallas.py"),
     ("CP-21", "RNF-10", "Usabilidad con una persona nueva", "Una persona que no conoce el sistema", "Pedirle registrar un latte con avena para llevar, sin ayuda, cronometrando",
@@ -164,6 +167,7 @@ CASOS_DE_PRUEBA = [
 _E = EJECUCION_LOCAL
 RESULTADOS = {cp[0]: ("Pasó", _E["fecha"], _E["reporte"]) for cp in CASOS_DE_PRUEBA if cp[7] != "Manual"}
 RESULTADOS["CP-18"] = ("Pasó", _E["fecha"], f"{_E['reporte']} (arranque {_E['arranque_ms']} ms; p95 {_E['p95_ms']} ms)")
+RESULTADOS["CP-25"] = ("Pasó", _E["fecha"], "02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/calidad_local.txt")
 RESULTADOS["CP-20"] = ("Pasó", _E["fecha"], "01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/*.png (12 capturas)")
 RESULTADOS["CP-21"] = ("No ejecutado", "✍", "✍ La realiza el estudiante con una persona real")
 RESULTADOS["CP-22"] = ("Pasó", _E["fecha"], "02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/simulacro_respaldo_y_reversion.txt")

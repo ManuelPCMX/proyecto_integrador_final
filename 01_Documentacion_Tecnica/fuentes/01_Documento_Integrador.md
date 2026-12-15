@@ -1,0 +1,152 @@
+{{portada:Documento integrador|Proyecto integrador de Ingeniería de Software}}
+
+# Documento integrador
+
+<div class="toc" markdown="1">
+[TOC]
+</div>
+
+## 1. Resumen
+The Bear es una aplicación web local en Java para una cafetería ficticia. Integra:
+- registro de pedidos con extras;
+- tablero de preparación;
+- programa de lealtad con niveles y puntos;
+- reporte de ventas del día para la gerente.
+
+El producto reúne en un solo sistema los patrones trabajados durante la materia: Builder, Decorator, Facade, Proxy y DTO. Agrega State, Observer y Repository.
+
+El proyecto cubre el ciclo completo:
+- requisitos con criterios de aceptación medibles;
+- diseño en UML;
+- construcción sin dependencias de ejecución;
+- 52 pruebas automatizadas;
+- pipeline de CI/CD en GitHub Actions con liberación, despliegue al entorno de pruebas y reversión;
+- documentos de liberación y mantenimiento.
+
+## 2. Introducción y problema
+La operación en papel causa errores de cobro de extras, pedidos fuera de orden y falta de información de ventas
+(*Visión y alcance*, §1). El objetivo es un sistema que la propia cafetería pueda instalar en su equipo de caja
+sin internet ni licencias, con calidad verificable.
+
+## 3. Objetivos
+
+| Objetivo | Indicador | Resultado (15/12/2026) |
+|---|---|---|
+| Producto funcional y reproducible | Compila desde cero con scripts; paquete ZIP instalable | Logrado |
+| Requisitos verificados | % de requisitos cubiertos por una prueba que pasó | 23 de 24 (95.8 %); RNF-10 pendiente con usuario |
+| Calidad interna | Advertencias de compilación y Javadoc; regla de capas | 0 advertencias; regla cumplida |
+| Rendimiento | p95 de /api/menu < 200 ms; arranque < 3 s | 49 ms; 3 ms (equipo de desarrollo) |
+| CI/CD | Pipeline con 7 etapas + reversión | Configurado y probado localmente; ejecución en GitHub ✍ |
+
+## 4. Metodología
+- Proceso iterativo e incremental inspirado en Scrum, con un backlog priorizado (MoSCoW) y dos iteraciones.
+- Flujo de trabajo *GitHub Flow*: ramas, PR con revisión y checks obligatorios.
+
+Ver *02_Vision_y_Planeacion/Plan_del_Proyecto.pdf*.
+
+## 5. Ingeniería de requisitos
+- **Elicitación:** análisis documental de los casos de uso CU-04 a CU-17 de la materia y personas **simuladas**, declaradas como tales. No se inventaron entrevistas; el cuestionario para un usuario real se incluye como anexo.
+- **Especificación:** 13 requisitos funcionales y 11 no funcionales medibles, con ID, origen, prioridad, criterio de aceptación y estado (*SRS.pdf*), y 11 casos de uso (*Casos_de_Uso.pdf*).
+- **Validación:** lista de verificación, prototipo y casos de prueba. La validación con usuario queda pendiente y se registra como riesgo R-05.
+
+## 6. Diseño
+- Monolito modular en capas: un servidor HTTP del JDK, una SPA sin bibliotecas y persistencia en JSON con escritura atómica.
+- Ocho decisiones registradas con alternativas y justificación (*SDD.pdf*).
+- Diagramas: los 9 UML solicitados, arquitectura, modelos conceptual, lógico y físico, diccionario de datos y prototipos. Todos con fuente editable y catálogo (*Catalogo_de_Diagramas.pdf*).
+- Diseño de seguridad con STRIDE y OWASP ASVS.
+
+## 7. Patrones y calidad interna
+Análisis de acoplamiento y cohesión de tres componentes con métricas Ce/Ca/I:
+- CafeteriaFachada: acoplamiento alto, aceptado por diseño, con una mejora propuesta.
+- Pedido: estable.
+- AlmacenJson: el más estable.
+
+Refactorización significativa al patrón State:
+- las reglas de estado pasaron de 4 lugares a 1;
+- se hizo con regresión protegida por pruebas en una rama propia;
+- el *antes/después* está en el historial de Git.
+
+Ver *Patrones_y_Calidad_Interna.pdf*.
+
+## 8. Construcción, pruebas y calidad
+- Java 17, compilado con `-Xlint:all -Werror` y Javadoc sin advertencias.
+- 52 pruebas JUnit: unitarias, integración con el servidor real, seguridad con reloj simulado y rendimiento.
+- 25 casos de prueba trazados a requisitos en *Registro_de_Calidad.xlsx*, que tiene 11 hojas e indicadores calculados con fórmulas.
+
+Resultados reales:
+- 24 casos ejecutados y aprobados.
+- 1 caso no ejecutado: CP-21, que requiere una persona real.
+- 4 defectos registrados y corregidos, entre ellos un fallo controlado que demuestra que el pipeline bloquea la liberación.
+
+## 9. CI/CD, liberación y mantenimiento
+- El pipeline `.github/workflows/ci-cd.yml` tiene estas etapas:
+  - construcción, pruebas y calidad/seguridad;
+  - revisión de dependencias en los PR;
+  - empaquetado con SHA-256 y prueba de humo;
+  - liberación con etiqueta, despliegue al entorno `pruebas` y operación;
+  - reversión manual.
+- Los mismos scripts se ejecutaron localmente y sus registros están en `02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/`.
+- Se ejecutó un simulacro real de respaldo, reversión y restauración.
+- Las ejecuciones en GitHub se generan siguiendo la *Guía de evidencias*.
+- Plan de despliegue, rollback, registro de liberación, acta de aceptación, defectos conocidos, plan de mantenimiento y hoja de ruta en *06_Mantenimiento*.
+
+## 10. Declaración de uso de inteligencia artificial
+Se usó un asistente de IA (Claude, de Anthropic) como apoyo para:
+- generar borradores de código, pruebas, scripts, diagramas y documentos;
+- ejecutar localmente las pruebas y los simulacros cuyos registros se incluyen.
+
+**Lo que no se hizo con IA:**
+- no se inventaron entrevistas, resultados, commits de terceros ni contribuciones;
+- lo que depende de personas o de GitHub está marcado con ✍ y queda a cargo del estudiante.
+
+**Verificación del estudiante:** ✍ Describe en tus palabras qué revisaste y entendiste. Por ejemplo:
+- leíste el código de los patrones;
+- volviste a ejecutar `probar.sh` en tu equipo;
+- revisaste los requisitos;
+- corregiste algo.
+
+Explica también qué cambiaste respecto a lo propuesto.
+
+## 11. Conclusiones individuales (✍ las escribe el estudiante)
+
+<div class="pendiente" markdown="1">
+Escribe 1 a 2 párrafos por punto, con tus palabras y tu experiencia real:
+
+1. ¿Qué aprendiste sobre trazabilidad entre requisitos, diseño, código y pruebas?
+2. ¿Qué te enseñó la refactorización al patrón State sobre calidad interna?
+3. ¿Qué pasó cuando el pipeline bloqueó la liberación (paso 4 de la guía) y cómo lo corregiste?
+4. ¿Qué te dijo el usuario real en la validación y qué cambiarías?
+5. ¿Qué harías diferente en el siguiente proyecto? (lecciones aprendidas / retrospectiva)
+</div>
+
+## 12. Referencias
+
+Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2nd ed.). Addison-Wesley.
+
+Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
+
+GitHub. (s. f.). *GitHub Actions documentation*. Recuperado el 15 de diciembre de 2026, de https://docs.github.com/actions
+
+Humble, J., & Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
+
+IEEE. (2009). *IEEE standard for information technology—Systems design—Software design descriptions* (IEEE Std 1016-2009). https://doi.org/10.1109/IEEESTD.2009.5167255
+
+ISO/IEC/IEEE. (2018). *Systems and software engineering—Life cycle processes—Requirements engineering* (ISO/IEC/IEEE 29148:2018).
+
+Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025). *Diario Oficial de la Federación*, 20 de marzo de 2025. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+
+Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+OWASP Foundation. (2019). *Application Security Verification Standard 4.0*. https://owasp.org/www-project-application-security-verification-standard/
+
+OWASP Foundation. (2021). *OWASP Top 10:2021*. https://owasp.org/Top10/
+
+OWASP Foundation. (s. f.). *Password storage cheat sheet*. Recuperado el 15 de diciembre de 2026, de https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+
+Preston-Werner, T. (s. f.). *Semantic versioning 2.0.0*. https://semver.org/
+
+Pressman, R. S., & Maxim, B. R. (2020). *Software engineering: A practitioner's approach* (9th ed.). McGraw-Hill Education.
+
+Schwaber, K., & Sutherland, J. (2020). *The Scrum guide*. https://scrumguides.org/
+
+Sommerville, I. (2016). *Software engineering* (10th ed.). Pearson.

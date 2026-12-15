@@ -30,12 +30,28 @@ def portada(titulo, subtitulo):
 <p>Grupo: ✍ ______ · Docente: ✍ ______</p>
 <p>Fecha de entrega: {datos_proyecto.FECHA_ENTREGA}</p></div>"""
 
+ES_LISTA = re.compile(r"^\s*([-*+]|\d+\.)\s")
+
+def separar_listas(texto):
+    """Python-Markdown exige una línea en blanco antes de una lista; se agrega donde falte."""
+    salida, en_codigo = [], False
+    for linea in texto.split("\n"):
+        if linea.lstrip().startswith("```"):
+            en_codigo = not en_codigo
+        anterior = salida[-1] if salida else ""
+        if (not en_codigo and ES_LISTA.match(linea) and anterior.strip()
+                and not ES_LISTA.match(anterior) and not anterior.startswith((" ", "\t", "|", ">"))):
+            salida.append("")
+        salida.append(linea)
+    return "\n".join(salida)
+
 def convertir(md: pathlib.Path) -> pathlib.Path:
     texto = md.read_text(encoding="utf-8")
     tablas = datos_proyecto.tablas()
     texto = re.sub(r"\{\{tabla:(\w+)\}\}", lambda m: tablas[m.group(1)], texto)
     texto = re.sub(r"\{\{portada:([^|}]+)\|([^}]*)\}\}", lambda m: portada(m.group(1), m.group(2)), texto)
     titulo = re.search(r"^# (.+)$", texto, re.M)
+    texto = separar_listas(texto)
     cuerpo = markdown.markdown(texto, extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists", "md_in_html"],
                                extension_configs={"toc": {"toc_depth": "2-3", "title": "Contenido"}})
     pagina = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">

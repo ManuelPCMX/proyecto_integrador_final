@@ -1,0 +1,73 @@
+# The Bear · Sistema de cafetería — Proyecto integrador
+
+![CI/CD](https://github.com/USUARIO/REPOSITORIO/actions/workflows/ci-cd.yml/badge.svg)
+<!-- ✍ Cambia USUARIO/REPOSITORIO por los tuyos para que la insignia muestre el estado real del pipeline -->
+
+| | |
+|---|---|
+| **Estudiante** | ✍ [NOMBRE DEL ESTUDIANTE] · Matrícula ✍ · Grupo ✍ |
+| **Materia / docente** | Ingeniería de Software · ✍ |
+| **Versión** | 1.0.0 |
+| **Entrega** | 19/12/2026 |
+
+Aplicación web local en Java 17 para una cafetería ficticia. Integra:
+- caja con extras para bebidas (Decorator) y armado de pedidos (Builder);
+- tablero de preparación con estados (State) y avisos (Observer);
+- programa de lealtad con niveles y puntos;
+- reporte de ventas del día protegido por rol (Proxy).
+
+Todo pasa por una fachada (Facade) y DTO. Sin dependencias de ejecución; datos ficticios.
+
+## Inicio rápido
+
+```bash
+cd 03_Software
+./scripts/compilar.sh && ./scripts/probar.sh   # 52 pruebas
+./scripts/ejecutar.sh                          # http://127.0.0.1:8080  (usuarios en el Manual)
+```
+
+## Índice de entregables
+
+| # | Entregable | Dónde |
+|---|---|---|
+| 1 | **Documentación técnica** | [`01_Documentacion_Tecnica/`](01_Documentacion_Tecnica) |
+| | Documento integrador | [`01_Documento_Integrador.pdf`](01_Documentacion_Tecnica/01_Documento_Integrador.pdf) |
+| | Visión y planeación | [`02_Vision_y_Planeacion/`](01_Documentacion_Tecnica/02_Vision_y_Planeacion) |
+| | Ingeniería de requisitos | [`03_Ingenieria_de_Requisitos/`](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos) — Visión y alcance, Elicitación, SRS, Casos de uso, Backlog.xlsx, Validación |
+| | Diseño de software | [`04_Diseno_de_Software/`](01_Documentacion_Tecnica/04_Diseno_de_Software) — SDD, catálogo de diagramas, 9 diagramas UML, arquitectura, modelos de datos, diccionario, prototipos |
+| | Patrones y calidad interna | [`05_Patrones_y_Calidad_Interna/`](01_Documentacion_Tecnica/05_Patrones_y_Calidad_Interna) |
+| | Liberación y mantenimiento | [`06_Mantenimiento/`](01_Documentacion_Tecnica/06_Mantenimiento) |
+| 2 | **Gestión CI/CD** | [`02_Gestion_CI_CD/`](02_Gestion_CI_CD) — diagrama, planes de despliegue y rollback, registro de liberación, registro de cambios, evidencias, [guía de evidencias](02_Gestion_CI_CD/Guia_de_Evidencias_CI_CD.md); pipeline en [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) |
+| 3 | **Software** | [`03_Software/`](03_Software) — `src`, `tests`, `config`, `database`, `scripts`, [README](03_Software/README.md) |
+| 4 | **Manual de usuario** | [`04_Manual_de_Usuario/Manual_de_Usuario.pdf`](04_Manual_de_Usuario/Manual_de_Usuario.pdf) |
+| 5 | **Pruebas y calidad** | [`05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx`](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) (11 hojas) y [`Evidencias/`](05_Pruebas_y_Calidad/Evidencias) |
+| 6 | **Video demostrativo** | `06_Video_Demostrativo/Demostracion.mp4` ✍ — [guion](06_Video_Demostrativo/Guion_del_Video.md) |
+| 7 | **Colaboración técnica** | [`07_Colaboracion_Tecnica/`](07_Colaboracion_Tecnica) — informe ✍ y evidencias ✍ |
+
+## Estado honesto de las evidencias
+
+| Hecho y verificado (15/12/2026) | Pendiente del estudiante (✍) |
+|---|---|
+| Código, 52 pruebas en verde, 6/6 controles de calidad | Subir a GitHub y ejecutar el pipeline (Guía de evidencias) |
+| Paquete, prueba de humo, simulacro de respaldo y reversión | Issues, PR revisado, ejecución fallida y corregida, release v1.0.0, rollback en Actions |
+| Fallo controlado reproducido localmente | Validación con un usuario real (CP-21) |
+| Documentos, diagramas y Excel con resultados reales | Video, 4 contribuciones a compañeros, conclusiones y datos personales |
+
+Nada marcado con ✍ debe llenarse con datos inventados.
+
+## Regenerar documentos
+
+```bash
+./herramientas/generar-diagramas.sh      # SVG/PNG desde fuentes .dot/.mmd (Graphviz, Mermaid CLI)
+python3 herramientas/generar-pdfs.py     # PDF desde */fuentes/*.md (Python markdown + Chrome)
+python3 herramientas/generar-excel.py    # Backlog.xlsx y Registro_de_Calidad.xlsx (openpyxl)
+```
+
+Las fórmulas de los Excel se calculan al abrirlos.
+
+## Uso de IA
+Se usó un asistente de IA como apoyo, como se declara en el Documento integrador §10. ✍ El estudiante describe
+ahí qué revisó y verificó personalmente.
+
+## Licencia
+[MIT](LICENSE). Datos y marca ficticios con fines académicos.
