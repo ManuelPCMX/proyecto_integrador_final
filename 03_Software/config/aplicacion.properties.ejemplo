@@ -1,0 +1,17 @@
+# Configuración de The Bear · Sistema de cafetería
+# Copie este archivo como aplicacion.properties y ajuste los valores.
+# Cada valor también se puede definir con una variable de entorno: THEBEAR_PUERTO, THEBEAR_CARPETA_DATOS, etc.
+
+# Interfaz de red. 127.0.0.1 = solo este equipo (recomendado). 0.0.0.0 = toda la red local.
+host=127.0.0.1
+# Puerto HTTP de la interfaz web.
+puerto=8080
+# Carpeta donde se guardan los archivos JSON (se crea con los datos de ejemplo si no existe).
+carpeta.datos=datos
+# Minutos de inactividad antes de cerrar la sesión del personal.
+sesion.minutos=30
+# Intentos fallidos de inicio de sesión antes de bloquear al usuario, y minutos de bloqueo.
+acceso.intentos.maximos=5
+acceso.minutos.bloqueo=5
+# Iteraciones de PBKDF2-HMAC-SHA256 para contraseñas nuevas (mínimo 1000; recomendado 310000).
+hash.iteraciones=310000

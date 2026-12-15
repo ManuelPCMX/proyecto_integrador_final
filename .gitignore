@@ -1,0 +1,28 @@
+# Compilación y empaquetado
+03_Software/build/
+03_Software/target/
+*.class
+
+# Datos de ejecución (se crean desde la semilla) y respaldos
+03_Software/datos/
+03_Software/respaldos/
+datos/
+respaldos/
+
+# Configuración local (se versiona solo el ejemplo)
+03_Software/config/aplicacion.properties
+
+# Secretos: nunca se suben
+.env
+*.pem
+*.key
+
+# IDE y sistema
+.vscode/settings.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Archivos grandes que van como artefactos de la release
+06_Video_Demostrativo/*.mp4
