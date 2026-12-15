@@ -3,10 +3,10 @@ title: Diagrama de actividades · Registrar un pedido en caja (CU-03)
 ---
 flowchart TD
   I((Inicio)) --> A[Barista abre la vista Caja]
-  A --> B[Busca al cliente por correo o ID]
+  A --> B[Pregunta si es cliente de lealtad]
   B --> C{¿Es cliente<br/>de lealtad?}
-  C -- Sí --> D[Se asocia el cliente:<br/>descuento según nivel]
-  C -- No --> E[Escribe el nombre para el vaso]
+  C -- Sí --> D[Escribe id o correo y pulsa Verificar:<br/>descuento según nivel]
+  C -- No --> E[Sin cliente: el pedido<br/>queda como «Mostrador»]
   D --> F
   E --> F[Elige producto del menú]
   F --> G{¿Es bebida?}

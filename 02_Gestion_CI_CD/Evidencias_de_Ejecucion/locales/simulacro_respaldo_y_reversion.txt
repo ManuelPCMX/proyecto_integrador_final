@@ -1,0 +1,12 @@
+=== Simulacro de respaldo y reversión · 2026-12-15 09:16:07 ===
+1. Instalar v1.0.0 y registrar un pedido
+   versión=1.0.0 "id":"P-0001" pedidos=1
+2. Respaldar los datos (respaldar.sh) con el servicio detenido
+   Respaldo creado: respaldos/datos-20261215-091608.tar.gz (4 archivos JSON)
+3. Construir e instalar una versión nueva de prueba (9.9.9-simulacro) sobre los mismos datos
+   versión=9.9.9 "id":"P-0002" pedidos=2  ← se registra un pedido con la versión nueva
+4. Incidente simulado: se decide revertir. Detener, reinstalar v1.0.0 y restaurar el respaldo
+   Datos restaurados desde /tmp/tmp.8Zs5Rmp8wC/sucursal/respaldos/datos-20261215-091608.tar.gz en datos
+   versión=1.0.0 pedidos=1
+[OK] Reversión a v1.0.0 con los datos del respaldo (1 pedido; el de la versión revertida queda en la carpeta datos.antes-de-restaurar-*)
+   Copia de seguridad de los datos reemplazados: datos.antes-de-restaurar-20261215-091614

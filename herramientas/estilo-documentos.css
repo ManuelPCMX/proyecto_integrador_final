@@ -24,3 +24,4 @@ blockquote { border-left: 4px solid #d9c3ad; margin: 8px 0; padding: 4px 12px; c
 .nota { background: #eef4ff; border: 1px solid #b9cbe8; padding: 6px 10px; border-radius: 4px; }
 .pendiente { background: #fff6d6; border: 1px solid #e3c766; padding: 6px 10px; border-radius: 4px; }
 .firma td { height: 44px; }
+td:first-child { white-space: nowrap; }
