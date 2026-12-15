@@ -1,0 +1,14 @@
+[
+  {"id": "B-01", "nombre": "Espresso", "categoria": "BEBIDA", "precioCentavos": 4500, "disponible": true},
+  {"id": "B-02", "nombre": "Americano", "categoria": "BEBIDA", "precioCentavos": 5000, "disponible": true},
+  {"id": "B-03", "nombre": "Latte de la casa", "categoria": "BEBIDA", "precioCentavos": 6800, "disponible": true},
+  {"id": "B-04", "nombre": "Cappuccino", "categoria": "BEBIDA", "precioCentavos": 6500, "disponible": true},
+  {"id": "B-05", "nombre": "Flat white", "categoria": "BEBIDA", "precioCentavos": 6200, "disponible": true},
+  {"id": "B-06", "nombre": "Chai latte", "categoria": "BEBIDA", "precioCentavos": 7000, "disponible": true},
+  {"id": "B-07", "nombre": "Cold brew", "categoria": "BEBIDA", "precioCentavos": 7200, "disponible": true},
+  {"id": "B-08", "nombre": "Mocha", "categoria": "BEBIDA", "precioCentavos": 7500, "disponible": false},
+  {"id": "A-01", "nombre": "Croissant de mantequilla", "categoria": "ALIMENTO", "precioCentavos": 4500, "disponible": true},
+  {"id": "A-02", "nombre": "Sándwich mediterráneo", "categoria": "ALIMENTO", "precioCentavos": 11500, "disponible": true},
+  {"id": "A-03", "nombre": "Sándwich de vegetales", "categoria": "ALIMENTO", "precioCentavos": 10500, "disponible": true},
+  {"id": "A-04", "nombre": "Brownie de chocolate", "categoria": "ALIMENTO", "precioCentavos": 4800, "disponible": true}
+]

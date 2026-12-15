@@ -1,0 +1,26 @@
+[
+  {
+    "id": "C-0001",
+    "nombre": "Laura Gómez",
+    "correo": "laura.gomez@correo.mx",
+    "telefono": "5512345678",
+    "hashContrasena": "pbkdf2$310000$jDT0S8XUhT7vPpOW4KpNWg==$VRUdk7Tb5dx3uC+kZmLZO1DBVOpk4bxyA5+fnDAHSq4=",
+    "puntos": 1240
+  },
+  {
+    "id": "C-0002",
+    "nombre": "Diego Ramírez",
+    "correo": "diego.ramirez@correo.mx",
+    "telefono": "5522223333",
+    "hashContrasena": "pbkdf2$310000$wtLPdhDAYGXK3rm00qPksQ==$Lu95GlHN/izFJCMJmonfChsgJX2TuTQTOgtIkXoQlI4=",
+    "puntos": 310
+  },
+  {
+    "id": "C-0003",
+    "nombre": "Sofía Méndez",
+    "correo": "sofia.mendez@correo.mx",
+    "telefono": "5544445555",
+    "hashContrasena": "pbkdf2$310000$hZvNblyjDIQ53w1AKOxdbQ==$qPJCfs0oNc7p7aVtkSpm3TZbjXSTlJ7VMzpX0PaQkyY=",
+    "puntos": 40
+  }
+]
