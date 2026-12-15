@@ -14,5 +14,9 @@ La primera vez se crea la carpeta "datos" con el menú y datos ficticios de prue
 Usuarios de demostración (cámbielos antes de un uso real; ver el Manual de Usuario):
   barista: ana.barista   gerente: marta.gerente
 
+Cambiar una contraseña (se pide sin mostrarla; 8 a 64 caracteres, con letra y número):
+  Linux / macOS:    ./iniciar.sh --cambiar-contrasena ana.barista
+  Windows:          iniciar.bat --cambiar-contrasena ana.barista
+
 Respaldo:     ./respaldar.sh            (crea respaldos/datos-FECHA.tar.gz)
 Restauración: ./restaurar.sh respaldos/datos-FECHA.tar.gz
