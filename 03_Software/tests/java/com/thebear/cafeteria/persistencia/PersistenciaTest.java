@@ -89,4 +89,17 @@ public class PersistenciaTest {
         IllegalStateException e = assertThrows(IllegalStateException.class, () -> new RepositorioPedidos(new AlmacenJson(raiz)));
         assertTrue(e.getMessage().contains("dañado"));
     }
+
+    /** Cambiar la contraseña de un empleado reemplaza su hash y conserva a los demás. */
+    @Test
+    public void cambiaLaContrasenaDeUnEmpleado() {
+        AlmacenJson almacen = new AlmacenJson(carpeta.getRoot().toPath());
+        RepositorioEmpleados repo = new RepositorioEmpleados(almacen);
+        com.thebear.cafeteria.dominio.clientes.ServicioContrasenas s = new com.thebear.cafeteria.dominio.clientes.ServicioContrasenas(1_000);
+        assertTrue(repo.cambiarHash("ana.barista", s.calcularHash("NuevaClave2027")));
+        assertTrue(s.verificar("NuevaClave2027", repo.buscar("ana.barista").orElseThrow().hashContrasena()));
+        assertFalse(s.verificar("ClaveRetirada1", repo.buscar("ana.barista").orElseThrow().hashContrasena()));
+        assertTrue(repo.buscar("marta.gerente").isPresent());
+        assertFalse(repo.cambiarHash("nadie", "x"));
+    }
 }
