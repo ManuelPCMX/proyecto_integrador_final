@@ -11,8 +11,9 @@ import java.util.Objects;
 /**
  * <b>Entidad</b>: un pedido de la cafetería, con sus líneas, importes y estado.
  *
- * <p>Se crea con {@link ConstructorPedido} (patrón Builder). El estado avanza
- * RECIBIDO → EN_PREPARACION → LISTO → ENTREGADO, y puede cancelarse antes de estar listo.</p>
+ * <p>Se crea con {@link ConstructorPedido} (patrón Builder). Su ciclo de vida lo maneja la
+ * {@link FaseDelPedido} actual (patrón State): RECIBIDO → EN_PREPARACION → LISTO → ENTREGADO, y
+ * puede cancelarse antes de estar listo.</p>
  */
 public final class Pedido {
 
@@ -46,8 +47,8 @@ public final class Pedido {
     /** Fecha y hora de registro. */
     private final Instant creado;
 
-    /** Estado actual. */
-    private EstadoPedido estado;
+    /** Fase actual (patrón State). */
+    private FaseDelPedido fase;
 
     /** Historial de cambios de estado. */
     private final List<CambioEstado> historial = new ArrayList<>();
@@ -91,44 +92,39 @@ public final class Pedido {
             throw new IllegalArgumentException("El pedido necesita al menos un estado");
         }
         this.historial.addAll(historial);
-        this.estado = historial.get(historial.size() - 1).estado();
+        this.fase = FaseDelPedido.de(historial.get(historial.size() - 1).estado());
         this.puntosOtorgados = puntosOtorgados;
     }
 
     /**
-     * Avanza al siguiente estado.
+     * Avanza a la siguiente fase; la fase actual decide cuál es.
      *
      * @param ahora momento del cambio
-     * @throws ReglaNegocioException si el pedido ya está en un estado final
+     * @throws ReglaNegocioException si el pedido ya está en una fase final
      */
     public void avanzar(Instant ahora) {
-        switch (estado) {
-            case RECIBIDO -> estado = EstadoPedido.EN_PREPARACION;
-            case EN_PREPARACION -> estado = EstadoPedido.LISTO;
-            case LISTO -> estado = EstadoPedido.ENTREGADO;
-            case ENTREGADO -> throw new ReglaNegocioException("El pedido " + id + " ya fue entregado");
-            case CANCELADO -> throw new ReglaNegocioException("El pedido " + id + " está cancelado");
-            default -> throw new IllegalStateException("Estado desconocido: " + estado);
-        }
-        historial.add(new CambioEstado(estado, ahora));
+        cambiarA(fase.siguiente(id), ahora);
     }
 
     /**
-     * Cancela el pedido, si todavía no está listo.
+     * Cancela el pedido, si la fase actual lo permite.
      *
      * @param ahora momento del cambio
      * @throws ReglaNegocioException si ya está listo, entregado o cancelado
      */
     public void cancelar(Instant ahora) {
-        if (estado == EstadoPedido.RECIBIDO || estado == EstadoPedido.EN_PREPARACION) {
-            estado = EstadoPedido.CANCELADO;
-            historial.add(new CambioEstado(estado, ahora));
-        } else if (estado == EstadoPedido.LISTO) {
-            throw new ReglaNegocioException("El pedido " + id + " ya está listo; no se puede cancelar");
-        } else {
-            throw new ReglaNegocioException("El pedido " + id + " ya está " + estado.name().toLowerCase()
-                    + "; no se puede cancelar");
-        }
+        cambiarA(fase.cancelar(id), ahora);
+    }
+
+    /**
+     * Cambia de fase y registra el cambio en el historial.
+     *
+     * @param nueva nueva fase
+     * @param ahora momento del cambio
+     */
+    private void cambiarA(FaseDelPedido nueva, Instant ahora) {
+        fase = nueva;
+        historial.add(new CambioEstado(fase.codigo(), ahora));
     }
 
     /**
@@ -137,7 +133,7 @@ public final class Pedido {
      * @return {@code true} si está entregado o cancelado
      */
     public boolean esFinal() {
-        return estado == EstadoPedido.ENTREGADO || estado == EstadoPedido.CANCELADO;
+        return fase.esFinal();
     }
 
     /**
@@ -146,7 +142,16 @@ public final class Pedido {
      * @return {@code true} si está recibido o en preparación
      */
     public boolean puedeCancelarse() {
-        return estado == EstadoPedido.RECIBIDO || estado == EstadoPedido.EN_PREPARACION;
+        return fase.puedeCancelarse();
+    }
+
+    /**
+     * Texto de la acción para avanzar desde la fase actual.
+     *
+     * @return el texto, o {@code null} si la fase es final
+     */
+    public String accionSiguiente() {
+        return fase.accionSiguiente();
     }
 
     /**
@@ -254,7 +259,7 @@ public final class Pedido {
      * @return el estado
      */
     public EstadoPedido estado() {
-        return estado;
+        return fase.codigo();
     }
 
     /**

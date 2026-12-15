@@ -67,23 +67,8 @@ public final class Mapeadores {
         return new PedidoDTO(p.id(), p.nombreCliente(), p.paraLlevar(),
                 p.lineas().stream().map(Mapeadores::linea).toList(), Moneda.formatear(p.subtotalCentavos()), descuento,
                 Moneda.formatear(p.totalCentavos()), p.totalCentavos(), Moneda.formatear(Moneda.ivaIncluido(p.totalCentavos())),
-                p.estado().name(), p.creado().atZone(zona).format(HORA), accionSiguiente(p), p.puedeCancelarse(),
+                p.estado().name(), p.creado().atZone(zona).format(HORA), p.accionSiguiente(), p.puedeCancelarse(),
                 p.puntosOtorgados());
-    }
-
-    /**
-     * Texto del botón para avanzar el pedido.
-     *
-     * @param p pedido
-     * @return texto, o {@code null} si ya no avanza
-     */
-    private static String accionSiguiente(Pedido p) {
-        return switch (p.estado()) {
-            case RECIBIDO -> "Iniciar preparación";
-            case EN_PREPARACION -> "Marcar como listo";
-            case LISTO -> "Entregar";
-            case ENTREGADO, CANCELADO -> null;
-        };
     }
 
     /**
