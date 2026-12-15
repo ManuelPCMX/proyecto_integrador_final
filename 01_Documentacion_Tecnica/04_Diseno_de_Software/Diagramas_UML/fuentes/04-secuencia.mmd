@@ -1,0 +1,36 @@
+---
+title: Diagrama de secuencia · Registrar pedido con cliente de lealtad (CU-03 · RF-04, RF-05)
+---
+sequenceDiagram
+  autonumber
+  actor B as Barista
+  participant UI as Interfaz web (app.js)
+  participant API as ManejadorApi / RutasApi
+  participant SES as Sesiones
+  participant F as CafeteriaFachada
+  participant RC as RepositorioClientes
+  participant CP as ConstructorPedido
+  participant RP as RepositorioPedidos
+  B->>UI: Confirmar pedido
+  UI->>API: POST /api/pedidos (cookie sesión, X-TheBear: 1)
+  API->>SES: buscar(token)
+  SES-->>API: Empleado (BARISTA), renueva inactividad
+  API->>F: registrarPedido(SolicitudPedido)
+  F->>RC: buscar("C-0001")
+  RC-->>F: ClienteLealtad (ORO)
+  F->>RP: siguienteId()
+  RP-->>F: "P-0007"
+  F->>CP: new ConstructorPedido(menu, id, ahora)
+  F->>CP: paraCliente(cliente).agregar(...)
+  CP-->>CP: valida cantidad, extras y disponibilidad
+  F->>CP: construir()
+  CP-->>F: Pedido (RECIBIDO, 10 % desc.)
+  F->>RP: guardar(pedido)
+  Note right of RP: archivo temporal +<br/>ATOMIC_MOVE
+  F-->>API: PedidoDTO
+  API-->>UI: 201 Created + JSON
+  UI-->>B: "Pedido P-0007 registrado"
+  alt datos inválidos
+    F-->>API: DatosInvalidosException
+    API-->>UI: 400 {"error": "..."}
+  end

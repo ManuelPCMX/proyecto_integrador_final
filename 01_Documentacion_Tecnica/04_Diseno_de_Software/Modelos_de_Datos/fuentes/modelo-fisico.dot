@@ -1,0 +1,44 @@
+// Modelo físico 1.0.0 · documentos JSON en la carpeta de datos
+digraph Fisico {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, labelloc=t, label="Modelo físico 1.0.0 · Archivos JSON en la carpeta de datos (carpeta.datos)\n ", nodesep=0.4, ranksep=0.8, bgcolor=white];
+  node  [shape=plaintext, fontname="Courier", fontsize=10];
+  edge  [color="#555555", fontname="Helvetica", fontsize=9];
+
+  menu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#fffbe6">
+    <TR><TD BGCOLOR="#8a6d00"><FONT COLOR="white"><B>menu.json</B> · arreglo</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id">id: "B-01"</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre: string</TD></TR>
+    <TR><TD ALIGN="LEFT">categoria: "BEBIDA"|"ALIMENTO"</TD></TR>
+    <TR><TD ALIGN="LEFT">precioCentavos: entero</TD></TR>
+    <TR><TD ALIGN="LEFT">disponible: boolean</TD></TR></TABLE>>];
+  emp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f7fb">
+    <TR><TD BGCOLOR="#33475b"><FONT COLOR="white"><B>empleados.json</B> · arreglo</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">usuario: string (único)</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre: string</TD></TR>
+    <TR><TD ALIGN="LEFT">rol: "BARISTA"|"GERENTE"</TD></TR>
+    <TR><TD ALIGN="LEFT">hashContrasena: "pbkdf2$iter$sal$hash"</TD></TR></TABLE>>];
+  cli [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#eef7ee">
+    <TR><TD BGCOLOR="#2d6a3e"><FONT COLOR="white"><B>clientes.json</B> · arreglo</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="id">id: "C-0001"</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre, correo (único), telefono</TD></TR>
+    <TR><TD ALIGN="LEFT">hashContrasena: "pbkdf2$..."</TD></TR>
+    <TR><TD ALIGN="LEFT">puntos: entero ≥ 0</TD></TR></TABLE>>];
+  ped [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#eef4ff">
+    <TR><TD BGCOLOR="#2c4a7a"><FONT COLOR="white"><B>pedidos.json</B> · arreglo</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id: "P-0001"</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="cli">clienteId: "C-0001" | null</TD></TR>
+    <TR><TD ALIGN="LEFT">nombreCliente, paraLlevar</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="lin">lineas: [ {productoId, descripcion,</TD></TR>
+    <TR><TD ALIGN="LEFT">   extras: [código], cantidad,</TD></TR>
+    <TR><TD ALIGN="LEFT">   precioUnitarioCentavos} ]  (embebido)</TD></TR>
+    <TR><TD ALIGN="LEFT">subtotal/descuento/totalCentavos, descuentoPorcentaje</TD></TR>
+    <TR><TD ALIGN="LEFT">creado: ISO-8601 UTC</TD></TR>
+    <TR><TD ALIGN="LEFT">historial: [ {estado, momento} ]  (embebido)</TD></TR>
+    <TR><TD ALIGN="LEFT">puntosOtorgados: entero</TD></TR></TABLE>>];
+  log [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+    <TR><TD BGCOLOR="#777777"><FONT COLOR="white"><B>correos-enviados.log</B> · texto</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">una línea por aviso simulado</TD></TR></TABLE>>];
+  nota [shape=note, fontname="Helvetica", fontsize=9, label="Escritura atómica: archivo .tmp + ATOMIC_MOVE\nCodificación UTF-8 · montos en centavos (enteros)\nSi falta un archivo se crea desde /semilla del JAR\nRespaldo: respaldar.sh copia la carpeta completa"];
+  ped:cli -> cli:id [label="referencia lógica\n(no hay integridad\nreferencial)", style=dashed];
+  ped:lin -> menu:id [label="productoId +\ncopia de precio y\ndescripción (histórico)", style=dashed];
+}

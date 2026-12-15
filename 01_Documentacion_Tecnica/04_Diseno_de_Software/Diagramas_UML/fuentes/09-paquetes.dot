@@ -1,0 +1,31 @@
+// Diagrama de paquetes · com.thebear.cafeteria
+digraph Paquetes {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, labelloc=t, label="Diagrama de paquetes · com.thebear.cafeteria\n(las flechas son dependencias «import»; el dominio no depende de capas superiores)\n ", nodesep=0.4, ranksep=0.7, bgcolor=white];
+  node  [shape=tab, style=filled, fillcolor="#fffbe6", color="#8a6d00", fontname="Helvetica", fontsize=11];
+  edge  [style=dashed, arrowhead=vee, color="#555555"];
+
+  raiz   [label="cafeteria\n(Aplicacion, SistemaCafeteria)"];
+  web    [label="web"];
+  webseg [label="web.seguridad"];
+  apl    [label="aplicacion"];
+  dto    [label="aplicacion.dto"];
+  mapeo  [label="aplicacion.mapeo"];
+  notif  [label="notificaciones"];
+  pers   [label="persistencia"];
+  config [label="config"];
+  util   [label="util"];
+  subgraph cluster_dom {
+    label="dominio"; style="rounded,filled"; fillcolor="#f5f9f5"; color="#2d6a3e"; fontname="Helvetica-Bold";
+    dmenu [label="menu"]; dbeb [label="bebidas"]; dped [label="pedidos"]; dcli [label="clientes"]; dper [label="personal"]; drep [label="reportes"];
+  }
+  raiz -> {web webseg apl pers notif config dcli dped drep};
+  web -> {webseg apl dto mapeo config dper util};
+  webseg -> {pers dper dcli};
+  apl -> {dto mapeo pers notif dped dcli dmenu dbeb drep dper};
+  mapeo -> {dto dped dcli dmenu dbeb drep dper util};
+  notif -> {dped dcli};
+  pers -> {dmenu dped dcli dper util};
+  dped -> {dmenu dbeb dcli util};
+  dbeb -> dmenu;
+  drep -> {dped dper util};
+}

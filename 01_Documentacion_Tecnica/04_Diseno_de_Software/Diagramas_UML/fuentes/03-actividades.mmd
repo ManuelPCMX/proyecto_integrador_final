@@ -1,0 +1,25 @@
+---
+title: Diagrama de actividades · Registrar un pedido en caja (CU-03)
+---
+flowchart TD
+  I((Inicio)) --> A[Barista abre la vista Caja]
+  A --> B[Busca al cliente por correo o ID]
+  B --> C{¿Es cliente<br/>de lealtad?}
+  C -- Sí --> D[Se asocia el cliente:<br/>descuento según nivel]
+  C -- No --> E[Escribe el nombre para el vaso]
+  D --> F
+  E --> F[Elige producto del menú]
+  F --> G{¿Es bebida?}
+  G -- Sí --> H[Elige hasta 3 extras<br/>sin repetir]
+  G -- No --> J
+  H --> J[Indica cantidad 1-10<br/>y agrega la línea]
+  J --> K{¿Agregar otro<br/>producto?}
+  K -- Sí --> F
+  K -- No --> L[Confirma el pedido]
+  L --> M{¿Validación correcta?<br/>1-20 líneas, productos<br/>disponibles}
+  M -- No --> N[Muestra el error<br/>sin perder lo capturado]
+  N --> F
+  M -- Sí --> O[Sistema calcula subtotal,<br/>descuento y total con IVA]
+  O --> P[Guarda el pedido P-#### en RECIBIDO<br/>escritura atómica]
+  P --> Q[Pedido visible en el tablero]
+  Q --> Fin((Fin))

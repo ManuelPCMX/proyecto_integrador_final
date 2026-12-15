@@ -1,0 +1,33 @@
+// Diagrama de componentes · The Bear 1.0.0
+digraph Componentes {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, labelloc=t, label="Diagrama de componentes · The Bear Sistema de cafetería 1.0.0\n ", nodesep=0.5, ranksep=0.7, compound=true, bgcolor=white];
+  node  [shape=component, style=filled, fillcolor="#f3f0ff", color="#4b3a8c", fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  navegador [label="Navegador web\n(index.html · app.js · app.css)", fillcolor="#fff4e6", color="#7a4b2a"];
+
+  subgraph cluster_jar {
+    label="thebear-cafeteria-1.0.0.jar  (JVM 17+)"; style="rounded"; color="#4b3a8c"; fontname="Helvetica-Bold";
+    web      [label="Servidor web\nServidorWeb · ManejadorEstaticos\nCabecerasSeguridad"];
+    api      [label="API REST\nManejadorApi · RutasApi · ConversorJson"];
+    seg      [label="Seguridad\nServicioAutenticacion · Sesiones\nLimitadorIntentos"];
+    fachada  [label="Casos de uso\nCafeteriaFachada · Mapeadores · DTO"];
+    dominio  [label="Dominio\nmenú · bebidas · pedidos · clientes\npersonal · reportes"];
+    notif    [label="Notificaciones\nPantallaBarra · AvisoCorreoSimulado"];
+    pers     [label="Persistencia\nAlmacenJson · Repositorio*"];
+    config   [label="Configuración\nConfiguracion (.properties + THEBEAR_*)"];
+  }
+  datos [label="Carpeta de datos\nmenu.json · empleados.json\nclientes.json · pedidos.json\ncorreos-enviados.log", shape=folder, fillcolor="#eef7ee", color="#2d6a3e"];
+
+  navegador -> web [label="HTTP 127.0.0.1:8080\n«interfaz» /  y /api/*"];
+  web -> api;
+  api -> seg [label="valida sesión, CSRF"];
+  api -> fachada [label="«interfaz» CafeteriaFachada"];
+  fachada -> dominio;
+  fachada -> pers [label="«interfaz» Repositorio*"];
+  dominio -> notif [dir=back, label="implementan OyentePedido", style=dashed];
+  seg -> pers;
+  pers -> datos [label="lee / escribe\n(escritura atómica)"];
+  notif -> datos [style=dashed];
+  web -> config [style=dotted];
+}

@@ -1,0 +1,48 @@
+---
+title: Modelo entidad-relación (conceptual) · The Bear
+---
+erDiagram
+  EMPLEADO {
+    string usuario PK
+    string nombre
+    string rol "BARISTA | GERENTE"
+  }
+  CLIENTE_LEALTAD {
+    string id PK "C-0001"
+    string nombre
+    string correo UK
+    string telefono
+    int puntos
+  }
+  PRODUCTO {
+    string id PK "B-01, A-01"
+    string nombre
+    string categoria "BEBIDA | ALIMENTO"
+    int precioCentavos
+    boolean disponible
+  }
+  EXTRA {
+    string codigo PK "SHOT_EXTRA..."
+    int precioCentavos
+  }
+  PEDIDO {
+    string id PK "P-0001"
+    string nombreCliente
+    boolean paraLlevar
+    int totalCentavos
+    string estado
+  }
+  LINEA_PEDIDO {
+    int cantidad "1..10"
+    int precioUnitarioCentavos
+  }
+  CAMBIO_ESTADO {
+    string estado
+    datetime momento
+  }
+  CLIENTE_LEALTAD |o--o{ PEDIDO : "realiza"
+  PEDIDO ||--|{ LINEA_PEDIDO : "contiene (1..20)"
+  PRODUCTO ||--o{ LINEA_PEDIDO : "se vende en"
+  LINEA_PEDIDO }o--o{ EXTRA : "lleva (0..3, solo bebidas)"
+  PEDIDO ||--|{ CAMBIO_ESTADO : "registra"
+  EMPLEADO ||--o{ PEDIDO : "atiende (no se guarda en 1.0.0)"

@@ -1,0 +1,22 @@
+---
+title: Diagrama de estados · Ciclo de vida del pedido (RF-06, patrón State)
+---
+stateDiagram-v2
+  [*] --> RECIBIDO : registrarPedido()
+  RECIBIDO --> EN_PREPARACION : avanzar / "Iniciar preparación"
+  EN_PREPARACION --> LISTO : avanzar / "Marcar como listo"
+  LISTO --> ENTREGADO : avanzar / "Entregar"
+  RECIBIDO --> CANCELADO : cancelar
+  EN_PREPARACION --> CANCELADO : cancelar
+  ENTREGADO --> [*]
+  CANCELADO --> [*]
+  note right of LISTO
+    entrada: aviso en la pantalla de barra
+    y correo simulado (Observer).
+    Ya no se puede cancelar.
+  end note
+  note right of ENTREGADO
+    entrada: se acumulan puntos
+    (1 por cada $10 del total).
+    Cuenta en el reporte de ventas.
+  end note

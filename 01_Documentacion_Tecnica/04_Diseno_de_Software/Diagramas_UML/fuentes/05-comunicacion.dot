@@ -1,0 +1,31 @@
+// Diagrama de comunicación · Entregar un pedido (CU-05 al pasar de LISTO a ENTREGADO · RF-06, RF-10)
+digraph Comunicacion {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, labelloc=t, label="Diagrama de comunicación · Entregar pedido y acumular puntos (CU-05, CU-11)\n ", nodesep=0.6, ranksep=1.1, bgcolor=white];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#2c4a7a", fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#2c4a7a", fontcolor="#1d2f4d"];
+
+  barista [label="«actor»\n:Barista", shape=box, fillcolor="#fff4e6", color="#7a4b2a"];
+  api  [label=":RutasApi"];
+  f    [label=":CafeteriaFachada"];
+  rp   [label=":RepositorioPedidos"];
+  p    [label="p:Pedido"];
+  fase [label="«State»\n:FaseListo"];
+  pub  [label=":PublicadorPedidos"];
+  acu  [label=":AcumuladorPuntos"];
+  rc   [label=":RepositorioClientes"];
+  cli  [label="c:ClienteLealtad"];
+  pan  [label=":PantallaBarra"];
+
+  barista -> api [label="1: POST /api/pedidos/P-0007/avanzar"];
+  api -> f   [label="2: avanzarPedido(\"P-0007\")"];
+  f -> rp    [label="3: buscar(id)\n9: guardar(p)"];
+  f -> p     [label="4: avanzar(ahora)"];
+  p -> fase  [label="4.1: siguiente(id) → FaseEntregado"];
+  f -> pub   [label="5: publicar(p, LISTO)"];
+  pub -> acu [label="6: alCambiarEstado(p, LISTO)"];
+  acu -> rc  [label="6.1: buscar(clienteId)\n6.4: guardar(c)"];
+  acu -> cli [label="6.2: acumularPorPago(total)"];
+  acu -> p   [label="6.3: registrarPuntos(n)"];
+  pub -> pan [label="7: alCambiarEstado(...)\n(ignora: solo reacciona a LISTO)"];
+  f -> api   [label="10: PedidoDTO", style=dashed];
+}

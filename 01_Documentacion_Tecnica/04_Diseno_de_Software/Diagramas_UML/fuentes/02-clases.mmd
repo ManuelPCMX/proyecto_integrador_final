@@ -1,0 +1,128 @@
+---
+title: Diagrama de clases (núcleo del dominio y capa de aplicación)
+---
+classDiagram
+  direction LR
+  class CafeteriaFachada {
+    <<Facade>>
+    +consultarMenu() MenuDTO
+    +registrarPedido(SolicitudPedido) PedidoDTO
+    +pedidosDeHoy() List~PedidoDTO~
+    +avanzarPedido(String) PedidoDTO
+    +cancelarPedido(String) PedidoDTO
+    +avisosBarra() List~String~
+    +registrarCliente(SolicitudCliente) PerfilClienteDTO
+    +consultarCliente(String) PerfilClienteDTO
+    +reporteDeHoy(Empleado) ReporteDTO
+  }
+  class ConstructorPedido {
+    <<Builder>>
+    +paraCliente(ClienteLealtad) ConstructorPedido
+    +paraLlevar(boolean) ConstructorPedido
+    +agregar(productoId, cantidad, extras) ConstructorPedido
+    +construir() Pedido
+  }
+  class Pedido {
+    -id: String
+    -lineas: List~LineaPedido~
+    -fase: FaseDelPedido
+    -historial: List~CambioEstado~
+    +avanzar(Instant)
+    +cancelar(Instant)
+    +accionSiguiente() String
+    +totalCentavos() long
+  }
+  class FaseDelPedido {
+    <<interface sellada · State>>
+    +codigo() EstadoPedido
+    +siguiente(id) FaseDelPedido
+    +cancelar(id) FaseDelPedido
+    +puedeCancelarse() boolean
+    +accionSiguiente() String
+  }
+  class Recibido
+  class EnPreparacion
+  class Listo
+  class Entregado
+  class Cancelado
+  class LineaPedido {
+    <<record>>
+    productoId
+    descripcion
+    extras
+    cantidad
+    precioUnitarioCentavos
+  }
+  class ArticuloVendible {
+    <<interface>>
+    +descripcion() String
+    +precioCentavos() long
+  }
+  class ArticuloBase
+  class ExtraDecorador {
+    <<Decorator>>
+    -envuelto: ArticuloVendible
+    -extra: TipoExtra
+  }
+  class ClienteLealtad {
+    -puntos: int
+    +nivel() NivelLealtad
+    +acumularPorPago(long) int
+  }
+  class NivelLealtad {
+    <<enum>>
+    BRONCE
+    PLATA
+    ORO
+  }
+  class PublicadorPedidos {
+    <<Observer · sujeto>>
+    +suscribir(OyentePedido)
+    +publicar(Pedido, EstadoPedido)
+  }
+  class OyentePedido {
+    <<interface>>
+    +alCambiarEstado(Pedido, EstadoPedido)
+  }
+  class PantallaBarra
+  class AvisoCorreoSimulado
+  class AcumuladorPuntos
+  class ServicioReportes {
+    <<interface>>
+    +ventasDelDia(Empleado, LocalDate) ReporteVentas
+  }
+  class GeneradorReportes
+  class ReportesProtegidos {
+    <<Proxy>>
+  }
+  class RepositorioPedidos
+  class RepositorioClientes
+  class Menu
+
+  CafeteriaFachada ..> ConstructorPedido : crea
+  CafeteriaFachada --> RepositorioPedidos
+  CafeteriaFachada --> RepositorioClientes
+  CafeteriaFachada --> Menu
+  CafeteriaFachada --> PublicadorPedidos
+  CafeteriaFachada --> ServicioReportes
+  ConstructorPedido ..> Pedido : construye
+  ConstructorPedido ..> ArticuloVendible : arma con extras
+  Pedido "1" *-- "1..20" LineaPedido
+  Pedido --> FaseDelPedido
+  FaseDelPedido <|.. Recibido
+  FaseDelPedido <|.. EnPreparacion
+  FaseDelPedido <|.. Listo
+  FaseDelPedido <|.. Entregado
+  FaseDelPedido <|.. Cancelado
+  ArticuloVendible <|.. ArticuloBase
+  ArticuloVendible <|.. ExtraDecorador
+  ExtraDecorador o-- ArticuloVendible : envuelve
+  ClienteLealtad --> NivelLealtad
+  PublicadorPedidos o-- "*" OyentePedido
+  OyentePedido <|.. PantallaBarra
+  OyentePedido <|.. AvisoCorreoSimulado
+  OyentePedido <|.. AcumuladorPuntos
+  AcumuladorPuntos --> RepositorioClientes
+  ServicioReportes <|.. GeneradorReportes
+  ServicioReportes <|.. ReportesProtegidos
+  ReportesProtegidos --> GeneradorReportes : delega si GERENTE

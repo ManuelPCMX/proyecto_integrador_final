@@ -1,0 +1,38 @@
+// Diagrama del flujo CI/CD · .github/workflows/ci-cd.yml
+digraph CICD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=13, labelloc=t, label="Flujo CI/CD · The Bear (GitHub Actions: .github/workflows/ci-cd.yml)\n ", nodesep=0.35, ranksep=0.45, bgcolor=white, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#333333"];
+  edge  [color="#444444", fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_plan { label="Planeación"; style="rounded,filled"; fillcolor="#f6f8fa"; color="#999999";
+    issue [label="Issue\n(plantilla requisito/defecto)\nbacklog y prioridad"]; }
+  subgraph cluster_dev { label="Desarrollo"; style="rounded,filled"; fillcolor="#f6f8fa"; color="#999999";
+    rama [label="Rama feature/ fix/ refactor/\ncommits + pruebas locales\n(compilar · probar · calidad)"]; }
+  subgraph cluster_int { label="Integración"; style="rounded,filled"; fillcolor="#f6f8fa"; color="#999999";
+    pr [label="Pull Request\nplantilla + revisión de un par\nrama main protegida"]; }
+  subgraph cluster_ci { label="Integración continua (en cada push y PR)"; style="rounded,filled"; fillcolor="#eef4ff"; color="#2c4a7a";
+    b1 [label="1 · Construcción\njavac -Xlint:all -Werror"];
+    b2 [label="2 · Pruebas\nJUnit: 52 pruebas\nunitarias · integración\nseguridad · rendimiento"];
+    b3 [label="3 · Calidad y seguridad\nJavadoc · secretos · arquitectura\nXSS · tamaño · dependencias"];
+    b3b [label="3b · Revisión de\ndependencias (solo PR)"];
+    b4 [label="4 · Empaquetado\nJAR + ZIP + SHA-256\n+ prueba de humo"]; }
+  subgraph cluster_cd { label="Entrega continua (solo etiqueta v*)"; style="rounded,filled"; fillcolor="#eef7ee"; color="#2d6a3e";
+    b5 [label="5 · Liberación\netiqueta = versión del código\nGitHub Release + CHANGELOG"];
+    b6 [label="6 · Despliegue\nentorno «pruebas»\nverifica SHA-256, instala, humo"];
+    b7 [label="7 · Operación\nverifica la versión publicada\nresumen en la ejecución"]; }
+  subgraph cluster_fb { label="Retroalimentación"; style="rounded,filled"; fillcolor="#fff4e6"; color="#7a4b2a";
+    fb [label="Resultados en PR y en Actions\nartefactos de reportes\nnuevos issues / defectos"];
+    rb [label="Reversión manual\n(workflow_dispatch: revertir vX.Y.Z)", fillcolor="#ffe9e9", color="#aa3333"]; }
+  bloq [label="FALLA → PR bloqueado\nno se empaqueta ni libera", shape=box, fillcolor="#ffe9e9", color="#aa3333"];
+
+  issue -> rama -> pr -> b1;
+  b1 -> b2; b1 -> b3; b2 -> b4; b3 -> b4;
+  pr -> b3b [style=dashed];
+  b2 -> bloq [color="#aa3333", style=dashed, label="falla"];
+  b3 -> bloq [color="#aa3333", style=dashed];
+  b4 -> b5 [label="git tag v1.0.0"];
+  b5 -> b6 -> b7 -> fb;
+  bloq -> fb [color="#aa3333", style=dashed];
+  fb -> issue [style=dashed, constraint=false, label="mejora continua"];
+  rb -> b6 [style=dashed, color="#aa3333", label="versión anterior"];
+}

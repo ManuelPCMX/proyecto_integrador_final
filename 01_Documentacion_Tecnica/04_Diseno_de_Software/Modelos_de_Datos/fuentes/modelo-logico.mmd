@@ -1,0 +1,66 @@
+---
+title: Modelo lógico (relacional normalizado, 3FN) · referencia para migrar a una base de datos
+---
+erDiagram
+  empleado {
+    varchar_40 usuario PK
+    varchar_80 nombre
+    varchar_10 rol
+    varchar_120 hash_contrasena
+  }
+  cliente {
+    char_6 id PK
+    varchar_80 nombre
+    varchar_120 correo UK
+    varchar_13 telefono
+    varchar_120 hash_contrasena
+    int puntos
+  }
+  producto {
+    char_4 id PK
+    varchar_60 nombre
+    varchar_10 categoria
+    int precio_centavos
+    boolean disponible
+  }
+  extra {
+    varchar_20 codigo PK
+    int precio_centavos
+  }
+  pedido {
+    char_6 id PK
+    char_6 cliente_id FK
+    varchar_80 nombre_cliente
+    boolean para_llevar
+    int subtotal_centavos
+    smallint descuento_porcentaje
+    int descuento_centavos
+    int total_centavos
+    timestamp creado
+    int puntos_otorgados
+  }
+  linea_pedido {
+    char_6 pedido_id PK, FK
+    smallint numero PK
+    char_4 producto_id FK
+    varchar_200 descripcion
+    smallint cantidad
+    int precio_unitario_centavos
+  }
+  linea_extra {
+    char_6 pedido_id PK, FK
+    smallint numero PK, FK
+    varchar_20 extra_codigo PK, FK
+  }
+  cambio_estado {
+    char_6 pedido_id PK, FK
+    smallint secuencia PK
+    varchar_15 estado
+    timestamp momento
+  }
+  cliente |o--o{ pedido : "cliente_id"
+  pedido ||--|{ linea_pedido : "pedido_id"
+  producto ||--o{ linea_pedido : "producto_id"
+  linea_pedido ||--o{ linea_extra : "pedido_id, numero"
+  extra ||--o{ linea_extra : "extra_codigo"
+  pedido ||--|{ cambio_estado : "pedido_id"

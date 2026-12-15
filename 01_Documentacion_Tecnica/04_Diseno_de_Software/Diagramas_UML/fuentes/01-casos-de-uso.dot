@@ -1,0 +1,35 @@
+// Diagrama de casos de uso · The Bear (Graphviz). Actores a la izquierda/derecha, sistema al centro.
+digraph CasosDeUso {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, labelloc=t, label="Diagrama de casos de uso · The Bear Sistema de cafetería 1.0.0\n ", nodesep=0.25, ranksep=0.9, bgcolor=white];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, arrowhead=none, color="#555555"];
+
+  barista [shape=none, label="«actor»\nBarista", fontsize=12];
+  gerente [shape=none, label="«actor»\nGerente", fontsize=12];
+  cliente [shape=none, label="«actor»\nCliente\n(presencial)", fontsize=12];
+
+  subgraph cluster_sistema {
+    label="Sistema The Bear"; style="rounded"; color="#7a4b2a"; fontname="Helvetica-Bold"; fontsize=12; margin=14;
+    node [shape=ellipse, style=filled, fillcolor="#fff4e6", color="#7a4b2a"];
+    cu01 [label="CU-01 Iniciar / cerrar sesión\n(RF-01)"];
+    cu02 [label="CU-02 Consultar menú\n(RF-02)"];
+    cu03 [label="CU-03 Registrar pedido\n(RF-04, RF-05)"];
+    cu04 [label="CU-04 Personalizar bebida\ncon extras (RF-03)"];
+    cu05 [label="CU-05 Avanzar estado\ndel pedido (RF-06)"];
+    cu06 [label="CU-06 Cancelar pedido\n(RF-06)"];
+    cu07 [label="CU-07 Ver avisos de\npedido listo (RF-07)"];
+    cu08 [label="CU-08 Registrar cliente\nde lealtad (RF-08)"];
+    cu09 [label="CU-09 Consultar perfil\ny puntos (RF-09, RF-10)"];
+    cu10 [label="CU-10 Consultar reporte\nde ventas del día (RF-11)"];
+    cu11 [label="CU-11 Acumular puntos\nal entregar (RF-10)"];
+  }
+
+  barista -> {cu01 cu02 cu03 cu05 cu06 cu07 cu08 cu09};
+  gerente -> cu01; gerente -> cu10;
+  gerente -> cu03 [style=dashed, label="hereda\nlo del barista"];
+  cliente -> cu08 [style=dotted, label="da sus datos"];
+  cu03 -> cu04 [style=dashed, arrowhead=vee, label="«extend»"];
+  cu03 -> cu02 [style=dashed, arrowhead=vee, label="«include»"];
+  cu05 -> cu11 [style=dashed, arrowhead=vee, label="«include»\n(al ENTREGAR)"];
+  cu05 -> cu07 [style=dashed, arrowhead=vee, label="«include»\n(al marcar LISTO)"];
+}

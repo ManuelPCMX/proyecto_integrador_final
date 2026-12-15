@@ -1,0 +1,35 @@
+// Diagrama de despliegue · instalación de una sucursal y entorno de pruebas de CI/CD
+digraph Despliegue {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, labelloc=t, label="Diagrama de despliegue · The Bear 1.0.0\n ", nodesep=0.5, ranksep=1.0, bgcolor=white, compound=true];
+  node  [fontname="Helvetica", fontsize=10, shape=box3d, style=filled, fillcolor="#f4f7fb", color="#33475b"];
+  edge  [fontname="Helvetica", fontsize=9, color="#33475b"];
+
+  subgraph cluster_caja {
+    label="«dispositivo» Equipo de caja de la sucursal\n(Windows 10+/Linux/macOS, 4 GB RAM)"; style="rounded"; color="#33475b";
+    nav [label="«entorno de ejecución»\nNavegador (Chrome, Edge, Firefox)", shape=box];
+    subgraph cluster_jvm {
+      label="«entorno de ejecución» JRE 17+"; style="dashed"; color="#7a4b2a";
+      jar [label="«artefacto»\nthebear-cafeteria-1.0.0.jar", shape=note, fillcolor="#fff4e6", color="#7a4b2a"];
+    }
+    cfg [label="«artefacto»\nconfig/aplicacion.properties", shape=note, fillcolor="#ffffff"];
+    dat [label="«almacén»\ndatos/*.json", shape=cylinder, fillcolor="#eef7ee", color="#2d6a3e"];
+    res [label="«almacén»\nrespaldos/AAAAMMDD-HHMM/", shape=cylinder, fillcolor="#eef7ee", color="#2d6a3e"];
+  }
+  subgraph cluster_barra {
+    label="«dispositivo» Tableta de barra (opcional)"; style="rounded"; color="#33475b";
+    nav2 [label="«entorno de ejecución»\nNavegador", shape=box];
+  }
+  subgraph cluster_gh {
+    label="«nube» GitHub"; style="rounded"; color="#24292f";
+    act [label="«nodo» Runner ubuntu-latest\n(GitHub Actions, entorno «pruebas»)", fillcolor="#f6f8fa"];
+    rel [label="«artefacto» Release vX.Y.Z\nJAR + ZIP + SHA256SUMS.txt", shape=note, fillcolor="#ffffff"];
+  }
+
+  nav -> jar [label="HTTP 127.0.0.1:8080"];
+  nav2 -> jar [label="HTTP LAN :8080\n(solo si host=0.0.0.0\ny red de confianza)", style=dashed];
+  jar -> cfg [label="lee al iniciar"];
+  jar -> dat [label="E/S de archivos"];
+  dat -> res [label="respaldar.sh /\nrestaurar.sh", style=dashed];
+  act -> rel [label="publica (etiqueta v*)"];
+  rel -> jar [label="descarga + verificación\nSHA-256 (instalación)", style=dashed, lhead=cluster_jvm];
+}

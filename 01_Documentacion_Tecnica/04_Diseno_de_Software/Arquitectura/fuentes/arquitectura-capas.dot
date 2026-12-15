@@ -1,0 +1,31 @@
+// Vista de arquitectura · monolito modular en capas
+digraph Arquitectura {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, labelloc=t, label="Arquitectura · Monolito modular en capas (estilo cliente-servidor local)\n ", nodesep=0.35, ranksep=0.45, bgcolor=white, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, width=2.2];
+  edge  [color="#555555", arrowhead=vee];
+
+  subgraph cluster_cliente { label="Cliente: navegador"; style="rounded,filled"; fillcolor="#fff4e6"; color="#7a4b2a";
+    spa [label="SPA en HTML/CSS/JS sin bibliotecas\nVistas: Caja · Tablero · Clientes · Reportes", fillcolor="#ffffff"]; }
+  subgraph cluster_pres { label="Capa de presentación (web)"; style="rounded,filled"; fillcolor="#eef4ff"; color="#2c4a7a";
+    srv [label="ServidorWeb\n(HttpServer del JDK, 8 hilos)", fillcolor="#ffffff"];
+    api [label="ManejadorApi + RutasApi\nJSON · códigos HTTP", fillcolor="#ffffff"];
+    seg [label="Seguridad\nsesión · CSRF · bloqueo · cabeceras", fillcolor="#ffffff"]; }
+  subgraph cluster_apl { label="Capa de aplicación"; style="rounded,filled"; fillcolor="#f3f0ff"; color="#4b3a8c";
+    fac [label="CafeteriaFachada «Facade»\nun método por caso de uso", fillcolor="#ffffff"];
+    dto [label="DTO + Mapeadores «DTO»\nnunca expone hashes ni entidades", fillcolor="#ffffff"]; }
+  subgraph cluster_dom { label="Capa de dominio (sin dependencias hacia arriba)"; style="rounded,filled"; fillcolor="#eef7ee"; color="#2d6a3e";
+    d1 [label="Pedido + FaseDelPedido «State»\nConstructorPedido «Builder»", fillcolor="#ffffff"];
+    d2 [label="ArticuloVendible / ExtraDecorador «Decorator»\nPublicadorPedidos «Observer»", fillcolor="#ffffff"];
+    d3 [label="ServicioReportes / ReportesProtegidos «Proxy»\nClienteLealtad · NivelLealtad", fillcolor="#ffffff"]; }
+  subgraph cluster_inf { label="Infraestructura"; style="rounded,filled"; fillcolor="#f6f6f6"; color="#555555";
+    rep [label="Repositorios «Repository»\nAlmacenJson (escritura atómica)", fillcolor="#ffffff"];
+    not [label="Notificaciones\nPantallaBarra · AvisoCorreoSimulado", fillcolor="#ffffff"];
+    cfg [label="Configuración\n.properties + variables THEBEAR_*", fillcolor="#ffffff"]; }
+  fs [label="Sistema de archivos\ndatos/*.json", shape=cylinder, fillcolor="#ffffff"];
+
+  spa -> srv [label=" HTTP/JSON ", fontsize=9];
+  srv -> api; api -> seg; api -> fac; fac -> dto;
+  fac -> d1; fac -> d2; fac -> d3;
+  fac -> rep; rep -> fs; not -> d2 [style=dashed, label=" implementa\n OyentePedido", fontsize=9];
+  {rank=same; d1; d2; d3}
+}
