@@ -200,7 +200,7 @@ CAMBIOS = [
     ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "776189f / merge 52e7ca5"),
     ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "c2b3132"),
     ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "55482b1"),
-    ("SC-06", "Fotos de productos en el menú, página de créditos, banner e infografía", "Facilitar reconocer los productos en caja (RNF-10) y presentar el proyecto", "Interfaz web, servidor de estáticos (lista blanca), manual y documentos", "Aprobado e integrado", "✍ commit «Fotos de productos…»"),
+    ("SC-06", "Fotos de productos en el menú, página de créditos, banner e infografía", "Facilitar reconocer los productos en caja (RNF-10) y presentar el proyecto", "Interfaz web, servidor de estáticos (lista blanca), manual y documentos", "Aprobado e integrado", "d53e865"),
     ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "7aca856"),
     ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "06d8598"),
 ]
