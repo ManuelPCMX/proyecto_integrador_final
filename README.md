@@ -23,7 +23,8 @@ Todo pasa por una fachada (Facade) y DTO. Sin dependencias de ejecución; datos 
 ```bash
 cd 03_Software
 ./scripts/compilar.sh && ./scripts/probar.sh   # 52 pruebas
-./scripts/ejecutar.sh                          # http://127.0.0.1:8080  (usuarios en el Manual)
+./scripts/ejecutar.sh --cambiar-contrasena ana.barista   # primer uso: el sistema no trae contraseñas
+./scripts/ejecutar.sh                          # http://127.0.0.1:8080
 ```
 
 ## Índice de entregables

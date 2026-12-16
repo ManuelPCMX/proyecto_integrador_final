@@ -47,6 +47,7 @@ public class SeguridadTest {
      * @return el servicio
      */
     private ServicioAutenticacion autenticacion() {
+        Datos.asignarContrasenas(carpeta.getRoot().toPath());
         return new ServicioAutenticacion(new RepositorioEmpleados(new AlmacenJson(carpeta.getRoot().toPath())),
                 new ServicioContrasenas(1_000), new LimitadorIntentos(5, Duration.ofMinutes(5), reloj));
     }
@@ -55,8 +56,8 @@ public class SeguridadTest {
     @Test
     public void iniciaSesion() {
         ServicioAutenticacion auth = autenticacion();
-        assertEquals(Rol.GERENTE, auth.iniciarSesion("marta.gerente", "ClaveRetirada2").rol());
-        assertEquals(Rol.BARISTA, auth.iniciarSesion(" ANA.BARISTA ", "ClaveRetirada1").rol());
+        assertEquals(Rol.GERENTE, auth.iniciarSesion("marta.gerente", Datos.CLAVE_GERENTE).rol());
+        assertEquals(Rol.BARISTA, auth.iniciarSesion(" ANA.BARISTA ", Datos.CLAVE_BARISTA).rol());
         NoAutenticadoException malaClave = assertThrows(NoAutenticadoException.class,
                 () -> auth.iniciarSesion("ana.barista", "incorrecta1"));
         NoAutenticadoException noExiste = assertThrows(NoAutenticadoException.class,
@@ -72,11 +73,11 @@ public class SeguridadTest {
         for (int i = 0; i < 5; i++) {
             assertThrows(NoAutenticadoException.class, () -> auth.iniciarSesion("ana.barista", "mala-clave-1"));
         }
-        assertThrows(CuentaBloqueadaException.class, () -> auth.iniciarSesion("ana.barista", "ClaveRetirada1"));
+        assertThrows(CuentaBloqueadaException.class, () -> auth.iniciarSesion("ana.barista", Datos.CLAVE_BARISTA));
         reloj.adelantar(Duration.ofMinutes(4));
-        assertThrows(CuentaBloqueadaException.class, () -> auth.iniciarSesion("ana.barista", "ClaveRetirada1"));
+        assertThrows(CuentaBloqueadaException.class, () -> auth.iniciarSesion("ana.barista", Datos.CLAVE_BARISTA));
         reloj.adelantar(Duration.ofMinutes(2));
-        assertEquals("ana.barista", auth.iniciarSesion("ana.barista", "ClaveRetirada1").usuario());
+        assertEquals("ana.barista", auth.iniciarSesion("ana.barista", Datos.CLAVE_BARISTA).usuario());
     }
 
     /** RNF-04: la sesión expira tras 30 minutos sin actividad; el uso la renueva. */
@@ -95,5 +96,16 @@ public class SeguridadTest {
         assertFalse(sesiones.buscar(token).isPresent());
         assertFalse(sesiones.buscar("token-inventado").isPresent());
         assertFalse(sesiones.buscar(null).isPresent());
+    }
+
+    /** Una instalación nueva no trae contraseñas: nadie entra hasta asignarlas. */
+    @Test
+    public void sinContrasenaAsignadaNadieEntra() {
+        RepositorioEmpleados repo = new RepositorioEmpleados(new AlmacenJson(carpeta.getRoot().toPath()));
+        assertEquals(java.util.List.of("ana.barista", "marta.gerente"), repo.sinContrasena());
+        ServicioAutenticacion auth = new ServicioAutenticacion(repo, new ServicioContrasenas(1_000),
+                new LimitadorIntentos(5, Duration.ofMinutes(5), reloj));
+        assertThrows(NoAutenticadoException.class, () -> auth.iniciarSesion("ana.barista", ""));
+        assertThrows(NoAutenticadoException.class, () -> auth.iniciarSesion("ana.barista", "cualquier1"));
     }
 }

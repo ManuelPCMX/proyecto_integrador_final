@@ -11,10 +11,10 @@ Requisito: Java 17 o superior (java -version).
 4. Abra en el navegador: http://127.0.0.1:8080/
 
 La primera vez se crea la carpeta "datos" con el menú y datos ficticios de prueba.
-Usuarios de demostración (cámbielos antes de un uso real; ver el Manual de Usuario):
-  barista: ana.barista   gerente: marta.gerente
+El sistema se entrega SIN contraseñas: asigne una a cada cuenta antes del primer uso
+(barista: ana.barista   gerente: marta.gerente).
 
-Cambiar una contraseña (se pide sin mostrarla; 8 a 64 caracteres, con letra y número):
+Asignar o cambiar una contraseña (se pide sin mostrarla; 8 a 64 caracteres, con letra y número):
   Linux / macOS:    ./iniciar.sh --cambiar-contrasena ana.barista
   Windows:          iniciar.bat --cambiar-contrasena ana.barista
 

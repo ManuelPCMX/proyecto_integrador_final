@@ -4,7 +4,7 @@ import json, pathlib
 S = pathlib.Path("src/main/resources/semilla")
 q = lambda v: "'" + str(v).replace("'", "''") + "'"
 o = ["-- Datos ficticios equivalentes a la semilla de src/main/resources/semilla (generado con database/generar-datos-sql.py).",
-     "-- Las contraseñas de demostración del personal están documentadas en el Manual de Usuario; cámbielas antes de un uso real."]
+     "-- El personal no trae contraseña (hash vacío): se asigna en la instalación con --cambiar-contrasena."]
 for e in json.load(open(S / "empleados.json", encoding="utf-8")):
     o.append(f"INSERT INTO empleado VALUES ({q(e['usuario'])}, {q(e['nombre'])}, {q(e['rol'])}, {q(e['hashContrasena'])});")
 for c in json.load(open(S / "clientes.json", encoding="utf-8")):

@@ -1,6 +1,7 @@
 package com.thebear.cafeteria.integracion;
 
 import com.thebear.cafeteria.SistemaCafeteria;
+import com.thebear.cafeteria.apoyo.Datos;
 import com.thebear.cafeteria.apoyo.ClienteHttp;
 import com.thebear.cafeteria.apoyo.RelojAjustable;
 import com.thebear.cafeteria.config.Configuracion;
@@ -51,10 +52,11 @@ public class ApiIntegracionTest {
         Configuracion config = Configuracion.porDefecto().conDatosYPuerto(datos, 0);
         sistema = new SistemaCafeteria(new Configuracion(config.host(), 0, datos, 30, 5, 5, 1_000),
                 new RelojAjustable(Instant.parse("2026-12-15T16:00:00Z"), ZoneId.of("America/Mexico_City")));
+        Datos.asignarContrasenas(datos);
         sistema.arrancar();
         base = "http://127.0.0.1:" + sistema.puerto();
         barista = new ClienteHttp(base);
-        assertEquals(200, barista.iniciarSesion("ana.barista", "ClaveRetirada1").codigo());
+        assertEquals(200, barista.iniciarSesion("ana.barista", Datos.CLAVE_BARISTA).codigo());
     }
 
     /** Detiene el servidor. */
@@ -182,7 +184,7 @@ public class ApiIntegracionTest {
         assertEquals(401, anonimo.get("/api/pedidos").codigo());
         assertEquals(401, anonimo.post("/api/clientes", "{}").codigo());
         assertEquals(403, barista.postSinCsrf("/api/pedidos", "{}").codigo());
-        ClienteHttp.Respuesta login = new ClienteHttp(base).iniciarSesion("ana.barista", "ClaveRetirada1");
+        ClienteHttp.Respuesta login = new ClienteHttp(base).iniciarSesion("ana.barista", Datos.CLAVE_BARISTA);
         String cookie = login.cabecera("Set-Cookie");
         assertTrue(cookie.contains("HttpOnly"));
         assertTrue(cookie.contains("SameSite=Strict"));
@@ -200,7 +202,7 @@ public class ApiIntegracionTest {
         }
         assertEquals(403, barista.get("/api/reportes/ventas-hoy").codigo());
         ClienteHttp gerente = new ClienteHttp(base);
-        gerente.iniciarSesion("marta.gerente", "ClaveRetirada2");
+        gerente.iniciarSesion("marta.gerente", Datos.CLAVE_GERENTE);
         Map<String, Object> reporte = Json.leerObjeto(gerente.get("/api/reportes/ventas-hoy").cuerpo());
         assertEquals("$204.00", reporte.get("ventas"));
         assertEquals(1L, reporte.get("pedidosEntregados"));

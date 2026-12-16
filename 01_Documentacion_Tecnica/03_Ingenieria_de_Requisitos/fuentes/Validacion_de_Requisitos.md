@@ -32,7 +32,7 @@ liberar la versión 1.0.0, y registrar qué parte se validó con usuarios y qué
 | # | Observación | Cambio |
 |---|---|---|
 | V-01 | El criterio de RF-06 no decía qué pasa al cancelar un pedido listo | Se agregó «responde 409 con mensaje» |
-| V-02 | Las contraseñas de demostración no tenían forma segura de cambiarse | Nuevo cambio SC-02 (`--cambiar-contrasena`) |
+| V-02 | Las contraseñas del personal no tenían forma segura de asignarse y no deben publicarse | Cambios SC-02 (`--cambiar-contrasena`) y SC-05 (semilla sin contraseñas) |
 | V-03 | RNF-10 (usabilidad) no puede validarse sin una persona real | Se deja como pendiente y se registra el riesgo R-05 |
 
 ## 5. Acta de validación

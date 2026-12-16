@@ -56,6 +56,22 @@ public final class RepositorioEmpleados {
     }
 
     /**
+     * Usuarios que todavía no tienen contraseña asignada (instalación nueva).
+     *
+     * @return usuarios sin contraseña, en el orden del archivo
+     */
+    public List<String> sinContrasena() {
+        List<String> usuarios = new ArrayList<>();
+        for (Object elemento : almacen.leerArreglo(ARCHIVO)) {
+            Map<?, ?> m = (Map<?, ?>) elemento;
+            if (Campos.texto(m, "hashContrasena").isBlank()) {
+                usuarios.add(Campos.texto(m, "usuario"));
+            }
+        }
+        return usuarios;
+    }
+
+    /**
      * Busca un empleado por usuario.
      *
      * @param usuario nombre de usuario

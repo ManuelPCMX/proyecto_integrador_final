@@ -1,7 +1,7 @@
 -- Datos ficticios equivalentes a la semilla de src/main/resources/semilla (generado con database/generar-datos-sql.py).
--- Las contraseñas de demostración del personal están documentadas en el Manual de Usuario; cámbielas antes de un uso real.
-INSERT INTO empleado VALUES ('ana.barista', 'Ana Torres', 'BARISTA', 'pbkdf2$310000$rjMugTFnH0EC6xjIPSaoTw==$q9ZFuICWRsf6lOxHhWGJM47mxiEI86hLZKRXfN+yaxY=');
-INSERT INTO empleado VALUES ('marta.gerente', 'Marta Ríos', 'GERENTE', 'pbkdf2$310000$CFwPu7TokR7yiT6w5Ke9ig==$DJmCVQfGWNnj7ZcyOQVsBiOVFbmZM2w+ec7TyPo2gwg=');
+-- El personal no trae contraseña (hash vacío): se asigna en la instalación con --cambiar-contrasena.
+INSERT INTO empleado VALUES ('ana.barista', 'Ana Torres', 'BARISTA', '');
+INSERT INTO empleado VALUES ('marta.gerente', 'Marta Ríos', 'GERENTE', '');
 INSERT INTO cliente VALUES ('C-0001', 'Laura Gómez', 'laura.gomez@correo.mx', '5512345678', 'pbkdf2$310000$jDT0S8XUhT7vPpOW4KpNWg==$VRUdk7Tb5dx3uC+kZmLZO1DBVOpk4bxyA5+fnDAHSq4=', 1240);
 INSERT INTO cliente VALUES ('C-0002', 'Diego Ramírez', 'diego.ramirez@correo.mx', '5522223333', 'pbkdf2$310000$wtLPdhDAYGXK3rm00qPksQ==$Lu95GlHN/izFJCMJmonfChsgJX2TuTQTOgtIkXoQlI4=', 310);
 INSERT INTO cliente VALUES ('C-0003', 'Sofía Méndez', 'sofia.mendez@correo.mx', '5544445555', 'pbkdf2$310000$hZvNblyjDIQ53w1AKOxdbQ==$qPJCfs0oNc7p7aVtkSpm3TZbjXSTlJ7VMzpX0PaQkyY=', 40);

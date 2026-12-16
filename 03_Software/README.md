@@ -37,8 +37,9 @@ mvn package
 java -jar target/thebear-cafeteria-1.0.0.jar
 ```
 
-Usuarios de demostración (datos ficticios; contraseñas en el Manual de Usuario, cámbialas con
-`--cambiar-contrasena usuario`): `ana.barista` (BARISTA) y `marta.gerente` (GERENTE).
+Cuentas del personal: `ana.barista` (BARISTA) y `marta.gerente` (GERENTE). **Se entregan sin contraseña**;
+asígnalas antes del primer uso con `./scripts/ejecutar.sh --cambiar-contrasena ana.barista` (y lo mismo para
+`marta.gerente`). Las pruebas generan contraseñas temporales en cada ejecución.
 
 ## Configuración
 

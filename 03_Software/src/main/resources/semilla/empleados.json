@@ -3,12 +3,12 @@
     "usuario": "ana.barista",
     "nombre": "Ana Torres",
     "rol": "BARISTA",
-    "hashContrasena": "pbkdf2$310000$rjMugTFnH0EC6xjIPSaoTw==$q9ZFuICWRsf6lOxHhWGJM47mxiEI86hLZKRXfN+yaxY="
+    "hashContrasena": ""
   },
   {
     "usuario": "marta.gerente",
     "nombre": "Marta Ríos",
     "rol": "GERENTE",
-    "hashContrasena": "pbkdf2$310000$CFwPu7TokR7yiT6w5Ke9ig==$DJmCVQfGWNnj7ZcyOQVsBiOVFbmZM2w+ec7TyPo2gwg="
+    "hashContrasena": ""
   }
 ]

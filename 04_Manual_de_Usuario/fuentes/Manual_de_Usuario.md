@@ -33,18 +33,18 @@ Funciona en el navegador del equipo de caja y **no necesita internet**.
 La primera vez se crea la carpeta **datos** con un menú y clientes de ejemplo (ficticios).
 Detalles para el personal técnico: *Plan de Despliegue*.
 
-### Usuarios de demostración
-| Usuario | Rol | Contraseña de demostración |
-|---|---|---|
-| ana.barista | Barista | ClaveRetirada1 |
-| marta.gerente | Gerente | ClaveRetirada2 |
+### Primer uso: asignar las contraseñas del personal
+El sistema se entrega **sin contraseñas**, para que nadie pueda entrar con una clave conocida. Hay dos cuentas
+de personal: **ana.barista** (Barista) y **marta.gerente** (Gerente). Mientras no tengan contraseña, nadie puede
+entrar y la ventana del sistema muestra un aviso.
 
-> **Importante:** estas contraseñas son públicas porque vienen en este manual. Antes de usar el sistema en
-> una sucursal real, cámbielas:
-> - Linux o macOS: `./iniciar.sh --cambiar-contrasena ana.barista`
-> - Windows: `iniciar.bat --cambiar-contrasena ana.barista`
->
-> La nueva contraseña debe tener de 8 a 64 caracteres, con al menos una letra y un número.
+Antes de abrir la cafetería, con el sistema cerrado, asigne una contraseña a cada cuenta:
+- Linux o macOS: `./iniciar.sh --cambiar-contrasena ana.barista`
+- Windows: `iniciar.bat --cambiar-contrasena ana.barista`
+
+Repita lo mismo con `marta.gerente`. La contraseña se escribe sin que se vea en pantalla, debe tener de 8 a 64
+caracteres con al menos una letra y un número, y se guarda cifrada (nunca en texto). Use el mismo comando si
+alguien olvida su contraseña.
 
 ## 3. Iniciar sesión
 Escriba su usuario y contraseña y pulse **Iniciar sesión**.

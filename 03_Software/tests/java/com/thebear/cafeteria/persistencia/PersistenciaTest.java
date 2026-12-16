@@ -96,9 +96,11 @@ public class PersistenciaTest {
         AlmacenJson almacen = new AlmacenJson(carpeta.getRoot().toPath());
         RepositorioEmpleados repo = new RepositorioEmpleados(almacen);
         com.thebear.cafeteria.dominio.clientes.ServicioContrasenas s = new com.thebear.cafeteria.dominio.clientes.ServicioContrasenas(1_000);
+        assertTrue(repo.sinContrasena().contains("ana.barista"));
         assertTrue(repo.cambiarHash("ana.barista", s.calcularHash("NuevaClave2027")));
+        assertFalse(repo.sinContrasena().contains("ana.barista"));
         assertTrue(s.verificar("NuevaClave2027", repo.buscar("ana.barista").orElseThrow().hashContrasena()));
-        assertFalse(s.verificar("ClaveRetirada1", repo.buscar("ana.barista").orElseThrow().hashContrasena()));
+        assertFalse(s.verificar("OtraClave2027", repo.buscar("ana.barista").orElseThrow().hashContrasena()));
         assertTrue(repo.buscar("marta.gerente").isPresent());
         assertFalse(repo.cambiarHash("nadie", "x"));
     }

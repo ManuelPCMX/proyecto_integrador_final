@@ -71,7 +71,7 @@ public final class ServicioAutenticacion {
             throw new CuentaBloqueadaException("Demasiados intentos fallidos. Espere unos minutos e intente de nuevo");
         }
         Optional<Empleado> empleado = empleados.buscar(clave);
-        boolean correcta = contrasenas.verificar(contrasena, empleado.map(Empleado::hashContrasena).orElse(hashFicticio));
+        boolean correcta = contrasenas.verificar(contrasena, empleado.map(Empleado::hashContrasena).filter(h -> !h.isBlank()).orElse(hashFicticio));
         if (empleado.isEmpty() || !correcta) {
             limitador.registrarFallo(clave);
             AUDITORIA.warning(() -> "Inicio de sesión fallido: " + clave);

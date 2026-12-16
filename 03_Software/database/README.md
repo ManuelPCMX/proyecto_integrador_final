@@ -21,5 +21,5 @@ sqlite3 thebear.db < database/datos-ficticios.sql
 - Respaldar: `./scripts/respaldar.sh datos`.
 - Restaurar: `./scripts/restaurar.sh respaldos/datos-FECHA.tar.gz datos`.
 
-Todos los datos son **ficticios**. Las contraseñas de demostración están en el Manual de Usuario y deben
-cambiarse con `--cambiar-contrasena` antes de un uso real.
+Todos los datos son **ficticios**. El personal se entrega sin contraseña (hash vacío) y se asigna en la
+instalación con `--cambiar-contrasena`; ningún archivo del repositorio contiene contraseñas utilizables.

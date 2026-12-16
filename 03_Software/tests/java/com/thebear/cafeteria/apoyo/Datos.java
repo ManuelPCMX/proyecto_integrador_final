@@ -1,5 +1,8 @@
 package com.thebear.cafeteria.apoyo;
 
+import com.thebear.cafeteria.dominio.clientes.ServicioContrasenas;
+import com.thebear.cafeteria.persistencia.AlmacenJson;
+import com.thebear.cafeteria.persistencia.RepositorioEmpleados;
 import com.thebear.cafeteria.dominio.clientes.ClienteLealtad;
 import com.thebear.cafeteria.dominio.menu.Categoria;
 import com.thebear.cafeteria.dominio.menu.Menu;
@@ -7,6 +10,7 @@ import com.thebear.cafeteria.dominio.menu.Producto;
 import com.thebear.cafeteria.dominio.pedidos.ConstructorPedido;
 import com.thebear.cafeteria.dominio.pedidos.Pedido;
 
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.List;
 
@@ -54,5 +58,23 @@ public final class Datos {
      */
     public static Pedido pedidoLatte(String id) {
         return new ConstructorPedido(menu(), id, AHORA).agregar("B-03", 1, List.of()).construir();
+    }
+
+    /** Contraseña de prueba del barista; se genera en cada ejecución (no es una credencial real). */
+    public static final String CLAVE_BARISTA = "Prueba" + Long.toString(System.nanoTime(), 36) + "b1";
+
+    /** Contraseña de prueba de la gerente; se genera en cada ejecución. */
+    public static final String CLAVE_GERENTE = "Prueba" + Long.toString(System.nanoTime() + 7, 36) + "g2";
+
+    /**
+     * Crea la carpeta de datos desde la semilla (que no trae contraseñas) y asigna las de prueba.
+     *
+     * @param carpetaDatos carpeta de datos
+     */
+    public static void asignarContrasenas(Path carpetaDatos) {
+        RepositorioEmpleados repo = new RepositorioEmpleados(new AlmacenJson(carpetaDatos));
+        ServicioContrasenas s = new ServicioContrasenas(1_000);
+        repo.cambiarHash("ana.barista", s.calcularHash(CLAVE_BARISTA));
+        repo.cambiarHash("marta.gerente", s.calcularHash(CLAVE_GERENTE));
     }
 }

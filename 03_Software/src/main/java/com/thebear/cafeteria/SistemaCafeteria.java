@@ -25,6 +25,7 @@ import com.thebear.cafeteria.web.seguridad.Sesiones;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 /**
  * <b>Raíz de composición</b>: crea y conecta todos los componentes una sola vez. Es el único lugar
@@ -43,6 +44,12 @@ public final class SistemaCafeteria {
 
     /** Servidor web. */
     private final ServidorWeb servidor;
+
+    /** Bitácora del sistema. */
+    private static final Logger BITACORA = Logger.getLogger(SistemaCafeteria.class.getName());
+
+    /** Repositorio del personal (para avisar de cuentas sin contraseña). */
+    private final RepositorioEmpleados empleados;
 
     /**
      * Ensambla el sistema (sin arrancar el servidor).
@@ -66,7 +73,8 @@ public final class SistemaCafeteria {
                 new ReportesProtegidos(new GeneradorReportes(pedidos::listar, reloj.getZone())), publicador, pantalla,
                 reloj);
         Sesiones sesiones = new Sesiones(Duration.ofMinutes(configuracion.minutosSesion()), reloj);
-        ServicioAutenticacion autenticacion = new ServicioAutenticacion(new RepositorioEmpleados(almacen), contrasenas,
+        this.empleados = new RepositorioEmpleados(almacen);
+        ServicioAutenticacion autenticacion = new ServicioAutenticacion(empleados, contrasenas,
                 new LimitadorIntentos(configuracion.intentosMaximos(), Duration.ofMinutes(configuracion.minutosBloqueo()),
                         reloj));
         ManejadorApi api = new ManejadorApi(RutasApi.crear(fachada, autenticacion, sesiones,
@@ -76,6 +84,10 @@ public final class SistemaCafeteria {
 
     /** Arranca el servidor. */
     public void arrancar() {
+        for (String usuario : empleados.sinContrasena()) {
+            BITACORA.warning(() -> "El usuario " + usuario + " no tiene contraseña y no podrá entrar. Asígnela con: "
+                    + "--cambiar-contrasena " + usuario);
+        }
         servidor.arrancar();
     }
 

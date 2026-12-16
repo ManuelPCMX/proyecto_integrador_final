@@ -43,7 +43,7 @@ Instalación de **The Bear 1.0.0** en el equipo de caja de una sucursal (entorno
 
    Cualquier valor también puede darse con la variable de entorno `THEBEAR_<CLAVE>`.
 4. Iniciar con `iniciar.bat` (Windows) o `./iniciar.sh`. La primera vez se crea `datos/` desde la semilla.
-5. **Cambiar las contraseñas de demostración** antes de abrir:
+5. **Asignar las contraseñas del personal**: el sistema se entrega sin contraseñas y nadie puede entrar hasta asignarlas:
    - `./iniciar.sh --cambiar-contrasena ana.barista`
    - `./iniciar.sh --cambiar-contrasena marta.gerente`
 6. Verificar:
