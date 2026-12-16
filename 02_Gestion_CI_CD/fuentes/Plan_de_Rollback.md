@@ -43,10 +43,10 @@ Evidencia: ✍ captura 12 (Guía de evidencias, paso 7).
 Simulacro local ejecutado el 15/12/2026 con `02_Gestion_CI_CD/scripts/simulacro-respaldo-y-reversion.sh`:
 
 ```
-1. Instalar v1.0.0 y registrar un pedido            → versión=1.0.0 pedidos=1
-2. Respaldar los datos                              → respaldos/datos-20261215-091608.tar.gz
-3. Instalar versión nueva de prueba (9.9.9)         → versión=9.9.9 pedidos=2
-4. Revertir a v1.0.0 y restaurar el respaldo        → versión=1.0.0 pedidos=1
+1. Instalar v1.0.0, asignar contraseña y registrar un pedido → versión=1.0.0 pedidos=1
+2. Respaldar los datos                                      → respaldos/datos-20261215-190033.tar.gz
+3. Instalar versión nueva de prueba (9.9.9)                 → versión=9.9.9 pedidos=2
+4. Revertir a v1.0.0 y restaurar el respaldo                → versión=1.0.0 pedidos=1
 [OK] Reversión a v1.0.0 con los datos del respaldo
 ```
 

@@ -33,7 +33,7 @@ git push -u origin main
 
 1. Abre la pestaña **Actions**. El flujo **CI/CD** corre solo y muestra los trabajos Construcción, Pruebas, Calidad y Empaquetado.
 2. Captura → `01_ejecucion_exitosa_main.png`, con todos los trabajos en verde.
-3. Abre el trabajo **2 · Pruebas** y captura el resumen con `OK (52 tests)` → `02_resumen_pruebas.png`.
+3. Abre el trabajo **2 · Pruebas** y captura el resumen con `OK (53 tests)` → `02_resumen_pruebas.png`.
 4. Descarga el artefacto `reporte-pruebas` y guárdalo como `02_pruebas.txt`.
 5. Descarga también el informe de calidad.
 6. En **Settings → Environments** crea el entorno `pruebas`. Opcional: agrega "Required reviewers" para que el despliegue pida aprobación.
@@ -82,7 +82,7 @@ git push -u origin demo/fallo-controlado
 ```
 
 1. Abre un PR hacia `main`.
-2. El trabajo **2 · Pruebas** falla con `expected:<BRONCE> but was:<PLATA>` en `LealtadTest.nivelesEnSusLimites`. **Empaquetado** queda en gris (*skipped*), así que no se genera nada liberable. Ese comportamiento ya se comprobó localmente con el mismo cambio: 52 pruebas y 1 falla.
+2. El trabajo **2 · Pruebas** falla con `expected:<BRONCE> but was:<PLATA>` en `LealtadTest.nivelesEnSusLimites`. **Empaquetado** queda en gris (*skipped*), así que no se genera nada liberable. Ese comportamiento ya se comprobó localmente con el mismo cambio: 53 pruebas y 1 falla.
 3. Captura el PR bloqueado → `06_ejecucion_fallida_bloquea.png`.
 4. Captura el log con el error → `07_log_falla.png`.
 

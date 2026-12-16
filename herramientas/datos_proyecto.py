@@ -14,10 +14,10 @@ EJECUCION_LOCAL = {
     "fecha": "15/12/2026",
     "entorno": "Linux, OpenJDK 21 (compilando para Java 17), scripts de 03_Software/scripts",
     "reporte": "02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/pruebas_local.txt",
-    "total": 52,
+    "total": 53,
     "fallidas": 0,
     "arranque_ms": 3,
-    "p95_ms": 49,
+    "p95_ms": 48,
 }
 
 ORIGEN_DOC = "Análisis documental (CU de la materia)"
@@ -27,10 +27,10 @@ ORIGEN_RIESGO = "Análisis de riesgos"
 # (id, nombre, descripción, origen, prioridad, criterio de aceptación, casos de uso, pruebas automatizadas)
 REQUISITOS_FUNCIONALES = [
     ("RF-01", "Sesión y roles del personal",
-     "El personal inicia y cierra sesión con usuario y contraseña; el sistema distingue BARISTA y GERENTE.",
+     "El personal inicia y cierra sesión con usuario y contraseña; el sistema distingue BARISTA y GERENTE. La instalación se entrega sin contraseñas: se asignan con --cambiar-contrasena.",
      ORIGEN_DOC + " CU-14 Proxy; persona simulada Marta (gerente)", "Must",
      "Dado un usuario válido, al iniciar sesión ve la Caja; con datos incorrectos ve un mensaje único sin indicar cuál dato falló; sin sesión la API responde 401.",
-     "CU-01", "SeguridadTest.iniciaSesion; ApiIntegracionTest.controlDeAcceso"),
+     "CU-01", "SeguridadTest.iniciaSesion; sinContrasenaAsignadaNadieEntra; ApiIntegracionTest.controlDeAcceso"),
     ("RF-02", "Consultar menú",
      "Mostrar bebidas y alimentos con precio (IVA incluido) y disponibilidad; los no disponibles no se pueden vender.",
      ORIGEN_DOC + " CU-12 Flyweight / CU-15 Facade", "Must",
@@ -156,6 +156,7 @@ CASOS_DE_PRUEBA = [
     ("CP-23", "RF-13", "Salud y versión sin sesión", "Servidor iniciado", "GET /api/salud y /api/version sin cookie", "200 con estado OK y versión 1.0.0", "Integración", "ApiIntegracionTest.saludYVersion"),
     ("CP-24", "RNF-02", "Hash de contraseñas PBKDF2", "—", "Calcular hash dos veces de la misma contraseña y verificar correcta e incorrecta", "Formato pbkdf2$310000$…, sales distintas, verificación correcta", "Unitaria (seguridad)", "LealtadTest.hashDeContrasenas"),
     ("CP-25", "RNF-08 / RNF-09", "Controles de calidad interna y portabilidad", "Código fuente", "Ejecutar scripts/calidad.sh", "6/6 controles OK: Javadoc, secretos, arquitectura, XSS, tamaño, dependencias", "Análisis estático", "scripts/calidad.sh"),
+    ("CP-26", "RF-01 / RNF-02", "Instalación sin contraseñas publicadas", "Datos recién creados desde la semilla", "Listar cuentas sin contraseña; intentar entrar con contraseña vacía y con una cualquiera", "Ambas cuentas sin contraseña; ningún intento entra", "Seguridad", "SeguridadTest.sinContrasenaAsignadaNadieEntra"),
     ("CP-20", "RF-01…RF-11", "Recorrido de la interfaz web (sistema)", "Datos semilla, navegador", "Recorrer las 12 pantallas del manual: sesión, caja, extras, pedido, tablero, clientes, reporte",
      "Cada pantalla responde como indica el manual; sin errores de consola salvo 401/400 esperados", "Sistema (navegador automatizado)", "herramientas/capturar-pantallas.py"),
     ("CP-21", "RNF-10", "Usabilidad con una persona nueva", "Una persona que no conoce el sistema", "Pedirle registrar un latte con avena para llevar, sin ayuda, cronometrando",
@@ -172,17 +173,18 @@ RESULTADOS["CP-20"] = ("Pasó", _E["fecha"], "01_Documentacion_Tecnica/04_Diseno
 RESULTADOS["CP-21"] = ("No ejecutado", "✍", "✍ La realiza el estudiante con una persona real")
 RESULTADOS["CP-22"] = ("Pasó", _E["fecha"], "02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/simulacro_respaldo_y_reversion.txt")
 
-# Defectos reales encontrados durante el desarrollo: (id, título, severidad, requisito, detectado en, estado, corrección)
+# Defectos reales encontrados durante el desarrollo: (id, título, severidad, requisito, detectado en, estado, corrección, prueba posterior)
 DEFECTOS = [
     ("DEF-01", "Bajar el umbral de PLATA a 250 rompe la regla de niveles (fallo controlado del pipeline)", "Alta", "RF-05",
      "Prueba LealtadTest.nivelesEnSusLimites (local 15/12/2026; ✍ en GitHub Actions)", "Corregido (revertido)",
-     "git revert del cambio; pipeline en verde. Ver Guía de evidencias, pasos 4 y 5."),
+     "git revert del cambio; pipeline en verde. Ver Guía de evidencias, pasos 4 y 5.",
+     "LealtadTest.nivelesEnSusLimites vuelve a pasar (53/53)"),
     ("DEF-02", "El control de XSS de calidad.sh marcaba 'innerHTML' dentro de un comentario (falso positivo)", "Baja", "RNF-08",
-     "Ejecución de scripts/calidad.sh", "Corregido", "Se excluyen líneas de comentario del control."),
+     "Ejecución de scripts/calidad.sh", "Corregido", "Se excluyen líneas de comentario del control.", "calidad.sh 6/6 OK"),
     ("DEF-03", "Mensajes con '?' en lugar de acentos en consolas que no son UTF-8", "Baja", "RNF-09",
-     "Prueba del paquete instalado (--cambiar-contrasena)", "Corregido", "Lanzadores con -Dstdout.encoding=UTF-8 (commit bbbe6fb)."),
+     "Prueba del paquete instalado (--cambiar-contrasena)", "Corregido", "Lanzadores con -Dstdout.encoding=UTF-8 (commit bbbe6fb).", "--cambiar-contrasena en el paquete instalado muestra acentos correctos"),
     ("DEF-04", "El control de dependencias de calidad.sh truncaba el nombre del import y no detectaba bibliotecas externas", "Media", "RNF-09",
-     "Revisión del script de calidad", "Corregido", "Se compara la línea completa del import."),
+     "Revisión del script de calidad", "Corregido", "Se compara la línea completa del import.", "calidad.sh 6/6 OK"),
 ]
 
 DEFECTOS_CONOCIDOS = [
@@ -196,18 +198,26 @@ DEFECTOS_CONOCIDOS = [
 # Gestión de cambios (ver 02_Gestion_CI_CD/Registro_de_Cambios/Solicitudes_de_Cambio.md)
 CAMBIOS = [
     ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "1e95fee / merge 4655863"),
-    ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Las contraseñas de demostración no deben usarse en operación", "Aplicación y persistencia de empleados", "Aprobado e integrado", "4907b81"),
+    ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "4907b81"),
+    ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "3e628dc"),
     ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "ced757b"),
     ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "bbbe6fb"),
 ]
 
+# (id, riesgo, probabilidad, impacto, mitigación, estado, verificación de la mitigación)
 RIESGOS = [
-    ("R-01", "Pérdida o corrupción de los archivos de datos", "Media", "Alto", "Escritura atómica, respaldo diario con respaldar.sh, restauración probada", "Abierto (mitigado)"),
-    ("R-02", "Uso de las contraseñas de demostración en la sucursal", "Alta", "Alto", "Opción --cambiar-contrasena; aviso en manual y LEEME; lista de verificación de despliegue", "Abierto (mitigado)"),
-    ("R-03", "Una liberación con defectos llega a la caja", "Media", "Alto", "Pipeline bloquea si fallan pruebas o calidad; reversión manual probada; SHA-256", "Abierto (mitigado)"),
-    ("R-04", "El equipo de caja no tiene Java 17", "Media", "Medio", "Requisito en el Plan de Despliegue; verificación previa java -version", "Abierto"),
-    ("R-05", "Requisitos validados solo con personas simuladas", "Alta", "Medio", "Cuestionario y validación con un usuario real antes de la entrega (✍)", "Abierto"),
-    ("R-06", "Retraso por la carga de otras materias antes del 19/12/2026", "Media", "Medio", "Cronograma con holgura; evidencias de GitHub en los primeros días", "Abierto"),
+    ("R-01", "Pérdida o corrupción de los archivos de datos", "Media", "Alto", "Escritura atómica, respaldo diario con respaldar.sh, restauración probada", "Abierto (mitigado)",
+     "PersistenciaTest.escrituraSeguraYArchivoDanado; simulacro de respaldo y restauración (CP-22) OK 15/12/2026"),
+    ("R-02", "Contraseñas conocidas o publicadas permiten entrar al sistema", "Alta", "Alto", "Semilla sin contraseñas; aviso al arrancar; asignación con --cambiar-contrasena; hash PBKDF2", "Cerrado",
+     "CP-26 (SeguridadTest.sinContrasenaAsignadaNadieEntra) OK; búsqueda en el repositorio sin contraseñas utilizables"),
+    ("R-03", "Una liberación con defectos llega a la caja", "Media", "Alto", "Pipeline bloquea si fallan pruebas o calidad; reversión manual probada; SHA-256", "Abierto (mitigado)",
+     "Fallo controlado DEF-01 reproducido localmente (53 pruebas, 1 falla); ✍ captura de la ejecución bloqueada en GitHub"),
+    ("R-04", "El equipo de caja no tiene Java 17", "Media", "Medio", "Requisito en el Plan de Despliegue; verificación previa java -version", "Abierto",
+     "Lista de verificación previa del Plan de Despliegue; pipeline instala desde el ZIP en un equipo limpio con Java 17"),
+    ("R-05", "Requisitos validados solo con personas simuladas", "Alta", "Medio", "Entrevistas reales con compañeros (guía de entrevista) y prueba CP-21", "Abierto",
+     "✍ Registro de entrevistas y acta de validación firmados con respuestas reales"),
+    ("R-06", "Retraso por la carga de otras materias antes del 19/12/2026", "Media", "Medio", "Cronograma con holgura; evidencias de GitHub en los primeros días", "Abierto",
+     "✍ Avance del backlog (hoja Backlog, % de puntos terminados)"),
 ]
 
 
@@ -231,9 +241,9 @@ def tablas():
                                        [(r[0], r[6], r[7]) for r in REQUISITOS_FUNCIONALES]),
         "casos_prueba": tabla_markdown(["ID", "Requisito", "Caso", "Tipo", "Resultado", "Fecha"],
                                        [(c[0], c[1], c[2], c[6], RESULTADOS[c[0]][0], RESULTADOS[c[0]][1]) for c in CASOS_DE_PRUEBA]),
-        "defectos": tabla_markdown(["ID", "Defecto", "Severidad", "Requisito", "Estado", "Corrección"],
-                                   [(d[0], d[1], d[2], d[3], d[5], d[6]) for d in DEFECTOS]),
+        "defectos": tabla_markdown(["ID", "Defecto", "Severidad", "Requisito", "Estado", "Corrección", "Prueba posterior"],
+                                   [(d[0], d[1], d[2], d[3], d[5], d[6], d[7]) for d in DEFECTOS]),
         "defectos_conocidos": tabla_markdown(["ID", "Defecto o limitación conocida", "Severidad", "Tratamiento"], DEFECTOS_CONOCIDOS),
         "cambios": tabla_markdown(["ID", "Cambio", "Motivo", "Impacto", "Estado", "Commit"], CAMBIOS),
-        "riesgos": tabla_markdown(["ID", "Riesgo", "Probabilidad", "Impacto", "Mitigación", "Estado"], RIESGOS),
+        "riesgos": tabla_markdown(["ID", "Riesgo", "Probabilidad", "Impacto", "Mitigación", "Estado", "Verificación"], RIESGOS),
     }

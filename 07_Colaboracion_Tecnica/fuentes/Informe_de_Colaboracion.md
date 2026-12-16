@@ -17,18 +17,56 @@ dos compañeros: 4 contribuciones en total. Reemplaza cada ✍ y vuelve a genera
 
 ## 2. Contribuciones
 
-Tipos válidos:
-- revisión de PR con comentarios técnicos;
-- issue de defecto reproducible;
-- PR con corrección o prueba;
-- mejora de documentación o del pipeline.
+No cuentan los comentarios genéricos, las felicitaciones ni los cambios superficiales. Cada contribución debe
+ser técnica: revisión de código, pruebas, defectos, arquitectura, seguridad, refactorización o propuesta de mejora.
 
-| # | Repositorio | Tipo | Enlace (PR / issue / revisión) | Descripción técnica | Estado / respuesta del compañero | Evidencia |
-|---|---|---|---|---|---|---|
-| 1 | A | ✍ | ✍ | ✍ | ✍ | `Evidencias/contribucion-1.png` |
-| 2 | A | ✍ | ✍ | ✍ | ✍ | `Evidencias/contribucion-2.png` |
-| 3 | B | ✍ | ✍ | ✍ | ✍ | `Evidencias/contribucion-3.png` |
-| 4 | B | ✍ | ✍ | ✍ | ✍ | `Evidencias/contribucion-4.png` |
+### Contribución 1 · Proyecto A
+
+| Campo | Detalle |
+|---|---|
+| Proyecto y estudiante responsable | ✍ |
+| Problema u oportunidad identificada | ✍ |
+| Aportación realizada | ✍ (revisión de PR, issue de defecto, PR con prueba o corrección…) |
+| Justificación técnica | ✍ (principio, riesgo o norma que la respalda) |
+| Resultado obtenido o beneficio esperado | ✍ (¿lo aceptó, lo corrigió, qué mejora?) |
+| Enlace directo | ✍ https://github.com/… (issue, PR, commit o revisión) |
+| Evidencia | `Evidencias/contribucion-1.png` |
+
+### Contribución 2 · Proyecto A
+
+| Campo | Detalle |
+|---|---|
+| Proyecto y estudiante responsable | ✍ |
+| Problema u oportunidad identificada | ✍ |
+| Aportación realizada | ✍ (revisión de PR, issue de defecto, PR con prueba o corrección…) |
+| Justificación técnica | ✍ (principio, riesgo o norma que la respalda) |
+| Resultado obtenido o beneficio esperado | ✍ (¿lo aceptó, lo corrigió, qué mejora?) |
+| Enlace directo | ✍ https://github.com/… (issue, PR, commit o revisión) |
+| Evidencia | `Evidencias/contribucion-2.png` |
+
+### Contribución 3 · Proyecto B
+
+| Campo | Detalle |
+|---|---|
+| Proyecto y estudiante responsable | ✍ |
+| Problema u oportunidad identificada | ✍ |
+| Aportación realizada | ✍ (revisión de PR, issue de defecto, PR con prueba o corrección…) |
+| Justificación técnica | ✍ (principio, riesgo o norma que la respalda) |
+| Resultado obtenido o beneficio esperado | ✍ (¿lo aceptó, lo corrigió, qué mejora?) |
+| Enlace directo | ✍ https://github.com/… (issue, PR, commit o revisión) |
+| Evidencia | `Evidencias/contribucion-3.png` |
+
+### Contribución 4 · Proyecto B
+
+| Campo | Detalle |
+|---|---|
+| Proyecto y estudiante responsable | ✍ |
+| Problema u oportunidad identificada | ✍ |
+| Aportación realizada | ✍ (revisión de PR, issue de defecto, PR con prueba o corrección…) |
+| Justificación técnica | ✍ (principio, riesgo o norma que la respalda) |
+| Resultado obtenido o beneficio esperado | ✍ (¿lo aceptó, lo corrigió, qué mejora?) |
+| Enlace directo | ✍ https://github.com/… (issue, PR, commit o revisión) |
+| Evidencia | `Evidencias/contribucion-4.png` |
 
 ### Ideas de contribuciones útiles, para adaptar al proyecto del compañero
 - Revisar su PR con una lista de verificación: pruebas, nombres, manejo de errores, secretos.

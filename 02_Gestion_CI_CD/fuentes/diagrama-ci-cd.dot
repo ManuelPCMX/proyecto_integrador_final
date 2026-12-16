@@ -12,7 +12,7 @@ digraph CICD {
     pr [label="Pull Request\nplantilla + revisión de un par\nrama main protegida"]; }
   subgraph cluster_ci { label="Integración continua (en cada push y PR)"; style="rounded,filled"; fillcolor="#eef4ff"; color="#2c4a7a";
     b1 [label="1 · Construcción\njavac -Xlint:all -Werror"];
-    b2 [label="2 · Pruebas\nJUnit: 52 pruebas\nunitarias · integración\nseguridad · rendimiento"];
+    b2 [label="2 · Pruebas\nJUnit: 53 pruebas\nunitarias · integración\nseguridad · rendimiento"];
     b3 [label="3 · Calidad y seguridad\nJavadoc · secretos · arquitectura\nXSS · tamaño · dependencias"];
     b3b [label="3b · Revisión de\ndependencias (solo PR)"];
     b4 [label="4 · Empaquetado\nJAR + ZIP + SHA-256\n+ prueba de humo"]; }

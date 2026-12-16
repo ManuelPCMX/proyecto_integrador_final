@@ -18,8 +18,8 @@ FUENTE = "Arial"
 ENC = PatternFill("solid", fgColor="4A2C17")
 LLENAR = PatternFill("solid", fgColor="FFF2B3")
 BORDE = Border(*(Side(style="thin", color="CDB9A5"),) * 4)
-LOC_PRODUCCION = 2604  # líneas de código sin comentarios de src/main/java (15/12/2026)
-LOC_PRUEBAS = 938
+LOC_PRODUCCION = 2622  # líneas de código sin comentarios de src/main/java (15/12/2026)
+LOC_PRUEBAS = 964
 
 PRUEBAS_POR_CLASE = [  # (clase, número de pruebas, tipo, requisitos)
     ("ConstructorPedidoTest", 6, "Unitaria", "RF-02, RF-03, RF-04, RF-05"),
@@ -31,7 +31,7 @@ PRUEBAS_POR_CLASE = [  # (clase, número de pruebas, tipo, requisitos)
     ("ApiIntegracionTest", 9, "Integración (servidor real)", "RF-01 a RF-13, RNF-05, RNF-07"),
     ("RendimientoTest", 1, "Rendimiento", "RNF-01, RNF-06"),
     ("PersistenciaTest", 5, "Integración (archivos)", "RF-12, RNF-11"),
-    ("SeguridadTest", 3, "Seguridad (reloj simulado)", "RF-01, RNF-03, RNF-04"),
+    ("SeguridadTest", 4, "Seguridad (reloj simulado)", "RF-01, RNF-02, RNF-03, RNF-04"),
     ("JsonTest", 5, "Unitaria / seguridad", "RF-12, RNF-07"),
     ("MonedaTest", 3, "Unitaria", "RF-04, RF-11"),
 ]
@@ -70,6 +70,22 @@ def lista(ws, rango, opciones):
     dv = DataValidation(type="list", formula1='"' + ",".join(opciones) + '"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(rango)
+
+
+def casos_de_uso():
+    """Lee las especificaciones de Casos_de_Uso.md (fuente única) para la hoja «Casos de uso»."""
+    import re
+    texto = (RAIZ / "01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/fuentes/Casos_de_Uso.md").read_text(encoding="utf-8")
+    filas = []
+    for bloque in re.split(r"\n## ", texto)[1:]:
+        titulo, cuerpo = bloque.split("\n", 1)
+        ident, nombre = titulo.split(" · ", 1)
+        campo = lambda c: re.search(r"\| " + c + r" \| (.+?) \|", cuerpo).group(1)
+        principal = cuerpo.split("**Flujo principal**")[1].split("**Flujos alternos")[0].strip()
+        alternos = cuerpo.split("**Flujos alternos y excepciones**")[1].strip()
+        filas.append((ident, nombre, campo("Actor"), campo("Requisitos"), campo("Precondición"),
+                      principal, alternos.replace("- ", "• "), campo("Postcondición")))
+    return filas
 
 
 # ------------------------------------------------------------------ Backlog
@@ -152,14 +168,9 @@ def registro():
     hoja(wb, "Trazabilidad", ["Requisito", "Caso de uso", "Diseño (clases / patrón)", "Pruebas automatizadas",
                               "Casos de prueba", "¿Cubierto por prueba que pasó?"], traz, [11, 14, 34, 60, 22, 16])
 
-    cus = [("CU-01", "Iniciar / cerrar sesión", "Barista, Gerente", "RF-01"), ("CU-02", "Consultar menú", "Barista, Gerente", "RF-02"),
-           ("CU-03", "Registrar pedido", "Barista, Gerente", "RF-04, RF-05"), ("CU-04", "Personalizar bebida con extras", "Barista", "RF-03"),
-           ("CU-05", "Avanzar estado del pedido", "Barista, Gerente", "RF-06"), ("CU-06", "Cancelar pedido", "Barista, Gerente", "RF-06"),
-           ("CU-07", "Ver avisos de pedido listo", "Barista", "RF-07"), ("CU-08", "Registrar cliente de lealtad", "Barista", "RF-08"),
-           ("CU-09", "Consultar perfil y puntos", "Barista, Gerente", "RF-09, RF-10"), ("CU-10", "Consultar reporte de ventas", "Gerente", "RF-11"),
-           ("CU-11", "Acumular puntos al entregar", "Sistema", "RF-10")]
-    hoja(wb, "Casos de uso", ["ID", "Caso de uso", "Actor", "Requisitos", "Especificación"],
-         [c + ("Casos_de_Uso.pdf",) for c in cus], [8, 34, 18, 16, 22])
+    hoja(wb, "Casos de uso", ["ID", "Caso de uso", "Actores", "Requisitos", "Precondiciones", "Flujo principal",
+                              "Flujos alternativos y excepciones", "Poscondiciones"],
+         casos_de_uso(), [8, 26, 16, 14, 24, 70, 60, 30])
 
     hoja(wb, "Casos de prueba", ["ID", "Requisito", "Caso", "Precondición", "Pasos", "Resultado esperado", "Tipo", "Prueba automatizada / script"],
          d.CASOS_DE_PRUEBA, [8, 16, 32, 22, 45, 40, 22, 45])
@@ -188,14 +199,14 @@ def registro():
     ws.cell(n + 2, 1, "Total de pruebas JUnit").font = Font(name=FUENTE, bold=True)
     ws.cell(n + 2, 2, f"=SUM(B2:B{len(PRUEBAS_POR_CLASE)+1})").font = Font(name=FUENTE, bold=True)
 
-    ws = hoja(wb, "Defectos", ["ID", "Defecto", "Severidad", "Requisito", "Detectado en", "Estado", "Corrección"],
-              d.DEFECTOS + [(dc[0], dc[1], dc[2], "—", "Análisis (limitación conocida)", "Abierto (conocido)", dc[3]) for dc in d.DEFECTOS_CONOCIDOS],
-              [9, 55, 10, 10, 38, 18, 55])
+    ws = hoja(wb, "Defectos", ["ID", "Defecto", "Severidad", "Requisito", "Detectado en", "Estado", "Solución", "Prueba posterior"],
+              d.DEFECTOS + [(dc[0], dc[1], dc[2], "—", "Análisis (limitación conocida)", "Abierto (conocido)", dc[3], "—") for dc in d.DEFECTOS_CONOCIDOS],
+              [9, 50, 10, 10, 34, 18, 45, 38])
     lista(ws, "F2:F100", ["Abierto", "Abierto (conocido)", "Corregido", "Corregido (revertido)", "Cerrado"])
 
     hoja(wb, "Gestión de cambios", ["ID", "Cambio", "Motivo", "Impacto", "Estado", "Commit", "Issue / PR"],
          [c + ("✍",) for c in d.CAMBIOS], [8, 45, 40, 32, 18, 22, 14])
-    hoja(wb, "Riesgos", ["ID", "Riesgo", "Probabilidad", "Impacto", "Mitigación", "Estado"], d.RIESGOS, [7, 45, 12, 10, 60, 16])
+    hoja(wb, "Riesgos", ["ID", "Riesgo", "Probabilidad", "Impacto", "Mitigación", "Estado", "Verificación"], d.RIESGOS, [7, 40, 12, 10, 50, 16, 55])
 
     acept = [("1. RF Must verificados", "Trazabilidad / Resultados", f'=IF(COUNTIF(Trazabilidad!F2:F14,"No")=0,"Sí","No")'),
              ("2. Sin defectos críticos o altos abiertos", "Defectos", '=IF(COUNTIFS(Defectos!C2:C100,"Alta",Defectos!F2:F100,"Abierto")+COUNTIFS(Defectos!C2:C100,"Crítica",Defectos!F2:F100,"Abierto")=0,"Sí","No")'),
@@ -206,37 +217,71 @@ def registro():
              ("Usuario que acepta / fecha", "", "✍")]
     hoja(wb, "Aceptación", ["Criterio", "Evidencia", "¿Cumple?"], acept, [42, 40, 16])
 
+    # Indicadores mínimos de la tarea + complementarios: datos (numerador y denominador), fórmula, resultado e interpretación.
+    R = "Requisitos!$B$2:$B$100"; E = "Requisitos!$H$2:$H$100"
+    pct = lambda fila: f'=IF(D{fila}=0,"N/A",C{fila}/D{fila})'
+    def interp(fila, meta, bien, mal):
+        return (f'=IF(E{fila}="N/A","No aplica: el denominador es 0 (no hay datos que evaluar)",'
+                f'IF(E{fila}>={meta},"{bien}","{mal}"))')
     ind = [
-        ("Casos de prueba definidos", "=COUNTA('Casos de prueba'!A2:A100)", "0"),
-        ("Casos ejecutados", '=COUNTIF(Resultados!E2:E100,"Pasó")+COUNTIF(Resultados!E2:E100,"Falló")', "0"),
-        ("Casos aprobados", '=COUNTIF(Resultados!E2:E100,"Pasó")', "0"),
-        ("% de casos aprobados (aprobados / ejecutados)", '=IF(B3=0,"N/A",B4/B3)', "0.0%"),
-        ("% de casos ejecutados (ejecutados / definidos)", '=IF(B2=0,"N/A",B3/B2)', "0.0%"),
-        ("Requisitos totales", "=COUNTA(Requisitos!A2:A100)", "0"),
-        ("Requisitos cubiertos por una prueba que pasó", '=COUNTIF(Trazabilidad!F2:F100,"Sí")', "0"),
-        ("% de cobertura de requisitos", '=IF(B7=0,"N/A",B8/B7)', "0.0%"),
-        ("Pruebas JUnit automatizadas", f"=Automatización!B{len(auto)+3}", "0"),
-        ("% de casos de prueba automatizados", "=IF(B2=0,\"N/A\",(B2-COUNTIF('Casos de prueba'!H2:H100,\"Manual\"))/B2)", "0.0%"),
-        ("Defectos registrados (sin limitaciones conocidas)", '=COUNTA(Defectos!A2:A100)-COUNTIF(Defectos!F2:F100,"Abierto (conocido)")', "0"),
-        ("Defectos corregidos", '=COUNTIF(Defectos!F2:F100,"Corregido*")+COUNTIF(Defectos!F2:F100,"Cerrado")', "0"),
-        ("Eficiencia de corrección (corregidos / registrados)", '=IF(B12=0,"N/A",B13/B12)', "0.0%"),
-        ("Defectos abiertos de severidad crítica o alta", '=COUNTIFS(Defectos!C2:C100,"Alta",Defectos!F2:F100,"Abierto*")+COUNTIFS(Defectos!C2:C100,"Crítica",Defectos!F2:F100,"Abierto*")', "0"),
-        ("Tamaño del código de producción (LOC, sin comentarios)", LOC_PRODUCCION, "#,##0"),
-        ("Densidad de defectos (registrados por KLOC)", '=IF(B16=0,"N/A",B12/(B16/1000))', "0.00"),
-        ("Relación código de pruebas / producción", f'=IF(B16=0,"N/A",{LOC_PRUEBAS}/B16)', "0.00"),
-        ("Cambios registrados", "=COUNTA('Gestión de cambios'!A2:A100)", "0"),
-        ("Riesgos abiertos", '=COUNTIF(Riesgos!F2:F100,"Abierto*")', "0"),
-        ("Tiempo de respuesta p95 de /api/menu (ms) · meta < 200", d.EJECUCION_LOCAL["p95_ms"], "0"),
-        ("Tiempo de arranque (ms) · meta < 3000", d.EJECUCION_LOCAL["arranque_ms"], "0"),
+        ("Implementación funcional (%)", "RF implementados / RF definidos en el alcance × 100",
+         f'=COUNTIFS({R},"Funcional",{E},"Implementado*")', f'=COUNTIF({R},"Funcional")', 1,
+         "Todos los requisitos funcionales del alcance están implementados", "Faltan requisitos funcionales por implementar"),
+        ("Cobertura de trazabilidad (%)", "Requisitos completamente trazados (CU, diseño, prueba que pasó) / requisitos definidos × 100",
+         '=COUNTIF(Trazabilidad!$F$2:$F$100,"Sí")', "=COUNTA(Requisitos!$A$2:$A$100)", 1,
+         "Cada requisito está ligado a diseño, código y una prueba aprobada", "Hay requisitos sin prueba aprobada (ver hoja Trazabilidad, columna F = No)"),
+        ("Ejecución de pruebas (%)", "Casos ejecutados / casos planificados × 100",
+         '=COUNTIF(Resultados!$E$2:$E$100,"Pasó")+COUNTIF(Resultados!$E$2:$E$100,"Falló")', "=COUNTA('Casos de prueba'!$A$2:$A$100)", 1,
+         "Se ejecutaron todos los casos planificados", "Hay casos sin ejecutar (ver hoja Resultados: «No ejecutado»)"),
+        ("Aprobación de pruebas (%)", "Casos aprobados / casos ejecutados × 100",
+         '=COUNTIF(Resultados!$E$2:$E$100,"Pasó")', '=COUNTIF(Resultados!$E$2:$E$100,"Pasó")+COUNTIF(Resultados!$E$2:$E$100,"Falló")', 1,
+         "Todos los casos ejecutados pasaron", "Hay casos fallidos: revisar la hoja Defectos"),
+        ("Verificación no funcional (%)", "RNF verificados / RNF definidos en el alcance × 100",
+         f'=COUNTIFS({R},"No funcional*",{E},"Implementado y verificado")', f'=COUNTIF({R},"No funcional*")', 1,
+         "Todos los requisitos no funcionales fueron verificados con su métrica", "Hay RNF pendientes de verificar (RNF-10 requiere una prueba con usuario real)"),
+        ("Defectos críticos pendientes", "Número de defectos de severidad Crítica abiertos",
+         '=COUNTIFS(Defectos!$C$2:$C$100,"Crítica",Defectos!$F$2:$F$100,"Abierto")', None, None,
+         "", ""),
+        ("Eficiencia de corrección de defectos (%)", "Defectos corregidos / defectos registrados × 100",
+         '=COUNTIF(Defectos!$F$2:$F$100,"Corregido*")+COUNTIF(Defectos!$F$2:$F$100,"Cerrado")',
+         '=COUNTA(Defectos!$A$2:$A$100)-COUNTIF(Defectos!$F$2:$F$100,"Abierto (conocido)")', 1,
+         "Todos los defectos encontrados se corrigieron y se volvieron a probar", "Hay defectos abiertos"),
+        ("Automatización de casos de prueba (%)", "Casos con prueba automatizada o script / casos planificados × 100",
+         "=COUNTA('Casos de prueba'!$A$2:$A$100)-COUNTIF('Casos de prueba'!$H$2:$H$100,\"Manual\")", "=COUNTA('Casos de prueba'!$A$2:$A$100)", 0.8,
+         "La mayoría de los casos se pueden repetir automáticamente en CI", "Pocos casos automatizados: riesgo de regresiones"),
+        ("Densidad de defectos (por KLOC)", "Defectos registrados / (LOC de producción / 1000)",
+         '=COUNTA(Defectos!$A$2:$A$100)-COUNTIF(Defectos!$F$2:$F$100,"Abierto (conocido)")', f"={LOC_PRODUCCION}/1000", None,
+         "", ""),
+        ("Tiempo de respuesta p95 de /api/menu (ms)", "Percentil 95 de 100 peticiones (RendimientoTest)", d.EJECUCION_LOCAL["p95_ms"], None, None, "", ""),
+        ("Tiempo de arranque (ms)", "Medido por RendimientoTest", d.EJECUCION_LOCAL["arranque_ms"], None, None, "", ""),
     ]
-    ws = hoja(wb, "Indicadores", ["Indicador", "Valor"], [(a, b) for a, b, _ in ind], [58, 16])
-    for i, (_, _, fmt) in enumerate(ind, 2):
-        ws.cell(i, 2).number_format = fmt
-        ws.cell(i, 2).alignment = Alignment(horizontal="right")
-        if not str(ws.cell(i, 2).value).startswith("="):
-            ws.cell(i, 2).font = Font(name=FUENTE, size=10, color="0000FF")
-    nota(ws, f"Valores en azul: datos medidos el {d.EJECUCION_LOCAL['fecha']} (LOC con grep sin comentarios; tiempos de RendimientoTest). "
-             "El resto son fórmulas; muestran N/A cuando el denominador es 0.")
+    filas = []
+    for k, (nombre, formula, num, den, meta, bien, mal) in enumerate(ind, 2):
+        if nombre.endswith("(%)"):
+            resultado, interpretacion, meta_txt = pct(k), interp(k, meta, bien, mal), meta
+        elif nombre.startswith("Defectos críticos"):
+            resultado = f"=C{k}"; meta_txt = 0
+            interpretacion = f'=IF(E{k}=0,"Sin defectos críticos abiertos: no hay bloqueo para liberar","Hay defectos críticos abiertos: no liberar")'
+        elif nombre.startswith("Densidad"):
+            resultado = f'=IF(D{k}=0,"N/A",C{k}/D{k})'; meta_txt = "—"
+            interpretacion = f'=IF(E{k}="N/A","No aplica","Defectos encontrados por cada 1000 líneas; sirve para comparar entre versiones")'
+        else:
+            resultado = f"=C{k}"; meta_txt = 200 if "p95" in nombre else 3000
+            interpretacion = f'=IF(E{k}<F{k},"Cumple la meta del RNF (< "&F{k}&" ms)","No cumple la meta del RNF")'
+        filas.append((nombre, formula, num, den if den is not None else "—", resultado, meta_txt, interpretacion))
+    ws = hoja(wb, "Indicadores", ["Indicador", "Fórmula", "Dato: numerador / valor", "Dato: denominador", "Resultado", "Meta", "Interpretación"],
+              filas, [34, 46, 16, 16, 12, 10, 60])
+    for k, (nombre, *_r) in enumerate(ind, 2):
+        ws.cell(k, 5).number_format = "0.0%" if nombre.endswith("(%)") else "0.00" if nombre.startswith("Densidad") else "0"
+        if nombre.endswith("(%)"):
+            ws.cell(k, 6).number_format = "0%"
+        for col in (3, 4, 5, 6):
+            ws.cell(k, col).alignment = Alignment(horizontal="right", vertical="top")
+        if not str(ws.cell(k, 3).value).startswith("="):
+            ws.cell(k, 3).font = Font(name=FUENTE, size=10, color="0000FF")
+        ws.cell(k, 5).font = Font(name=FUENTE, size=10, bold=True)
+    nota(ws, f"Valores en azul: medidos el {d.EJECUCION_LOCAL['fecha']} por RendimientoTest; LOC de producción ({LOC_PRODUCCION}) contadas sin comentarios ni líneas vacías. "
+             "Las demás celdas son fórmulas sobre las otras hojas; si un denominador es 0 el indicador muestra N/A y la interpretación lo justifica.")
     destino = RAIZ / "05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx"
     destino.parent.mkdir(parents=True, exist_ok=True)
     wb.save(destino)

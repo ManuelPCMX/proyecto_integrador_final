@@ -26,7 +26,7 @@ Diagrama general (detalles y relaciones «include»/«extend» en *Diagramas UML
 |---|---|
 | Actor | Barista, Gerente |
 | Requisitos | RF-01, RNF-03, RNF-04 |
-| Precondición | El empleado tiene usuario activo |
+| Precondición | El empleado tiene usuario con contraseña asignada (`--cambiar-contrasena`; la instalación no trae contraseñas) |
 | Postcondición | Sesión abierta y cookie HttpOnly emitida, o sesión cerrada. |
 
 **Flujo principal**

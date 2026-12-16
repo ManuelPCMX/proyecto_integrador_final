@@ -9,7 +9,7 @@ lealtad y consultar las ventas del día. **Sin dependencias de ejecución**: sol
 |---|---|
 | `src/main/java` | Código fuente (paquete `com.thebear.cafeteria`): `dominio`, `aplicacion`, `persistencia`, `notificaciones`, `web`, `config`, `util` |
 | `src/main/resources` | Interfaz web (`web/`) y datos ficticios iniciales (`semilla/`) |
-| `tests/java` | 52 pruebas JUnit 4: unitarias, integración, seguridad y rendimiento |
+| `tests/java` | 53 pruebas JUnit 4: unitarias, integración, seguridad y rendimiento |
 | `config` | `aplicacion.properties.ejemplo` (copiar a `aplicacion.properties`, que Git ignora) |
 | `database` | Esquema SQL de referencia, datos ficticios en SQL y explicación del almacenamiento JSON |
 | `scripts` | Compilar, probar, calidad, empaquetar, ejecutar, prueba de humo, respaldo y restauración (`windows/` para .bat) |
@@ -22,7 +22,7 @@ Requisito: **JDK 17 o superior**. Ejecuta desde esta carpeta:
 
 ```bash
 ./scripts/compilar.sh          # compila con -Xlint:all -Werror
-./scripts/probar.sh            # 52 pruebas → build/reportes/pruebas.txt
+./scripts/probar.sh            # 53 pruebas → build/reportes/pruebas.txt
 ./scripts/calidad.sh           # 6 controles de calidad y seguridad
 ./scripts/ejecutar.sh          # http://127.0.0.1:8080
 ```

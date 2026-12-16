@@ -14,7 +14,7 @@ Archivo de configuración: `.github/workflows/ci-cd.yml`. Fuente editable del di
 | Desarrollo | Rama `feature/`, `fix/`, `refactor/` | — | Código + pruebas; `compilar.sh`, `probar.sh`, `calidad.sh` locales | Definición de terminado (Plan del proyecto §3) | Historial de commits |
 | Integración | Pull Request a `main` | PR | Plantilla de PR, revisión de un compañero, checks obligatorios | Aprobación + checks en verde | Captura 04 y 05 |
 | 1 · Construcción | GitHub Actions | push / PR | `javac -Xlint:all -Werror` del código y las pruebas | 0 errores y 0 advertencias | Log del trabajo |
-| 2 · Pruebas | GitHub Actions | después de 1 | 52 pruebas JUnit; publica `reporte-pruebas` | 0 fallas | Captura 02, artefacto |
+| 2 · Pruebas | GitHub Actions | después de 1 | 53 pruebas JUnit; publica `reporte-pruebas` | 0 fallas | Captura 02, artefacto |
 | 3 · Calidad y seguridad | GitHub Actions | después de 1 | Javadoc, secretos, arquitectura, XSS, tamaño, dependencias; en PR además *dependency review* | 6/6 controles OK | Artefacto `informe-calidad` |
 | 4 · Empaquetado | GitHub Actions | después de 2 y 3 | JAR + ZIP + SHA256SUMS y prueba de humo del JAR | Humo OK | Artefacto `thebear-cafeteria-<sha>` |
 | 5 · Liberación | GitHub Actions | etiqueta `v*.*.*` | Verifica etiqueta = versión del código; crea la *Release* con artefactos y CHANGELOG | Release publicada | Captura 10 |
@@ -26,7 +26,7 @@ Archivo de configuración: `.github/workflows/ci-cd.yml`. Fuente editable del di
 ## Cómo bloquea una liberación defectuosa
 - Las etapas 4 a 7 dependen (`needs`) de las pruebas y de la calidad. Si una falla, no se empaqueta ni se libera.
 - La protección de la rama `main` exige los checks en verde para hacer merge.
-- Comprobado localmente con el cambio controlado DEF-01: 52 pruebas, 1 falla (`02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/fallo_controlado_local.txt`).
+- Comprobado localmente con el cambio controlado DEF-01: 53 pruebas, 1 falla (`02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/fallo_controlado_local.txt`).
 
 ## Secretos y permisos
 - El pipeline solo usa el `GITHUB_TOKEN` automático y tiene permisos mínimos: `contents: read`, y `write` únicamente en la liberación.

@@ -14,7 +14,7 @@
 | Código | `03_Software/` · rama `main` · etiqueta `v1.0.0` ✍ |
 | Artefactos | JAR, ZIP instalable y SHA256SUMS en la Release de GitHub ✍ |
 | Requisitos cubiertos | RF-01 a RF-13 y RNF-01 a RNF-11 (RNF-10 pendiente de prueba con usuario) |
-| Pruebas | 52 automatizadas en verde (15/12/2026) + recorrido de interfaz + simulacro de reversión |
+| Pruebas | 53 automatizadas en verde (15/12/2026) + recorrido de interfaz + simulacro de reversión |
 
 ## 2. Documentos de liberación
 

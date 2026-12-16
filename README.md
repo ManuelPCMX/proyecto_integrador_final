@@ -22,10 +22,20 @@ Todo pasa por una fachada (Facade) y DTO. Sin dependencias de ejecución; datos 
 
 ```bash
 cd 03_Software
-./scripts/compilar.sh && ./scripts/probar.sh   # 52 pruebas
+./scripts/compilar.sh && ./scripts/probar.sh   # 53 pruebas
 ./scripts/ejecutar.sh --cambiar-contrasena ana.barista   # primer uso: el sistema no trae contraseñas
 ./scripts/ejecutar.sh                          # http://127.0.0.1:8080
 ```
+
+## Instalación, configuración y pruebas
+
+| Tema | Dónde |
+|---|---|
+| Requisitos (JDK 17+), compilar, configurar (`config/aplicacion.properties` o variables `THEBEAR_*`), ejecutar y probar | [`03_Software/README.md`](03_Software/README.md) |
+| Instalar el paquete en un equipo, respaldar y revertir | [`Plan_de_Despliegue.pdf`](02_Gestion_CI_CD/Plan_de_Despliegue.pdf), [`Plan_de_Rollback.pdf`](02_Gestion_CI_CD/Plan_de_Rollback.pdf) |
+| Paquete instalable (JAR + ZIP + SHA-256) | Release `v1.0.0` del repositorio ✍ |
+
+El sistema **se entrega sin contraseñas**: antes del primer uso se asignan con `--cambiar-contrasena`.
 
 ## Índice de entregables
 
@@ -42,17 +52,17 @@ cd 03_Software
 | 3 | **Software** | [`03_Software/`](03_Software) — `src`, `tests`, `config`, `database`, `scripts`, [README](03_Software/README.md) |
 | 4 | **Manual de usuario** | [`04_Manual_de_Usuario/Manual_de_Usuario.pdf`](04_Manual_de_Usuario/Manual_de_Usuario.pdf) |
 | 5 | **Pruebas y calidad** | [`05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx`](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) (11 hojas) y [`Evidencias/`](05_Pruebas_y_Calidad/Evidencias) |
-| 6 | **Video demostrativo** | `06_Video_Demostrativo/Demostracion.mp4` ✍ — [guion](06_Video_Demostrativo/Guion_del_Video.md) |
+| 6 | **Video demostrativo** | `06_Video_Demostrativo/Demostracion.mp4` ✍ (en el repositorio o como archivo de la Release v1.0.0) — [guion](06_Video_Demostrativo/Guion_del_Video.md) |
 | 7 | **Colaboración técnica** | [`07_Colaboracion_Tecnica/`](07_Colaboracion_Tecnica) — informe ✍ y evidencias ✍ |
 
 ## Estado honesto de las evidencias
 
 | Hecho y verificado (15/12/2026) | Pendiente del estudiante (✍) |
 |---|---|
-| Código, 52 pruebas en verde, 6/6 controles de calidad | Subir a GitHub y ejecutar el pipeline (Guía de evidencias) |
+| Código, 53 pruebas en verde, 6/6 controles de calidad | Subir a GitHub y ejecutar el pipeline (Guía de evidencias) |
 | Paquete, prueba de humo, simulacro de respaldo y reversión | Issues, PR revisado, ejecución fallida y corregida, release v1.0.0, rollback en Actions |
 | Fallo controlado reproducido localmente | Validación con un usuario real (CP-21) |
-| Documentos, diagramas y Excel con resultados reales | Video, 4 contribuciones a compañeros, conclusiones y datos personales |
+| Documentos, diagramas y Excel con resultados reales | Entrevistas reales ([guía](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Entrevistas/Guia_de_Entrevista.md)), video, 4 contribuciones a compañeros, conclusiones y datos personales |
 
 Nada marcado con ✍ debe llenarse con datos inventados.
 

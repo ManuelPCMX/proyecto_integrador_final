@@ -34,7 +34,7 @@ contraseñas y pipeline CI/CD.
 | Verificación | Resultado local (15/12/2026) | Resultado en GitHub Actions |
 |---|---|---|
 | Compilación sin advertencias | OK | ✍ |
-| Pruebas automatizadas | 52/52 en verde | ✍ |
+| Pruebas automatizadas | 53/53 en verde | ✍ |
 | Controles de calidad y seguridad | 6/6 OK | ✍ |
 | Prueba de humo del paquete | OK | ✍ |
 | Simulacro de respaldo y reversión | OK | ✍ (reversión manual) |

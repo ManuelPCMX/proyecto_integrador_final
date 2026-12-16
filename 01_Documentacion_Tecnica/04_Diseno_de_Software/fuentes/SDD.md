@@ -86,7 +86,7 @@ Manual de Usuario). Principios:
 
 | Amenaza (STRIDE) | Control | Requisito |
 |---|---|---|
-| Suplantación | PBKDF2, bloqueo tras 5 intentos, mensaje genérico, hash ficticio contra enumeración de usuarios | RNF-02, RNF-03 |
+| Suplantación | Instalación sin contraseñas (se asignan con `--cambiar-contrasena`), PBKDF2, bloqueo tras 5 intentos, mensaje genérico, hash ficticio contra enumeración de usuarios | RF-01, RNF-02, RNF-03 |
 | Manipulación | CSRF por cabecera, validación de entradas en dominio, límite de 16 KB | RNF-07 |
 | Repudio | Registro de auditoría `thebear.auditoria` (sesiones y reportes) | RF-11 |
 | Divulgación | DTO sin datos sensibles, `toString` seguro, CSP, nosniff, lista blanca de archivos | RNF-05, RNF-07 |

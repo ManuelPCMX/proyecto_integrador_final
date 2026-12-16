@@ -19,7 +19,7 @@ El proyecto cubre el ciclo completo:
 - requisitos con criterios de aceptación medibles;
 - diseño en UML;
 - construcción sin dependencias de ejecución;
-- 52 pruebas automatizadas;
+- 53 pruebas automatizadas;
 - pipeline de CI/CD en GitHub Actions con liberación, despliegue al entorno de pruebas y reversión;
 - documentos de liberación y mantenimiento.
 
@@ -35,7 +35,7 @@ sin internet ni licencias, con calidad verificable.
 | Producto funcional y reproducible | Compila desde cero con scripts; paquete ZIP instalable | Logrado |
 | Requisitos verificados | % de requisitos cubiertos por una prueba que pasó | 23 de 24 (95.8 %); RNF-10 pendiente con usuario |
 | Calidad interna | Advertencias de compilación y Javadoc; regla de capas | 0 advertencias; regla cumplida |
-| Rendimiento | p95 de /api/menu < 200 ms; arranque < 3 s | 49 ms; 3 ms (equipo de desarrollo) |
+| Rendimiento | p95 de /api/menu < 200 ms; arranque < 3 s | 48 ms; 3 ms (equipo de desarrollo) |
 | CI/CD | Pipeline con 7 etapas + reversión | Configurado y probado localmente; ejecución en GitHub ✍ |
 
 ## 4. Metodología
@@ -70,7 +70,7 @@ Ver *Patrones_y_Calidad_Interna.pdf*.
 
 ## 8. Construcción, pruebas y calidad
 - Java 17, compilado con `-Xlint:all -Werror` y Javadoc sin advertencias.
-- 52 pruebas JUnit: unitarias, integración con el servidor real, seguridad con reloj simulado y rendimiento.
+- 53 pruebas JUnit: unitarias, integración con el servidor real, seguridad con reloj simulado y rendimiento.
 - 25 casos de prueba trazados a requisitos en *Registro_de_Calidad.xlsx*, que tiene 11 hojas e indicadores calculados con fórmulas.
 
 Resultados reales:
