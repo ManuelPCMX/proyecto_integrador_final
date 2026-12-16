@@ -182,7 +182,7 @@ DEFECTOS = [
     ("DEF-02", "El control de XSS de calidad.sh marcaba 'innerHTML' dentro de un comentario (falso positivo)", "Baja", "RNF-08",
      "Ejecución de scripts/calidad.sh", "Corregido", "Se excluyen líneas de comentario del control.", "calidad.sh 6/6 OK"),
     ("DEF-03", "Mensajes con '?' en lugar de acentos en consolas que no son UTF-8", "Baja", "RNF-09",
-     "Prueba del paquete instalado (--cambiar-contrasena)", "Corregido", "Lanzadores con -Dstdout.encoding=UTF-8 (commit bbbe6fb).", "--cambiar-contrasena en el paquete instalado muestra acentos correctos"),
+     "Prueba del paquete instalado (--cambiar-contrasena)", "Corregido", "Lanzadores con -Dstdout.encoding=UTF-8 (commit 06d8598).", "--cambiar-contrasena en el paquete instalado muestra acentos correctos"),
     ("DEF-04", "El control de dependencias de calidad.sh truncaba el nombre del import y no detectaba bibliotecas externas", "Media", "RNF-09",
      "Revisión del script de calidad", "Corregido", "Se compara la línea completa del import.", "calidad.sh 6/6 OK"),
 ]
@@ -197,11 +197,11 @@ DEFECTOS_CONOCIDOS = [
 
 # Gestión de cambios (ver 02_Gestion_CI_CD/Registro_de_Cambios/Solicitudes_de_Cambio.md)
 CAMBIOS = [
-    ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "1e95fee / merge 4655863"),
-    ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "4907b81"),
-    ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "3e628dc"),
-    ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "ced757b"),
-    ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "bbbe6fb"),
+    ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "776189f / merge 52e7ca5"),
+    ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "c2b3132"),
+    ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "55482b1"),
+    ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "7aca856"),
+    ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "06d8598"),
 ]
 
 # (id, riesgo, probabilidad, impacto, mitigación, estado, verificación de la mitigación)

@@ -63,7 +63,7 @@ La cohesión se evalúa por el tipo de cohesión (escala de Yourdon y Constantin
 - *Switch statements* repetidos y *shotgun surgery*: agregar un estado (por ejemplo, «EN_CAMINO» para entregas) obligaba a modificar 4 lugares en 2 clases de 2 capas distintas.
 - Las condiciones de `esFinal()` y `puedeCancelarse()` duplicaban la misma información que el `switch`.
 
-### 3.2 Antes (commit e73abe5)
+### 3.2 Antes (commit ca79618)
 
 ```java
 // Pedido.java
@@ -91,7 +91,7 @@ private static String accionSiguiente(Pedido p) { return switch (p.estado()) {
     case LISTO -> "Entregar"; case ENTREGADO, CANCELADO -> null; }; }
 ```
 
-### 3.3 Después (rama `refactor/patron-estado`, commit 1e95fee, integrada en 4655863)
+### 3.3 Después (rama `refactor/patron-estado`, commit 776189f, integrada en 52e7ca5)
 
 ```java
 // FaseDelPedido.java — interfaz sellada: el compilador conoce todas las fases

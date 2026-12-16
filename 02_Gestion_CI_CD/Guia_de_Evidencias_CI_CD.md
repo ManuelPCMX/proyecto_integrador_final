@@ -42,7 +42,7 @@ git push -u origin main
 
 Crea los issues con las plantillas **Requisito o mejora** y **Defecto**:
 
-- **Issue A:** "SC-01 Refactorizar estados del pedido con patrón State". Ciérralo con referencia al merge `4655863`.
+- **Issue A:** "SC-01 Refactorizar estados del pedido con patrón State". Ciérralo con referencia al merge `52e7ca5`.
 - **Issue B:** "SC-02 Cambio de contraseñas del personal".
 - **Issue C (defecto):** "DEF-01 Cambio de umbral de lealtad rompe nivel PLATA". Lo usas en el paso 4.
 
