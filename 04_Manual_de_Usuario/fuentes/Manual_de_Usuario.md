@@ -62,7 +62,7 @@ Si se equivoca, verá **«Usuario o contraseña incorrectos»**. Por seguridad, 
 ## 4. Registrar un pedido (Caja)
 
 ### 4.1 Elegir productos
-La vista **Caja** muestra bebidas y alimentos con su precio, que ya incluye IVA. Los productos agotados aparecen
+La vista **Caja** muestra bebidas y alimentos con su foto y su precio, que ya incluye IVA. Los productos agotados aparecen
 en gris con la leyenda «No disponible hoy» y no se pueden elegir.
 
 ![Caja y menú](../../01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/03-caja-menu.png)
@@ -176,6 +176,10 @@ Para restaurar, siga el *Plan de Rollback*.
 | El teléfono debe tener de 10 a 13 dígitos | Teléfono incompleto | Escríbalo sin espacios |
 | La página no carga | El sistema no está iniciado | Abra iniciar.bat / iniciar.sh |
 
-## 10. Soporte
+## 10. Créditos de las fotos
+Las fotos de los productos son de licencia libre y solo ilustran. Los autores aparecen en el enlace
+**Créditos de las fotos**, al pie de la pantalla.
+
+## 11. Soporte
 Reporte fallas como *issue* en el repositorio, con la plantilla **Defecto**. Incluya los pasos y una captura de
 pantalla, pero **nunca** contraseñas.

@@ -12,6 +12,8 @@ trabajados durante el curso (CU-04 a CU-17) se describieron problemas de una ope
 - El programa de lealtad se lleva en tarjetas de sellos: no hay niveles ni descuentos automáticos.
 - La gerente no sabe cuánto se vendió en el día ni qué productos se venden más, hasta hacer cuentas al cierre.
 
+![The Bear](../../../imagenes/banner.jpg)
+
 ## 2. Visión del producto
 
 > **Para** el personal de una cafetería pequeña (baristas y gerente), **que** necesita registrar pedidos rápido y

@@ -7,7 +7,11 @@ import os, sys, time
 from playwright.sync_api import sync_playwright
 BASE='http://127.0.0.1:8090'; OUT=sys.argv[1]
 CLAVE_BARISTA=os.environ['CLAVE_BARISTA']; CLAVE_GERENTE=os.environ['CLAVE_GERENTE']
-def shot(p, nombre): p.screenshot(path=f'{OUT}/{nombre}.png'); print('ok', nombre)
+def shot(p, nombre):
+    # Espera a que las fotos del menú (carga diferida) terminen de cargar antes de capturar
+    p.evaluate("Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); }))")
+    p.wait_for_timeout(300)
+    p.screenshot(path=f'{OUT}/{nombre}.png'); print('ok', nombre)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-proxy-server'])
     ctx=b.new_context(viewport={'width':1366,'height':820}, locale='es-MX')

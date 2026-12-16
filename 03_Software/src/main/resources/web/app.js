@@ -91,14 +91,25 @@ async function cargarMenu() {
   for (const p of estado.menu.productos) {
     const tarjeta = crear('button', 'producto');
     tarjeta.type = 'button';
-    tarjeta.append(crear('strong', null, p.nombre), crear('span', 'precio', p.precio));
+    tarjeta.append(foto(p, 'foto'), crear('strong', null, p.nombre), crear('span', 'precio', p.precio));
     if (!p.disponible) { tarjeta.disabled = true; tarjeta.append(crear('span', 'etiqueta', 'No disponible hoy')); }
     tarjeta.addEventListener('click', () => abrirProducto(p));
     (p.categoria === 'BEBIDA' ? bebidas : alimentos).append(tarjeta);
   }
 }
+// Foto del producto (decorativa: el nombre ya está en texto). Si no existe, se quita sin romper la tarjeta.
+function foto(producto, clase) {
+  const img = document.createElement('img');
+  img.className = clase;
+  img.src = '/fotos/' + encodeURIComponent(producto.id) + '.jpg';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.addEventListener('error', () => img.remove());
+  return img;
+}
 function abrirProducto(producto) {
   estado.productoActual = producto;
+  $('dialogo-foto').replaceChildren(foto(producto, 'foto-grande'));
   $('dialogo-titulo').textContent = producto.nombre;
   $('dialogo-precio').textContent = 'Precio base ' + producto.precio;
   $('dialogo-cantidad').value = 1;

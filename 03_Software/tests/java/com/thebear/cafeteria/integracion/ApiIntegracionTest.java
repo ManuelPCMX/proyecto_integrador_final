@@ -222,5 +222,10 @@ public class ApiIntegracionTest {
         assertTrue(anonimo.get("/").cuerpo().contains("Sistema de cafetería"));
         assertEquals(404, anonimo.get("/../datos/clientes.json").codigo());
         assertEquals(404, anonimo.get("/semilla/empleados.json").codigo());
+        assertEquals(200, anonimo.get("/fotos/B-01.jpg").codigo());
+        assertEquals("image/jpeg", anonimo.get("/fotos/A-04.jpg").cabecera("Content-Type"));
+        assertEquals(404, anonimo.get("/fotos/../semilla/empleados.json").codigo());
+        assertEquals(404, anonimo.get("/fotos/C-01.jpg").codigo());
+        assertTrue(anonimo.get("/creditos-fotos.html").cuerpo().contains("Bex Walton"));
     }
 }

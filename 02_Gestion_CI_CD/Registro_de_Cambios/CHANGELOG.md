@@ -15,6 +15,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Opción `--cambiar-contrasena` para asignar las contraseñas del personal; la instalación se entrega sin contraseñas.
 - Pipeline CI/CD en GitHub Actions con liberación, despliegue al entorno de pruebas y reversión manual.
 
+- Fotos de los 12 productos en la Caja y en el cuadro de extras, con página de créditos de licencias.
+
 ### Cambiado
 - El ciclo de vida del pedido usa el patrón State (`FaseDelPedido`) en lugar de `switch` repetidos.
 

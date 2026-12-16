@@ -152,7 +152,7 @@ CASOS_DE_PRUEBA = [
     ("CP-16", "RF-12 / RNF-11", "Persistencia y archivo dañado", "Carpeta temporal", "Guardar, recrear repositorios; dañar un JSON", "Datos recuperados; error claro sin perder el archivo", "Integración", "PersistenciaTest.pedidosSobrevivenAlReinicio; escrituraSeguraYArchivoDanado"),
     ("CP-17", "RNF-03 / RNF-04", "Bloqueo y expiración de sesión", "Reloj ajustable", "5 fallos; esperar 5 min; 30 min sin actividad", "429 y desbloqueo; sesión expirada", "Unitaria (reloj simulado)", "SeguridadTest.bloqueaTrasCincoFallos; sesionesExpiranPorInactividad"),
     ("CP-18", "RNF-01 / RNF-06", "Rendimiento", "Servidor recién iniciado", "Medir arranque y 100 GET /api/menu", "Arranque < 3 s; p95 < 200 ms", "Rendimiento", "RendimientoTest.arranqueYTiempoDeRespuesta"),
-    ("CP-19", "RNF-07", "Cabeceras y lista blanca", "Servidor iniciado", "GET / y /api/menu; pedir /../pom.xml", "Cabeceras presentes; 404", "Seguridad", "ApiIntegracionTest.cabecerasYArchivosEstaticos"),
+    ("CP-19", "RNF-07", "Cabeceras, lista blanca y fotos", "Servidor iniciado", "GET / y /api/menu; pedir /../pom.xml; pedir /fotos/B-01.jpg, /fotos/C-01.jpg y /fotos/../semilla", "Cabeceras presentes; foto válida 200 image/jpeg; rutas no permitidas 404", "Seguridad", "ApiIntegracionTest.cabecerasYArchivosEstaticos"),
     ("CP-23", "RF-13", "Salud y versión sin sesión", "Servidor iniciado", "GET /api/salud y /api/version sin cookie", "200 con estado OK y versión 1.0.0", "Integración", "ApiIntegracionTest.saludYVersion"),
     ("CP-24", "RNF-02", "Hash de contraseñas PBKDF2", "—", "Calcular hash dos veces de la misma contraseña y verificar correcta e incorrecta", "Formato pbkdf2$310000$…, sales distintas, verificación correcta", "Unitaria (seguridad)", "LealtadTest.hashDeContrasenas"),
     ("CP-25", "RNF-08 / RNF-09", "Controles de calidad interna y portabilidad", "Código fuente", "Ejecutar scripts/calidad.sh", "6/6 controles OK: Javadoc, secretos, arquitectura, XSS, tamaño, dependencias", "Análisis estático", "scripts/calidad.sh"),
@@ -200,6 +200,7 @@ CAMBIOS = [
     ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "776189f / merge 52e7ca5"),
     ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "c2b3132"),
     ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "55482b1"),
+    ("SC-06", "Fotos de productos en el menú, página de créditos, banner e infografía", "Facilitar reconocer los productos en caja (RNF-10) y presentar el proyecto", "Interfaz web, servidor de estáticos (lista blanca), manual y documentos", "Aprobado e integrado", "✍ commit «Fotos de productos…»"),
     ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "7aca856"),
     ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "06d8598"),
 ]

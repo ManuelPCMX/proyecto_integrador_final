@@ -23,6 +23,8 @@ El proyecto cubre el ciclo completo:
 - pipeline de CI/CD en GitHub Actions con liberación, despliegue al entorno de pruebas y reversión;
 - documentos de liberación y mantenimiento.
 
+![Infografía del proyecto](../../imagenes/infografia.png)
+
 ## 2. Introducción y problema
 La operación en papel causa errores de cobro de extras, pedidos fuera de orden y falta de información de ventas
 (*Visión y alcance*, §1). El objetivo es un sistema que la propia cafetería pueda instalar en su equipo de caja

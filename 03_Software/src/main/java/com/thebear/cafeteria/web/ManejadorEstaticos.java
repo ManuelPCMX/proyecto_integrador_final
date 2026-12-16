@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
  * Sirve la interfaz web (HTML, CSS, JS e imágenes) desde los recursos de la aplicación.
@@ -22,7 +23,11 @@ public final class ManejadorEstaticos implements HttpHandler {
             "/app.css", "text/css; charset=utf-8",
             "/app.js", "text/javascript; charset=utf-8",
             "/logo-the-bear.jpg", "image/jpeg",
-            "/favicon.png", "image/png");
+            "/favicon.png", "image/png",
+            "/creditos-fotos.html", "text/html; charset=utf-8");
+
+    /** Fotos del menú: solo {@code /fotos/B-01.jpg} … {@code /fotos/A-99.jpg} (sin rutas relativas). */
+    private static final Pattern FOTO = Pattern.compile("^/fotos/[AB]-\\d{2}\\.jpg$");
 
     /** Crea el manejador. */
     public ManejadorEstaticos() {
@@ -36,7 +41,7 @@ public final class ManejadorEstaticos implements HttpHandler {
         if ("/".equals(ruta)) {
             ruta = "/index.html";
         }
-        String tipo = ARCHIVOS.get(ruta);
+        String tipo = FOTO.matcher(ruta).matches() ? "image/jpeg" : ARCHIVOS.get(ruta);
         if (!"GET".equals(intercambio.getRequestMethod()) || tipo == null) {
             byte[] mensaje = "No encontrado".getBytes(java.nio.charset.StandardCharsets.UTF_8);
             intercambio.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");

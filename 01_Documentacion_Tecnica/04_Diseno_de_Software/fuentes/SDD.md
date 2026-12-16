@@ -82,6 +82,13 @@ Manual de Usuario). Principios:
 - Contraste alto.
 - Etiquetas en todos los campos.
 
+Fotos de productos:
+- Cada producto del menú muestra una foto `fotos/<id>.jpg` de 600×400, con licencia libre (créditos en `/creditos-fotos.html`).
+- El servidor solo entrega rutas que cumplen `^/fotos/[AB]-\d{2}\.jpg$`, así que no hay forma de leer otros archivos.
+- Si falta una foto, la tarjeta se muestra sin ella.
+
+![Caja con fotos](../Prototipos/03-caja-menu.png)
+
 ## 9. Diseño de seguridad
 
 | Amenaza (STRIDE) | Control | Requisito |

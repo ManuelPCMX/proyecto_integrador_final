@@ -90,3 +90,15 @@ fieldset { border: 1px solid var(--borde); border-radius: 8px; margin-top: .8rem
   .caja, .dos-columnas, .tablero { grid-template-columns: 1fr; } .kpis.grandes { grid-template-columns: repeat(2, 1fr); }
   .cabecera { flex-wrap: wrap; } .pestanas { margin-left: 0; order: 3; width: 100%; }
 }
+
+/* Fotos del menú */
+.producto { padding: 0 0 .8rem; overflow: hidden; }
+.producto strong, .producto .precio, .producto .etiqueta { padding: 0 .8rem; }
+.producto img.foto { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: .6rem; background: var(--borde); }
+.producto:disabled img.foto { filter: grayscale(1); }
+#dialogo-foto img.foto-grande { display: block; width: 100%; max-width: 420px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); margin: 0 auto .6rem; }
+.creditos-fotos { font-size: .8rem; color: var(--sutil); text-align: center; margin: 1.5rem 0 .5rem; }
+.creditos-fotos a { color: var(--sutil); }
+.contenedor-creditos { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+.contenedor-creditos table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.contenedor-creditos th, .contenedor-creditos td { border-bottom: 1px solid var(--borde); padding: .4rem; text-align: left; }

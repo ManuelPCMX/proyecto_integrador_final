@@ -1,5 +1,7 @@
 # The Bear · Sistema de cafetería — Proyecto integrador
 
+![The Bear · Sistema de cafetería](imagenes/banner.jpg)
+
 ![CI/CD](https://github.com/USUARIO/REPOSITORIO/actions/workflows/ci-cd.yml/badge.svg)
 <!-- ✍ Cambia USUARIO/REPOSITORIO por los tuyos para que la insignia muestre el estado real del pipeline -->
 
@@ -17,6 +19,16 @@ Aplicación web local en Java 17 para una cafetería ficticia. Integra:
 - reporte de ventas del día protegido por rol (Proxy).
 
 Todo pasa por una fachada (Facade) y DTO. Sin dependencias de ejecución; datos ficticios.
+
+## Así se ve
+
+| Caja con fotos del menú | Extras de una bebida |
+|---|---|
+| ![Caja](01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/03-caja-menu.png) | ![Extras](01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/04-personalizar-bebida.png) |
+| **Tablero de pedidos** | **Reporte de la gerente** |
+| ![Tablero](01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/07-tablero-pedidos.png) | ![Reporte](01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/12-reporte-ventas.png) |
+
+Resumen visual del proyecto: [infografía](imagenes/infografia.png). Créditos de fotos: [CREDITOS_DE_IMAGENES.md](imagenes/CREDITOS_DE_IMAGENES.md).
 
 ## Inicio rápido
 
