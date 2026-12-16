@@ -32,6 +32,11 @@ Resumen visual del proyecto: [infografía](imagenes/infografia.png). Créditos d
 
 ## Inicio rápido
 
+**Windows:** doble clic en [`INICIAR_THE_BEAR.bat`](INICIAR_THE_BEAR.bat). Compila si hace falta, la primera vez pide
+las contraseñas del personal y abre `http://127.0.0.1:8080`. En Linux o macOS: `./iniciar-the-bear.sh`.
+
+Paso a paso desde la terminal:
+
 ```bash
 cd 03_Software
 ./scripts/compilar.sh && ./scripts/probar.sh   # 53 pruebas

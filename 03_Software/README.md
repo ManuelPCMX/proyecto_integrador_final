@@ -27,7 +27,10 @@ Requisito: **JDK 17 o superior**. Ejecuta desde esta carpeta:
 ./scripts/ejecutar.sh          # http://127.0.0.1:8080
 ```
 
-En Windows usa los equivalentes de `scripts\windows\` (`compilar.bat`, `probar.bat`, `ejecutar.bat`).
+En Windows usa los equivalentes de `scripts\windows\` (`compilar.bat`, `probar.bat`, `ejecutar.bat`), o haz
+doble clic en `INICIAR_THE_BEAR.bat` en la raíz del repositorio.
+
+`--preparar-primer-uso` pide la contraseña de cada cuenta que todavía no tenga una; si ya todas tienen, no hace nada.
 
 Con Maven (requiere internet la primera vez):
 

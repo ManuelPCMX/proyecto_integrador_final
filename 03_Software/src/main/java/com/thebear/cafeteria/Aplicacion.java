@@ -35,6 +35,7 @@ public final class Aplicacion {
      * @param args {@code --config ruta} para otro archivo de configuración;
      *             {@code --inicializar-datos} para crear los archivos de datos y salir;
      *             {@code --cambiar-contrasena usuario} para cambiar la contraseña de un empleado;
+     *             {@code --preparar-primer-uso} para asignar las contraseñas que falten;
      *             {@code --version} para mostrar la versión
      * @throws IOException si no se puede leer la configuración
      */
@@ -42,11 +43,13 @@ public final class Aplicacion {
         Path archivoConfig = Path.of("config", "aplicacion.properties");
         boolean soloInicializar = false;
         String usuarioACambiar = null;
+        boolean primerUso = false;
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
                 case "--config" -> archivoConfig = Path.of(args[++i]);
                 case "--inicializar-datos" -> soloInicializar = true;
                 case "--cambiar-contrasena" -> usuarioACambiar = args[++i];
+                case "--preparar-primer-uso" -> primerUso = true;
                 case "--version" -> {
                     System.out.println("The Bear · Sistema de cafetería " + Configuracion.VERSION);
                     return;
@@ -61,6 +64,9 @@ public final class Aplicacion {
         if (soloInicializar) {
             inicializarDatos(configuracion);
             return;
+        }
+        if (primerUso) {
+            System.exit(prepararPrimerUso(configuracion) ? 0 : 1);
         }
         if (usuarioACambiar != null) {
             System.exit(cambiarContrasena(configuracion, usuarioACambiar) ? 0 : 1);
@@ -98,14 +104,10 @@ public final class Aplicacion {
      * @throws IOException si no se puede leer la entrada
      */
     private static boolean cambiarContrasena(Configuracion configuracion, String usuario) throws IOException {
-        String nueva;
-        java.io.Console consola = System.console();
-        if (consola != null) {
-            char[] leida = consola.readPassword("Nueva contraseña para %s: ", usuario);
-            nueva = leida == null ? "" : new String(leida);
-        } else {
-            nueva = new java.io.BufferedReader(new java.io.InputStreamReader(System.in,
-                    java.nio.charset.StandardCharsets.UTF_8)).readLine();
+        String nueva = leerContrasena("Nueva contraseña para " + usuario + ": ");
+        if (System.console() != null && !nueva.equals(leerContrasena("Repítala para confirmar: "))) {
+            System.err.println("Las contraseñas no coinciden.");
+            return false;
         }
         try {
             ServicioContrasenas.validarPolitica(nueva);
@@ -117,5 +119,57 @@ public final class Aplicacion {
                 .cambiarHash(usuario, new ServicioContrasenas(configuracion.iteracionesHash()).calcularHash(nueva));
         System.out.println(cambiada ? "Contraseña de " + usuario + " actualizada." : "No existe el usuario " + usuario);
         return cambiada;
+    }
+
+    /** Entrada estándar compartida cuando no hay consola (por ejemplo, en scripts y pruebas). */
+    private static java.io.BufferedReader entrada;
+
+    /**
+     * Lee una contraseña sin mostrarla en la consola; sin consola, la lee de la entrada estándar.
+     *
+     * @param mensaje texto que se muestra antes de leer
+     * @return la contraseña leída (vacía si no hay más entrada)
+     * @throws IOException si no se puede leer la entrada
+     */
+    private static String leerContrasena(String mensaje) throws IOException {
+        java.io.Console consola = System.console();
+        if (consola != null) {
+            char[] leida = consola.readPassword("%s", mensaje);
+            return leida == null ? "" : new String(leida);
+        }
+        if (entrada == null) {
+            entrada = new java.io.BufferedReader(new java.io.InputStreamReader(System.in, java.nio.charset.StandardCharsets.UTF_8));
+        }
+        String linea = entrada.readLine();
+        return linea == null ? "" : linea;
+    }
+
+    /**
+     * Primer uso: pide la contraseña de cada empleado que todavía no tiene una (hasta 3 intentos por
+     * empleado). Si todos ya tienen contraseña, no hace nada.
+     *
+     * @param configuracion configuración
+     * @return {@code true} si al terminar todos los empleados tienen contraseña
+     * @throws IOException si no se puede leer la entrada
+     */
+    private static boolean prepararPrimerUso(Configuracion configuracion) throws IOException {
+        RepositorioEmpleados empleados = new RepositorioEmpleados(new AlmacenJson(configuracion.carpetaDatos()));
+        java.util.List<String> pendientes = empleados.sinContrasena();
+        if (pendientes.isEmpty()) {
+            return true;
+        }
+        System.out.println("Primer uso: asigne una contraseña a cada cuenta del personal.");
+        System.out.println("Debe tener de 8 a 64 caracteres, con al menos una letra y un número. No se verá al escribirla.");
+        for (String usuario : pendientes) {
+            boolean lista = false;
+            for (int intento = 1; intento <= 3 && !lista; intento++) {
+                lista = cambiarContrasena(configuracion, usuario);
+            }
+            if (!lista) {
+                System.err.println("No se asignó la contraseña de " + usuario + ". Vuelva a intentarlo.");
+                return false;
+            }
+        }
+        return true;
     }
 }
