@@ -20,15 +20,28 @@ CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.whi
 
 LOGO = (RAIZ / "03_Software/src/main/resources/web/logo-the-bear.jpg").as_uri()
 
+FOTO_PORTADA = (RAIZ / "imagenes/fuentes/portada-cafeteria.jpg").as_uri()
+FOTOS_MENU = [(RAIZ / f"03_Software/src/main/resources/web/fotos/{c}.jpg").as_uri() for c in ("B-03", "B-07", "A-01", "A-04")]
+
 def portada(titulo, subtitulo):
-    """Portada común: logo, título, datos del proyecto y del estudiante."""
-    return f"""<div class="portada"><img src="{LOGO}" alt="Logo The Bear">
-<h1>{titulo}</h1><p><b>{subtitulo}</b></p>
-<p>The Bear · Sistema de cafetería — versión {datos_proyecto.VERSION}</p>
-<p>Proyecto integrador · Ingeniería de Software</p><br>
-<p>Estudiante: ✍ [NOMBRE DEL ESTUDIANTE] · Matrícula: ✍ ______</p>
-<p>Grupo: ✍ ______ · Docente: ✍ ______</p>
-<p>Fecha de entrega: {datos_proyecto.FECHA_ENTREGA}</p></div>"""
+    """Portada común: foto de la cafetería con logo y título, datos del proyecto y tira de fotos del menú."""
+    tira = "".join(f'<img src="{f}" alt="">' for f in FOTOS_MENU)
+    return f"""<div class="portada">
+<div class="portada-foto" style="background-image:url('{FOTO_PORTADA}')"><div class="portada-velo">
+<img class="portada-logo" src="{LOGO}" alt="Logo The Bear">
+<div><div class="portada-marca">The Bear · Sistema de cafetería</div><h1>{titulo}</h1><div class="portada-sub">{subtitulo}</div></div>
+</div></div>
+<table class="portada-datos">
+<tr><th>Proyecto</th><td>Proyecto integrador · Ingeniería de Software</td></tr>
+<tr><th>Versión</th><td>{datos_proyecto.VERSION}</td></tr>
+<tr><th>Estudiante</th><td>✍ [NOMBRE DEL ESTUDIANTE]</td></tr>
+<tr><th>Matrícula / grupo</th><td>✍ ______ / ✍ ______</td></tr>
+<tr><th>Docente</th><td>✍ ______</td></tr>
+<tr><th>Fecha de entrega</th><td>{datos_proyecto.FECHA_ENTREGA}</td></tr>
+</table>
+<div class="portada-tira">{tira}</div>
+<div class="portada-pie">Marca y datos ficticios con fines académicos · fotos con licencia libre (ver imagenes/CREDITOS_DE_IMAGENES.md)</div>
+</div>"""
 
 ES_LISTA = re.compile(r"^\s*([-*+]|\d+\.)\s")
 
@@ -67,7 +80,27 @@ def convertir(md: pathlib.Path) -> pathlib.Path:
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
     finally:
         temporal.unlink()
+    enlaces_relativos(destino)
     return destino
+
+def enlaces_relativos(pdf):
+    """Chrome guarda los enlaces a archivos locales como file:///ruta/absoluta. Se convierten a rutas relativas al
+    PDF para que funcionen en cualquier copia del repositorio y no expongan rutas de la máquina."""
+    import os
+    from urllib.parse import unquote, urlparse
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import NameObject, TextStringObject
+    lector = PdfReader(str(pdf)); cambio = False
+    escritor = PdfWriter(clone_from=lector)
+    for pagina in escritor.pages:
+        for anotacion in pagina.get("/Annots") or []:
+            objeto = anotacion.get_object(); accion = objeto.get("/A")
+            if accion and str(accion.get("/URI", "")).startswith("file:"):
+                ruta = unquote(urlparse(str(accion["/URI"])).path)
+                accion[NameObject("/URI")] = TextStringObject(os.path.relpath(ruta, pdf.parent).replace(os.sep, "/"))
+                cambio = True
+    if cambio:
+        escritor.write(str(pdf))
 
 if __name__ == "__main__":
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""

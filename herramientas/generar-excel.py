@@ -121,7 +121,7 @@ def backlog():
     ws.cell(n + 3, 1, "Puntos terminados").font = Font(name=FUENTE, bold=True)
     ws.cell(n + 3, 5, f'=SUMIF(G2:G{n},"Terminado",E2:E{n})').font = Font(name=FUENTE, bold=True)
     ws.cell(n + 4, 1, "Avance").font = Font(name=FUENTE, bold=True)
-    c = ws.cell(n + 4, 5, f'=IF(E{n+2}=0,"N/A",E{n+3}/E{n+2})')
+    c = ws.cell(n + 4, 5, f'=IF(E{n+2}=0,"No aplica",E{n+3}/E{n+2})')
     c.font = Font(name=FUENTE, bold=True); c.number_format = "0.0%"
     nota(ws, "Los puntos son la estimación inicial del estudiante (escala de Fibonacci). Las filas amarillas (✍) se actualizan al completarlas.")
     destino = RAIZ / "01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Backlog.xlsx"
@@ -179,7 +179,7 @@ def registro():
     for cp in d.CASOS_DE_PRUEBA:
         r = d.RESULTADOS[cp[0]]
         quien = "✍ Estudiante" if r[0] == "No ejecutado" else "Ejecución local con los scripts del proyecto (apoyo de IA)"
-        res.append((cp[0], cp[2], r[1], quien, r[0], r[2], "✍ Resultado en GitHub Actions" if cp[7] not in ("Manual",) else "N/A", "✍"))
+        res.append((cp[0], cp[2], r[1], quien, r[0], r[2], "✍ Resultado en GitHub Actions" if cp[7] not in ("Manual",) else "No aplica", "✍"))
     ws = hoja(wb, "Resultados", ["Caso", "Descripción", "Fecha", "Ejecutado por", "Resultado", "Evidencia",
                                  "Ejecución en CI (GitHub Actions)", "Reejecución del estudiante (fecha y resultado)"],
               res, [8, 34, 11, 30, 13, 55, 26, 26])
@@ -219,9 +219,9 @@ def registro():
 
     # Indicadores mínimos de la tarea + complementarios: datos (numerador y denominador), fórmula, resultado e interpretación.
     R = "Requisitos!$B$2:$B$100"; E = "Requisitos!$H$2:$H$100"
-    pct = lambda fila: f'=IF(D{fila}=0,"N/A",C{fila}/D{fila})'
+    pct = lambda fila: f'=IF(D{fila}=0,"No aplica",C{fila}/D{fila})'
     def interp(fila, meta, bien, mal):
-        return (f'=IF(E{fila}="N/A","No aplica: el denominador es 0 (no hay datos que evaluar)",'
+        return (f'=IF(E{fila}="No aplica","No aplica: el denominador es 0, no hay elementos que evaluar en este indicador",'
                 f'IF(E{fila}>={meta},"{bien}","{mal}"))')
     ind = [
         ("Implementación funcional (%)", "RF implementados / RF definidos en el alcance × 100",
@@ -263,8 +263,8 @@ def registro():
             resultado = f"=C{k}"; meta_txt = 0
             interpretacion = f'=IF(E{k}=0,"Sin defectos críticos abiertos: no hay bloqueo para liberar","Hay defectos críticos abiertos: no liberar")'
         elif nombre.startswith("Densidad"):
-            resultado = f'=IF(D{k}=0,"N/A",C{k}/D{k})'; meta_txt = "—"
-            interpretacion = f'=IF(E{k}="N/A","No aplica","Defectos encontrados por cada 1000 líneas; sirve para comparar entre versiones")'
+            resultado = f'=IF(D{k}=0,"No aplica",C{k}/D{k})'; meta_txt = "—"
+            interpretacion = f'=IF(E{k}="No aplica","No aplica","Defectos encontrados por cada 1000 líneas; sirve para comparar entre versiones")'
         else:
             resultado = f"=C{k}"; meta_txt = 200 if "p95" in nombre else 3000
             interpretacion = f'=IF(E{k}<F{k},"Cumple la meta del RNF (< "&F{k}&" ms)","No cumple la meta del RNF")'
@@ -281,7 +281,7 @@ def registro():
             ws.cell(k, 3).font = Font(name=FUENTE, size=10, color="0000FF")
         ws.cell(k, 5).font = Font(name=FUENTE, size=10, bold=True)
     nota(ws, f"Valores en azul: medidos el {d.EJECUCION_LOCAL['fecha']} por RendimientoTest; LOC de producción ({LOC_PRODUCCION}) contadas sin comentarios ni líneas vacías. "
-             "Las demás celdas son fórmulas sobre las otras hojas; si un denominador es 0 el indicador muestra N/A y la interpretación lo justifica.")
+             "Las demás celdas son fórmulas sobre las otras hojas; si un denominador es 0 el indicador muestra «No aplica» y la interpretación lo justifica.")
     destino = RAIZ / "05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx"
     destino.parent.mkdir(parents=True, exist_ok=True)
     wb.save(destino)

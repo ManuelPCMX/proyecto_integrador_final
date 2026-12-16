@@ -83,6 +83,18 @@ El sistema **se entrega sin contraseñas**: antes del primer uso se asignan con 
 
 Nada marcado con ✍ debe llenarse con datos inventados.
 
+## Colaboradores
+
+¿Eres compañero de la materia y quieres aportar? Lee [CONTRIBUTING.md](CONTRIBUTING.md) y registra tu
+aportación en [Aportaciones_Recibidas.md](07_Colaboracion_Tecnica/Aportaciones_Recibidas.md).
+
+| Compañero(a) | Aportación | Enlace |
+|---|---|---|
+| _(espacio libre)_ | | |
+| _(espacio libre)_ | | |
+| _(espacio libre)_ | | |
+| _(espacio libre)_ | | |
+
 ## Regenerar documentos
 
 ```bash

@@ -76,9 +76,15 @@ ser técnica: revisión de código, pruebas, defectos, arquitectura, seguridad, 
 
 ## 3. Colaboración recibida en este repositorio
 
-| Compañero | Contribución | Enlace |
-|---|---|---|
-| ✍ | Revisión del PR `feature/datos-del-estudiante` | ✍ |
+Los compañeros registran sus aportaciones en `07_Colaboracion_Tecnica/Aportaciones_Recibidas.md`, siguiendo
+`CONTRIBUTING.md`. Copia aquí las que confirmaste:
+
+| # | Compañero(a) | Aportación | Enlace | Qué se hizo con ella |
+|---|---|---|---|---|
+| 1 | ✍ | ✍ | ✍ | ✍ |
+| 2 | ✍ | ✍ | ✍ | ✍ |
+| 3 | ✍ | ✍ | ✍ | ✍ |
+| 4 | ✍ | ✍ | ✍ | ✍ |
 
 ## 4. Reflexión
 ✍ Qué aprendiste al revisar código ajeno, qué recibiste de tus compañeros y qué cambiarías (5 a 10 líneas, en tus palabras).

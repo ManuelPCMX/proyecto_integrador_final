@@ -14,10 +14,22 @@ pre code { background: none; padding: 0; }
 img { max-width: 100%; display: block; margin: 8px auto; page-break-inside: avoid; border: 1px solid #e5e5e5; }
 img.chico { max-width: 70%; }
 blockquote { border-left: 4px solid #d9c3ad; margin: 8px 0; padding: 4px 12px; color: #4b4b4b; background: #fbf8f4; }
-.portada { text-align: center; padding-top: 3.5cm; page-break-after: always; }
-.portada img { border: none; width: 4.5cm; }
-.portada h1 { border: none; font-size: 26pt; }
-.portada p { font-size: 12pt; margin: 4px 0; }
+.portada { page-break-after: always; }
+.portada img { border: none; margin: 0; }
+.portada-foto { height: 9.5cm; border-radius: 14px; background-size: cover; background-position: center; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.portada-velo { height: 100%; box-sizing: border-box; padding: 0 1.1cm; display: flex; align-items: center; gap: .9cm;
+  background: linear-gradient(90deg, rgba(40,22,10,.94) 0%, rgba(40,22,10,.78) 60%, rgba(40,22,10,.35) 100%); color: #fff; }
+.portada-logo { width: 3.6cm; height: 3.6cm; border-radius: 50%; border: 4px solid #f3e7da !important; flex: none; }
+.portada-marca { font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; color: #f3c99a; }
+.portada h1 { border: none; color: #fff; font-size: 27pt; margin: 6px 0 4px; padding: 0; line-height: 1.1; }
+.portada-sub { font-size: 13pt; color: #f3e7da; }
+.portada-datos { width: 75%; margin: 1.1cm auto .8cm; font-size: 11pt; }
+.portada-datos th { width: 38%; }
+.portada-tira { display: flex; gap: 8px; }
+.portada-tira img { flex: 1 1 0; min-width: 0; width: calc((100% - 24px) / 4); height: 3.4cm; object-fit: cover; border-radius: 10px; }
+.portada-pie { text-align: center; font-size: 8.5pt; color: #8a7462; margin-top: .5cm; }
+h1 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .salto { page-break-after: always; }
 .toc { background: #fbf8f4; border: 1px solid #e2d6c8; padding: 6px 14px; margin-bottom: 14px; page-break-after: always; }
 .toc ul { margin: 2px 0; padding-left: 18px; }

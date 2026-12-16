@@ -25,6 +25,31 @@ El proyecto cubre el ciclo completo:
 
 ![Infografía del proyecto](../../imagenes/infografia.png)
 
+## 1.1 Mapa de documentos de apoyo
+
+Cada tema tiene su documento independiente en el repositorio; las rutas son relativas a `01_Documentacion_Tecnica/`.
+
+| Tema | Documento |
+|---|---|
+| Visión, planeación, viabilidad, cronograma y tecnologías | [02_Vision_y_Planeacion/Plan_del_Proyecto.pdf](../02_Vision_y_Planeacion/Plan_del_Proyecto.pdf) |
+| Visión y alcance | [03_Ingenieria_de_Requisitos/Vision_y_Alcance.pdf](../03_Ingenieria_de_Requisitos/Vision_y_Alcance.pdf) |
+| Elicitación, análisis y entrevistas | [Elicitacion_y_Analisis.pdf](../03_Ingenieria_de_Requisitos/Elicitacion_y_Analisis.pdf) · [Guía de entrevista](../03_Ingenieria_de_Requisitos/Entrevistas/Guia_de_Entrevista.md) |
+| SRS | [03_Ingenieria_de_Requisitos/SRS.pdf](../03_Ingenieria_de_Requisitos/SRS.pdf) |
+| Casos de uso | [03_Ingenieria_de_Requisitos/Casos_de_Uso.pdf](../03_Ingenieria_de_Requisitos/Casos_de_Uso.pdf) |
+| Backlog priorizado (historias de usuario) | [03_Ingenieria_de_Requisitos/Backlog.xlsx](../03_Ingenieria_de_Requisitos/Backlog.xlsx) |
+| Validación de requisitos | [03_Ingenieria_de_Requisitos/Validacion_de_Requisitos.pdf](../03_Ingenieria_de_Requisitos/Validacion_de_Requisitos.pdf) |
+| Matriz de trazabilidad | Hoja *Trazabilidad* de [Registro_de_Calidad.xlsx](../../05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) |
+| SDD | [04_Diseno_de_Software/SDD.pdf](../04_Diseno_de_Software/SDD.pdf) |
+| Diagramas y modelos (con fuentes) | [04_Diseno_de_Software/Catalogo_de_Diagramas.pdf](../04_Diseno_de_Software/Catalogo_de_Diagramas.pdf) |
+| Diccionario de datos | [Modelos_de_Datos/Diccionario_de_Datos.pdf](../04_Diseno_de_Software/Modelos_de_Datos/Diccionario_de_Datos.pdf) |
+| Patrones, acoplamiento, cohesión y refactorización | [05_Patrones_y_Calidad_Interna/Patrones_y_Calidad_Interna.pdf](../05_Patrones_y_Calidad_Interna/Patrones_y_Calidad_Interna.pdf) |
+| Liberación y mantenimiento | [06_Mantenimiento/Liberacion_y_Mantenimiento.pdf](../06_Mantenimiento/Liberacion_y_Mantenimiento.pdf) |
+| CI/CD, despliegue, rollback y liberación | [Diagrama_CI_CD.pdf](../../02_Gestion_CI_CD/Diagrama_CI_CD.pdf) · [Plan_de_Despliegue.pdf](../../02_Gestion_CI_CD/Plan_de_Despliegue.pdf) · [Plan_de_Rollback.pdf](../../02_Gestion_CI_CD/Plan_de_Rollback.pdf) · [Registro_de_Liberacion.pdf](../../02_Gestion_CI_CD/Registro_de_Liberacion.pdf) |
+| Manual de usuario | [Manual_de_Usuario.pdf](../../04_Manual_de_Usuario/Manual_de_Usuario.pdf) |
+| Pruebas, trazabilidad e indicadores | [Registro_de_Calidad.xlsx](../../05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) |
+| Video | [06_Video_Demostrativo](../../06_Video_Demostrativo/Guion_del_Video.md) |
+| Colaboración técnica | [Informe_de_Colaboracion.pdf](../../07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) · [Aportaciones recibidas](../../07_Colaboracion_Tecnica/Aportaciones_Recibidas.md) |
+
 ## 2. Introducción y problema
 La operación en papel causa errores de cobro de extras, pedidos fuera de orden y falta de información de ventas
 (*Visión y alcance*, §1). El objetivo es un sistema que la propia cafetería pueda instalar en su equipo de caja
