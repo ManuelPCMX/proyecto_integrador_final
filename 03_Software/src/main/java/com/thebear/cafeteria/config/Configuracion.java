@@ -32,6 +32,13 @@ public record Configuracion(String host, int puerto, Path carpetaDatos, int minu
     /**
      * Valida los valores.
      *
+     * @param host               interfaz de red donde escucha el servidor
+     * @param puerto             puerto HTTP
+     * @param carpetaDatos       carpeta de los archivos JSON de datos
+     * @param minutosSesion      minutos de inactividad antes de cerrar una sesión
+     * @param intentosMaximos    intentos fallidos de inicio de sesión antes del bloqueo
+     * @param minutosBloqueo     minutos que dura el bloqueo
+     * @param iteracionesHash    iteraciones de PBKDF2 para contraseñas
      * @throws IllegalArgumentException si algún valor está fuera de rango
      */
     public Configuracion {

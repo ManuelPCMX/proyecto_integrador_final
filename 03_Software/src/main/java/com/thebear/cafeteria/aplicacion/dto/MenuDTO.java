@@ -12,6 +12,9 @@ public record MenuDTO(List<ProductoDTO> productos, List<ExtraDTO> extras) {
 
     /**
      * Copia las listas.
+     *
+     * @param productos productos
+     * @param extras    extras para bebidas
      */
     public MenuDTO {
         productos = List.copyOf(productos);

@@ -14,6 +14,11 @@ public record Producto(String id, String nombre, Categoria categoria, long preci
     /**
      * Valida los datos del producto.
      *
+     * @param id             identificador, por ejemplo "B-01"
+     * @param nombre         nombre que ve el cliente
+     * @param categoria      bebida o alimento
+     * @param precioCentavos precio base en centavos (IVA incluido)
+     * @param disponible     si se puede vender hoy
      * @throws IllegalArgumentException si falta un dato o el precio no es positivo
      */
     public Producto {

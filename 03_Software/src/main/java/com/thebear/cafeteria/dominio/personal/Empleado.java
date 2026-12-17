@@ -15,6 +15,10 @@ public record Empleado(String usuario, String nombre, Rol rol, String hashContra
     /**
      * Valida los datos.
      *
+     * @param usuario        nombre de usuario para iniciar sesión
+     * @param nombre         nombre para mostrar
+     * @param rol            rol
+     * @param hashContrasena hash de la contraseña (nunca sale por la API)
      * @throws NullPointerException si falta algún dato
      */
     public Empleado {
