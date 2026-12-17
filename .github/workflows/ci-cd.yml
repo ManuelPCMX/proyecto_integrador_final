@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar código y pruebas (-Xlint:all -Werror)
         run: ./scripts/compilar.sh
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar
         run: ./scripts/compilar.sh
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Controles estáticos (Javadoc, secretos, arquitectura, XSS, tamaño, dependencias)
         run: ./scripts/calidad.sh
@@ -117,7 +117,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar y empaquetar (JAR + ZIP instalable + SHA256)
         run: ./scripts/compilar.sh && ./scripts/empaquetar.sh
@@ -167,7 +167,7 @@ jobs:
     environment: { name: pruebas }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Descargar el artefacto publicado en la release
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -187,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Comprobar el funcionamiento de la versión publicada
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -205,7 +205,7 @@ jobs:
     environment: { name: pruebas }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Elegir la versión
         id: version
