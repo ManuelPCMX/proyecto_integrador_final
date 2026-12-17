@@ -49,7 +49,7 @@ jobs:
       - name: Compilar código y pruebas (-Xlint:all -Werror)
         run: ./scripts/compilar.sh
       - name: Guardar clases compiladas
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: clases, path: 03_Software/build, retention-days: 5 }
 
   # --------------------------------------------------------------------- PRUEBAS
@@ -74,7 +74,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Publicar reporte de pruebas
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: reporte-pruebas, path: 03_Software/build/reportes/pruebas.txt, retention-days: 30 }
 
   # --------------------------------------------------------------------- CALIDAD Y SEGURIDAD
@@ -95,7 +95,7 @@ jobs:
           sed 's/^/- /' build/reportes/calidad.txt >> "$GITHUB_STEP_SUMMARY" || true
       - name: Publicar informe de calidad
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: informe-calidad, path: 03_Software/build/reportes, retention-days: 30 }
 
   revision-dependencias:
@@ -124,7 +124,7 @@ jobs:
       - name: Prueba de humo del JAR empaquetado
         run: ./scripts/prueba-humo.sh
       - name: Guardar artefacto liberable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: thebear-cafeteria-${{ github.sha }}
           path: |
