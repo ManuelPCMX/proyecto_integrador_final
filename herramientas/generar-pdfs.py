@@ -32,11 +32,11 @@ def portada(titulo, subtitulo):
 <div><div class="portada-marca">The Bear · Sistema de cafetería</div><h1>{titulo}</h1><div class="portada-sub">{subtitulo}</div></div>
 </div></div>
 <table class="portada-datos">
-<tr><th>Proyecto</th><td>Proyecto integrador · Ingeniería de Software</td></tr>
+<tr><th>Proyecto</th><td>Proyecto integrador</td></tr>
+<tr><th>Materia</th><td>Ingeniería de Software</td></tr>
+<tr><th>Estudiante</th><td>Evelin Cabrera Cabello</td></tr>
+<tr><th>Docente</th><td>Erick Renato Vega Cerón</td></tr>
 <tr><th>Versión</th><td>{datos_proyecto.VERSION}</td></tr>
-<tr><th>Estudiante</th><td>✍ [NOMBRE DEL ESTUDIANTE]</td></tr>
-<tr><th>Matrícula / grupo</th><td>✍ ______ / ✍ ______</td></tr>
-<tr><th>Docente</th><td>✍ ______</td></tr>
 <tr><th>Fecha de entrega</th><td>{datos_proyecto.FECHA_ENTREGA}</td></tr>
 </table>
 <div class="portada-tira">{tira}</div>

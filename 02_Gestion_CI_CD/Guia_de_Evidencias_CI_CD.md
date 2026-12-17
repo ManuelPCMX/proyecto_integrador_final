@@ -15,7 +15,7 @@ git config user.name  "Tu Nombre Completo"
 git config user.email "tu-correo@ejemplo.com"
 ```
 
-1. En `LICENSE` cambia `[NOMBRE DEL ESTUDIANTE]` por tu nombre.
+1. `LICENSE` y las portadas ya tienen tu nombre (Evelin Cabrera Cabello); solo falta tu autor en Git.
 2. Los commits existentes están firmados como "Estudiante (cambiar)". Puedes reescribir el autor:
 
 ```bash

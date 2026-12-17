@@ -14,7 +14,7 @@
 | URL de la Release | ✍ https://github.com/USUARIO/REPO/releases/tag/v1.0.0 |
 | Ejecución del pipeline | ✍ URL de la ejecución con las 7 etapas en verde |
 | Fecha | ✍ |
-| Responsable | ✍ [NOMBRE DEL ESTUDIANTE] |
+| Responsable | Evelin Cabrera Cabello |
 
 ## 2. Contenido
 Ver `Registro_de_Cambios/CHANGELOG.md`, sección 1.0.0: RF-01 a RF-13, refactorización State, cambio de

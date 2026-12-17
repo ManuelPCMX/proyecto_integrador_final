@@ -7,8 +7,8 @@
 
 | | |
 |---|---|
-| **Estudiante** | ✍ [NOMBRE DEL ESTUDIANTE] · Matrícula ✍ · Grupo ✍ |
-| **Materia / docente** | Ingeniería de Software · ✍ |
+| **Estudiante** | Evelin Cabrera Cabello |
+| **Materia / docente** | Ingeniería de Software · Erick Renato Vega Cerón |
 | **Versión** | 1.0.0 |
 | **Entrega** | 19/12/2026 |
 

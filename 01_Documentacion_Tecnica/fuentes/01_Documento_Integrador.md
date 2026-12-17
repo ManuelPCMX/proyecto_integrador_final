@@ -134,7 +134,7 @@ Se usó un asistente de IA (Claude, de Anthropic) como apoyo para:
 
 Explica también qué cambiaste respecto a lo propuesto.
 
-Las conclusiones de la §11 se redactaron con apoyo de IA a partir de lo realizado en el proyecto. El estudiante
+Las conclusiones de la §11 se redactaron con apoyo de IA a partir de lo realizado en el proyecto. La estudiante
 las revisa y ajusta para que reflejen su experiencia antes de entregar.
 
 ## 11. Conclusiones individuales
