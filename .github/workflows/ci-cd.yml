@@ -43,7 +43,7 @@ jobs:
     if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar código y pruebas (-Xlint:all -Werror)
@@ -58,7 +58,7 @@ jobs:
     needs: construccion
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar
@@ -83,7 +83,7 @@ jobs:
     needs: construccion
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Controles estáticos (Javadoc, secretos, arquitectura, XSS, tamaño, dependencias)
@@ -103,7 +103,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Requiere el "dependency graph" de GitHub (activo en repositorios públicos). En un repositorio
       # privado sin GitHub Advanced Security no está disponible; por eso el paso es informativo.
       - uses: actions/dependency-review-action@v4
@@ -116,7 +116,7 @@ jobs:
     needs: [pruebas, calidad]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Compilar y empaquetar (JAR + ZIP instalable + SHA256)
@@ -142,7 +142,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with: { name: "thebear-cafeteria-${{ github.sha }}", path: dist }
       - name: Verificar que la etiqueta coincide con la versión del código
@@ -166,7 +166,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: pruebas }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Descargar el artefacto publicado en la release
@@ -186,7 +186,7 @@ jobs:
     needs: despliegue
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Comprobar el funcionamiento de la versión publicada
@@ -204,7 +204,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: pruebas }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}" }
       - name: Elegir la versión
