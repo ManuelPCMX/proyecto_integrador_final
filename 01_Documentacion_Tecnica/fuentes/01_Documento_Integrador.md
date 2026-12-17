@@ -134,17 +134,45 @@ Se usó un asistente de IA (Claude, de Anthropic) como apoyo para:
 
 Explica también qué cambiaste respecto a lo propuesto.
 
-## 11. Conclusiones individuales (✍ las escribe el estudiante)
+Las conclusiones de la §11 se redactaron con apoyo de IA a partir de lo realizado en el proyecto. El estudiante
+las revisa y ajusta para que reflejen su experiencia antes de entregar.
 
-<div class="pendiente" markdown="1">
-Escribe 1 a 2 párrafos por punto, con tus palabras y tu experiencia real:
+## 11. Conclusiones individuales
 
-1. ¿Qué aprendiste sobre trazabilidad entre requisitos, diseño, código y pruebas?
-2. ¿Qué te enseñó la refactorización al patrón State sobre calidad interna?
-3. ¿Qué pasó cuando el pipeline bloqueó la liberación (paso 4 de la guía) y cómo lo corregiste?
-4. ¿Qué te dijo el usuario real en la validación y qué cambiarías?
-5. ¿Qué harías diferente en el siguiente proyecto? (lecciones aprendidas / retrospectiva)
-</div>
+**Trazabilidad.** Antes de este proyecto veía los requisitos, los diagramas y las pruebas como entregas separadas.
+Al armar la matriz de trazabilidad me di cuenta de que cada requisito tiene que poder seguirse hasta una clase y
+hasta una prueba que pase. Cuando eso no se cumplía, el problema casi siempre estaba en el requisito: estaba
+escrito de forma que no se podía probar. Por ejemplo, «el sistema debe ser rápido» no sirve. Lo cambié por
+«el menú responde en menos de 200 ms», y así sí pude escribir la prueba y medirlo.
+
+**Refactorización con el patrón State.** El código del pedido funcionaba, pero las reglas de cada estado estaban
+repetidas en cuatro lugares. Para agregar un estado nuevo habría tenido que tocar varias clases y era fácil que
+se me olvidara una. Al pasar esas reglas a una clase por fase, el pedido solo delega y cada regla queda en un
+lugar. Lo que más me sirvió fue tener primero las pruebas de los estados: hice el cambio sin modificarlas y,
+como siguieron pasando, supe que el comportamiento era el mismo. Ahí entendí para qué sirven las pruebas de
+regresión.
+
+**CI/CD.** El pipeline hace más que compilar: si una prueba falla, ya no se empaqueta ni se publica la versión. Lo
+comprobé con un cambio a propósito. Bajé el umbral del nivel PLATA de 300 a 250 puntos, la prueba de niveles
+falló y la etapa de empaquetado ya no se ejecutó. Al revertir el cambio todo volvió a verde. Ese ejercicio me
+enseñó que las pruebas automáticas cuidan la versión que llega al usuario.
+
+**Lo que aprendí de las entrevistas.** Entrevisté a dos compañeros, Jocelyn Lara Jiménez y José Manuel Carpio
+Peña, como clientes de cafetería, y sus respuestas cambiaron cosas del sistema:
+- Ninguno de los dos daría los tres datos que yo pedía para registrarse. Por eso el teléfono quedó opcional (cambio SC-07).
+- José comentó que una vez no le dieron bien el cambio. Es una necesidad que no había considerado, así que la
+  dejé en el backlog para una siguiente versión.
+- Su respuesta sobre el tiempo de espera me hizo ver que la pregunta estaba mal planteada: uno respondió
+  pensando en el tiempo total hasta recibir su bebida y no en el tiempo en caja.
+
+La próxima vez haré preguntas más concretas y entrevistaré antes de escribir los requisitos, no después.
+
+**Lecciones para el siguiente proyecto.**
+- Empezar con los issues y el backlog desde el primer día, no al final, para que el historial muestre el avance real.
+- Hacer las entrevistas al inicio y con personas que usarían el sistema de verdad, como alguien que atienda una caja.
+- Escribir las pruebas junto con el código. Las que ya tenía fueron las que me dejaron refactorizar sin miedo.
+- Revisar y entender todo lo que genera la IA antes de usarlo. Tengo que poder explicar cada parte del proyecto
+  y defenderla técnicamente.
 
 ## 12. Referencias
 
