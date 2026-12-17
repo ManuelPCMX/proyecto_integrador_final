@@ -175,6 +175,11 @@ public class ApiIntegracionTest {
         assertEquals(400, barista.post("/api/clientes", "{\"nombre\":\"Ana\",\"correo\":\"no-es-correo\","
                 + "\"telefono\":\"5511112222\",\"contrasena\":\"Cafe2026\"}").codigo());
         assertEquals("Luis Pérez", Json.leerObjeto(barista.get("/api/clientes?buscar=luis.perez@correo.mx").cuerpo()).get("nombre"));
+        // SC-07: el teléfono es opcional; si se escribe, se valida
+        assertEquals(201, barista.post("/api/clientes", "{\"nombre\":\"Sin Telefono\",\"correo\":\"sin.tel@correo.mx\","
+                + "\"telefono\":\"\",\"contrasena\":\"SinTel2026\"}").codigo());
+        assertEquals(400, barista.post("/api/clientes", "{\"nombre\":\"Tel Corto\",\"correo\":\"tel.corto@correo.mx\","
+                + "\"telefono\":\"55123\",\"contrasena\":\"TelCorto2026\"}").codigo());
     }
 
     /** RF-01 y seguridad: sin sesión 401, sin CSRF 403, cerrar sesión invalida la cookie. */

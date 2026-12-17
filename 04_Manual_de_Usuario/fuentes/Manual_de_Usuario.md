@@ -121,7 +121,7 @@ la pestaña indica cuántos pedidos siguen activos.
 Capture estos datos:
 - **nombre completo**, de 2 a 60 letras;
 - **correo**, que no debe estar registrado antes;
-- **teléfono**, de 10 a 13 dígitos;
+- **teléfono** (opcional), de 10 a 13 dígitos si se captura;
 - **contraseña** para la app de lealtad, que **escribe el propio cliente**: de 8 a 64 caracteres, con letras y números.
 
 Pulse **Registrar**. El cliente recibe un id **C-####** y empieza en BRONCE con 0 puntos.
@@ -173,7 +173,7 @@ Para restaurar, siga el *Plan de Rollback*.
 | Ya existe un cliente con ese correo | Correo repetido | Busque al cliente existente |
 | Solo la gerencia puede consultar los reportes de ventas | Se intentó ver el reporte sin ser gerente | Pídalo a la gerente |
 | La cantidad debe ser de 1 a 10 | Cantidad fuera de rango | Corrija la cantidad |
-| El teléfono debe tener de 10 a 13 dígitos | Teléfono incompleto | Escríbalo sin espacios |
+| El teléfono debe tener de 10 a 13 dígitos (o dejarse vacío) | Teléfono incompleto | Escríbalo completo o déjelo vacío |
 | La página no carga | El sistema no está iniciado | Abra iniciar.bat / iniciar.sh |
 
 ## 10. Créditos de las fotos

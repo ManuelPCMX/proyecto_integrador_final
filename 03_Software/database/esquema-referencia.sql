@@ -17,7 +17,7 @@ CREATE TABLE cliente (
   id               CHAR(6)      PRIMARY KEY CHECK (id LIKE 'C-____'),
   nombre           VARCHAR(80)  NOT NULL,
   correo           VARCHAR(120) NOT NULL UNIQUE,
-  telefono         VARCHAR(13)  NOT NULL,
+  telefono         VARCHAR(13),                         -- opcional (SC-07)
   hash_contrasena  VARCHAR(120) NOT NULL,
   puntos           INTEGER      NOT NULL DEFAULT 0 CHECK (puntos >= 0)
 );

@@ -110,6 +110,9 @@ def backlog():
         ("T-08", "4 contribuciones a repositorios de 2 compañeros", "—", "Must", 3, "Iteración 2", "✍ Pendiente", "Informe de colaboración"),
         ("T-09", "respaldar.bat / restaurar.bat para Windows", "RNF-11", "Could", 1, "Versión 1.0.1", "Por hacer", "M-04"),
         ("T-10", "Registrar empleado que atendió el pedido", "DC-01", "Could", 3, "Versión 1.1.0", "Por hacer", "DC-01 cerrado"),
+        ("T-11", "Calcular el cambio en efectivo al cobrar (entrevista H-02)", "Nuevo (fuera de alcance 1.0.0)", "Could", 3, "Versión 1.1.0", "Por hacer", "Monto recibido − total = cambio, con validación"),
+        ("T-12", "Promociones de descuento por producto (entrevista H-04)", "RF-05 (extensión)", "Could", 5, "Versión 1.2.0", "Por hacer", "Descuento configurable para un producto, compatible con el nivel"),
+        ("T-13", "Teléfono opcional en el registro de clientes (entrevista H-05, SC-07)", "RF-08", "Must", 1, "Iteración 2", "Terminado", "Prueba de integración: registro sin teléfono 201; teléfono corto 400"),
     ]
     ws = hoja(wb, "Backlog", ["ID", "Historia / tarea", "Requisito", "Prioridad (MoSCoW)", "Puntos (estimación)",
                                "Iteración", "Estado", "Criterio de aceptación / evidencia"],

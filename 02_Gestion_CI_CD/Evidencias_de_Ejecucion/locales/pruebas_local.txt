@@ -1,7 +1,7 @@
-Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35693 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34631 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
 Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
 JUnit version 4.13.2
-........................2026-12-15 20:44:34 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
+........................2026-12-16 18:47:06 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
 java.lang.IllegalStateException: Fallo simulado
 	at com.thebear.cafeteria.dominio.ReportesYObservadoresTest.lambda$correoSimuladoYTolerancia$0(ReportesYObservadoresTest.java:98)
 	at com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos.publicar(PublicadorPedidos.java:45)
@@ -40,7 +40,7 @@ java.lang.IllegalStateException: Fallo simulado
 	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:77)
 	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
 
-2026-12-15 20:44:34 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
+2026-12-16 18:47:06 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
 java.lang.IllegalStateException: Fallo simulado
 	at com.thebear.cafeteria.dominio.ReportesYObservadoresTest.lambda$correoSimuladoYTolerancia$0(ReportesYObservadoresTest.java:98)
 	at com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos.publicar(PublicadorPedidos.java:45)
@@ -79,40 +79,40 @@ java.lang.IllegalStateException: Fallo simulado
 	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:77)
 	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
 
-..2026-12-15 20:44:35 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Barista (BARISTA)
-2026-12-15 20:44:35 WARNING thebear.auditoria: Reporte de ventas DENEGADO a null
-2026-12-15 20:44:35 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Gerente (GERENTE)
-.2026-12-15 20:44:35 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:35 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:36 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:36 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:36 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 20:44:37 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Ana Torres (BARISTA)
-2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: marta.gerente
-2026-12-15 20:44:37 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Marta Ríos (GERENTE)
-.2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 20:44:37 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 20:44:37 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario ana.barista no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena ana.barista
-2026-12-15 20:44:37 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario marta.gerente no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena marta.gerente
+..2026-12-16 18:47:06 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Barista (BARISTA)
+2026-12-16 18:47:06 WARNING thebear.auditoria: Reporte de ventas DENEGADO a null
+2026-12-16 18:47:06 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Gerente (GERENTE)
+.2026-12-16 18:47:07 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:07 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:07 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:08 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:08 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:08 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Ana Torres (BARISTA)
+2026-12-16 18:47:08 INFO thebear.auditoria: Inicio de sesión: marta.gerente
+2026-12-16 18:47:08 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Marta Ríos (GERENTE)
+.2026-12-16 18:47:08 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:09 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:09 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:09 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:09 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:09 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario ana.barista no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena ana.barista
+2026-12-16 18:47:09 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario marta.gerente no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena marta.gerente
 [RNF] arranque=3 ms; GET /api/menu p95=48 ms (100 peticiones)
-......2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
-2026-12-15 20:44:42 INFO thebear.auditoria: Inicio de sesión: ana.barista
-..2026-12-15 20:44:42 INFO thebear.auditoria: Inicio de sesión: marta.gerente
-2026-12-15 20:44:42 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: nadie
-.2026-12-15 20:44:42 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+......2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
+2026-12-16 18:47:14 INFO thebear.auditoria: Inicio de sesión: ana.barista
+..2026-12-16 18:47:14 INFO thebear.auditoria: Inicio de sesión: marta.gerente
+2026-12-16 18:47:14 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: nadie
+.2026-12-16 18:47:14 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
 ........
-Time: 7.709
+Time: 7.999
 
 OK (53 tests)
 

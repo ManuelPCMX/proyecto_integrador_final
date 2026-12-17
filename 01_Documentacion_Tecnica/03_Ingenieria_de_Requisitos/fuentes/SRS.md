@@ -97,4 +97,4 @@ Ver *Modelos de datos* y el *Diccionario de datos* (carpeta 04_Diseno_de_Softwar
 
 ## 7. Verificación
 Cada requisito se verifica con al menos una prueba (ver trazabilidad en el *Registro de Calidad*, hoja
-*Trazabilidad*). Resultado de la ejecución local del 15/12/2026: ver *Registro de Calidad*, hoja *Resultados*.
+*Trazabilidad*). Resultado de la ejecución local del 16/12/2026: ver *Registro de Calidad*, hoja *Resultados*.

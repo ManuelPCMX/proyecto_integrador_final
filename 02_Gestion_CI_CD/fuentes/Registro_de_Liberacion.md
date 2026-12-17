@@ -31,7 +31,7 @@ contraseñas y pipeline CI/CD.
 
 ## 4. Calidad verificada antes de liberar
 
-| Verificación | Resultado local (15/12/2026) | Resultado en GitHub Actions |
+| Verificación | Resultado local (16/12/2026) | Resultado en GitHub Actions |
 |---|---|---|
 | Compilación sin advertencias | OK | ✍ |
 | Pruebas automatizadas | 53/53 en verde | ✍ |

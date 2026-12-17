@@ -14,7 +14,7 @@
 | Código | `03_Software/` · rama `main` · etiqueta `v1.0.0` ✍ |
 | Artefactos | JAR, ZIP instalable y SHA256SUMS en la Release de GitHub ✍ |
 | Requisitos cubiertos | RF-01 a RF-13 y RNF-01 a RNF-11 (RNF-10 pendiente de prueba con usuario) |
-| Pruebas | 53 automatizadas en verde (15/12/2026) + recorrido de interfaz + simulacro de reversión |
+| Pruebas | 53 automatizadas en verde (16/12/2026) + recorrido de interfaz + simulacro de reversión |
 
 ## 2. Documentos de liberación
 
@@ -37,7 +37,7 @@ Criterios de aceptación de la versión:
 
 | Criterio | Evidencia | Cumple |
 |---|---|---|
-| 1. RF *Must* verificados | Registro de Calidad, hojas *Trazabilidad* y *Resultados* | Sí (local, 15/12/2026) |
+| 1. RF *Must* verificados | Registro de Calidad, hojas *Trazabilidad* y *Resultados* | Sí (local, 16/12/2026) |
 | 2. Sin defectos críticos/altos abiertos | Hoja *Defectos*: DEF-01 corregido | Sí |
 | 3. Pipeline y Release | Capturas 09 y 10 | ✍ |
 | 4. Respaldo y reversión | Simulacro local OK; reversión en Actions ✍ | Parcial ✍ |

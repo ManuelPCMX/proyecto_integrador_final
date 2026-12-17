@@ -222,8 +222,9 @@ public final class CafeteriaFachada {
             throw new DatosInvalidosException("El correo no es válido");
         }
         String telefono = texto(solicitud.telefono()).replaceAll("[\\s()-]", "");
-        if (!telefono.matches("\\+?\\d{10,13}")) {
-            throw new DatosInvalidosException("El teléfono debe tener de 10 a 13 dígitos");
+        // Opcional desde la validación con usuarios (SC-07): si se captura, debe ser válido.
+        if (!telefono.isEmpty() && !telefono.matches("\\+?\\d{10,13}")) {
+            throw new DatosInvalidosException("El teléfono debe tener de 10 a 13 dígitos (o dejarse vacío)");
         }
         try {
             ServicioContrasenas.validarPolitica(solicitud.contrasena());

@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Fotos de los 12 productos en la Caja y en el cuadro de extras, con página de créditos de licencias.
 
 ### Cambiado
+- El teléfono del cliente es opcional (SC-07), según las entrevistas con usuarios del 16/12/2026.
 - El ciclo de vida del pedido usa el patrón State (`FaseDelPedido`) en lugar de `switch` repetidos.
 
 ### Seguridad

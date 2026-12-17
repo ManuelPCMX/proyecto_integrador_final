@@ -1,7 +1,7 @@
-=== Fallo controlado DEF-01 · 2026-12-15 19:01:56 · cambio: PLATA(300, 5) → PLATA(250, 5) ===
+=== Fallo controlado DEF-01 · 2026-12-16 18:47:29 · cambio: PLATA(300, 5) → PLATA(250, 5) ===
 === Ejecutando pruebas JUnit ===
 JUnit version 4.13.2
-......................E..2026-12-15 19:01:57 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
+......................E..2026-12-16 18:47:30 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
 java.lang.IllegalStateException: Fallo simulado
 	at com.thebear.cafeteria.dominio.ReportesYObservadoresTest.lambda$correoSimuladoYTolerancia$0(ReportesYObservadoresTest.java:98)
 	at com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos.publicar(PublicadorPedidos.java:45)
@@ -40,7 +40,7 @@ java.lang.IllegalStateException: Fallo simulado
 	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:77)
 	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
 
-2026-12-15 19:01:57 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
+2026-12-16 18:47:30 WARNING com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos: Un oyente falló al procesar el pedido P-0009
 java.lang.IllegalStateException: Fallo simulado
 	at com.thebear.cafeteria.dominio.ReportesYObservadoresTest.lambda$correoSimuladoYTolerancia$0(ReportesYObservadoresTest.java:98)
 	at com.thebear.cafeteria.dominio.pedidos.PublicadorPedidos.publicar(PublicadorPedidos.java:45)
@@ -79,40 +79,40 @@ java.lang.IllegalStateException: Fallo simulado
 	at org.junit.runner.JUnitCore.runMain(JUnitCore.java:77)
 	at org.junit.runner.JUnitCore.main(JUnitCore.java:36)
 
-..2026-12-15 19:01:57 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Barista (BARISTA)
-2026-12-15 19:01:57 WARNING thebear.auditoria: Reporte de ventas DENEGADO a null
-2026-12-15 19:01:57 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Gerente (GERENTE)
-.2026-12-15 19:01:57 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:58 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:58 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:58 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 19:01:59 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Ana Torres (BARISTA)
-2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: marta.gerente
-2026-12-15 19:01:59 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Marta Ríos (GERENTE)
-.2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 19:01:59 INFO thebear.auditoria: Inicio de sesión: ana.barista
-.2026-12-15 19:01:59 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario ana.barista no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena ana.barista
-2026-12-15 19:01:59 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario marta.gerente no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena marta.gerente
-[RNF] arranque=6 ms; GET /api/menu p95=48 ms (100 peticiones)
-......2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
-2026-12-15 19:02:04 INFO thebear.auditoria: Inicio de sesión: ana.barista
-..2026-12-15 19:02:04 INFO thebear.auditoria: Inicio de sesión: marta.gerente
-2026-12-15 19:02:04 INFO thebear.auditoria: Inicio de sesión: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
-2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: nadie
-.2026-12-15 19:02:04 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+..2026-12-16 18:47:30 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Barista (BARISTA)
+2026-12-16 18:47:30 WARNING thebear.auditoria: Reporte de ventas DENEGADO a null
+2026-12-16 18:47:30 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Gerente (GERENTE)
+.2026-12-16 18:47:30 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:31 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:31 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:32 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:32 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:32 WARNING thebear.auditoria: Reporte de ventas DENEGADO a Ana Torres (BARISTA)
+2026-12-16 18:47:32 INFO thebear.auditoria: Inicio de sesión: marta.gerente
+2026-12-16 18:47:32 INFO thebear.auditoria: Reporte de ventas del 2026-12-15 consultado por Marta Ríos (GERENTE)
+.2026-12-16 18:47:32 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:32 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:33 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:33 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:33 INFO thebear.auditoria: Inicio de sesión: ana.barista
+.2026-12-16 18:47:33 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario ana.barista no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena ana.barista
+2026-12-16 18:47:33 WARNING com.thebear.cafeteria.SistemaCafeteria: El usuario marta.gerente no tiene contraseña y no podrá entrar. Asígnela con: --cambiar-contrasena marta.gerente
+[RNF] arranque=8 ms; GET /api/menu p95=48 ms (100 peticiones)
+......2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Intento de acceso a cuenta bloqueada: ana.barista
+2026-12-16 18:47:38 INFO thebear.auditoria: Inicio de sesión: ana.barista
+..2026-12-16 18:47:38 INFO thebear.auditoria: Inicio de sesión: marta.gerente
+2026-12-16 18:47:38 INFO thebear.auditoria: Inicio de sesión: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
+2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: nadie
+.2026-12-16 18:47:38 WARNING thebear.auditoria: Inicio de sesión fallido: ana.barista
 ........
-Time: 7.442
+Time: 7.969
 There was 1 failure:
 1) nivelesEnSusLimites(com.thebear.cafeteria.dominio.LealtadTest)
 java.lang.AssertionError: expected:<BRONCE> but was:<PLATA>

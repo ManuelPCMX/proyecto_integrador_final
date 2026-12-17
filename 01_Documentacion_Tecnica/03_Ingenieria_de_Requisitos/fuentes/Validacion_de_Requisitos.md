@@ -13,7 +13,7 @@ liberar la versión 1.0.0, y registrar qué parte se validó con usuarios y qué
 | Revisión con lista de verificación | El estudiante revisó cada RF/RNF con la lista de §3 | Ver §3 |
 | Prototipado | Recorrido completo de la interfaz (12 pantallas) con navegador automatizado, 15/12/2026 | Flujos de CU-01 a CU-10 funcionan (CP-20) |
 | Generación de casos de prueba | Cada requisito tiene ≥ 1 caso de prueba ejecutable; si no se puede escribir la prueba, el requisito no es verificable | 13/13 RF y 10/11 RNF con prueba automatizada ejecutada |
-| Validación con usuario real | **Pendiente** ✍: cuestionario (Elicitación, Anexo A) y prueba de usabilidad CP-21 | Sin resultados todavía |
+| Validación con usuarios reales | Entrevistas a 2 compañeros como clientes (16/12/2026, Elicitación Anexo A). Prueba de usabilidad CP-21 **pendiente** ✍ | 4 requisitos confirmados (RF-03, RF-05, RF-10, RNF-01), 1 cambio (SC-07: teléfono opcional), 2 ideas para el backlog (T-11, T-12) |
 
 ## 3. Lista de verificación de calidad de requisitos
 
@@ -34,6 +34,10 @@ liberar la versión 1.0.0, y registrar qué parte se validó con usuarios y qué
 | V-01 | El criterio de RF-06 no decía qué pasa al cancelar un pedido listo | Se agregó «responde 409 con mensaje» |
 | V-02 | Las contraseñas del personal no tenían forma segura de asignarse y no deben publicarse | Cambios SC-02 (`--cambiar-contrasena`) y SC-05 (semilla sin contraseñas) |
 | V-03 | RNF-10 (usabilidad) no puede validarse sin una persona real | Se deja como pendiente y se registra el riesgo R-05 |
+| V-04 | Jocelyn Lara Jiménez y José Manuel Carpio Peña no darían los tres datos que pedía RF-08 | SC-07: teléfono opcional; RF-08 actualizado; prueba de integración agregada |
+| V-05 | José Manuel Carpio Peña reporta errores al dar el cambio | Fuera del alcance 1.0.0; backlog T-11 |
+| V-06 | Ambos prefieren descuento en un producto concreto | Backlog T-12; el descuento por nivel se mantiene |
+| V-07 | Las respuestas sobre tiempo de espera fueron ambiguas | Se aclarará la pregunta en la próxima entrevista; RNF-10 sin cambios |
 
 ## 5. Acta de validación
 
@@ -47,4 +51,5 @@ liberar la versión 1.0.0, y registrar qué parte se validó con usuarios y qué
 <tr><td>Docente (revisión)</td><td></td><td></td><td></td></tr>
 </table>
 
-Requisitos validados por el usuario: ✍ ________ · Observaciones del usuario: ✍ ________
+Requisitos confirmados por las entrevistas del 16/12/2026: RF-03, RF-05, RF-10 y RNF-01 (ver V-04 a V-07).
+El acta de arriba se firma cuando se haga la sesión de validación con un usuario que opere el sistema (CP-21).

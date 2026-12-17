@@ -74,7 +74,7 @@ El sistema **se entrega sin contraseñas**: antes del primer uso se asignan con 
 
 ## Estado honesto de las evidencias
 
-| Hecho y verificado (15/12/2026) | Pendiente del estudiante (✍) |
+| Hecho y verificado (16/12/2026) | Pendiente del estudiante (✍) |
 |---|---|
 | Código, 53 pruebas en verde, 6/6 controles de calidad | Subir a GitHub y ejecutar el pipeline (Guía de evidencias) |
 | Paquete, prueba de humo, simulacro de respaldo y reversión | Issues, PR revisado, ejecución fallida y corregida, release v1.0.0, rollback en Actions |

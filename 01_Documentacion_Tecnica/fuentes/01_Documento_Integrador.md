@@ -57,7 +57,7 @@ sin internet ni licencias, con calidad verificable.
 
 ## 3. Objetivos
 
-| Objetivo | Indicador | Resultado (15/12/2026) |
+| Objetivo | Indicador | Resultado (16/12/2026) |
 |---|---|---|
 | Producto funcional y reproducible | Compila desde cero con scripts; paquete ZIP instalable | Logrado |
 | Requisitos verificados | % de requisitos cubiertos por una prueba que pasó | 23 de 24 (95.8 %); RNF-10 pendiente con usuario |
@@ -72,9 +72,9 @@ sin internet ni licencias, con calidad verificable.
 Ver *02_Vision_y_Planeacion/Plan_del_Proyecto.pdf*.
 
 ## 5. Ingeniería de requisitos
-- **Elicitación:** análisis documental de los casos de uso CU-04 a CU-17 de la materia y personas **simuladas**, declaradas como tales. No se inventaron entrevistas; el cuestionario para un usuario real se incluye como anexo.
+- **Elicitación:** análisis documental de los casos de uso CU-04 a CU-17 de la materia, personas **simuladas** (declaradas como tales) y **entrevistas reales** a dos compañeros como clientes (16/12/2026). Las entrevistas confirmaron 4 requisitos y produjeron el cambio SC-07 (teléfono opcional) y dos ideas para el backlog.
 - **Especificación:** 13 requisitos funcionales y 11 no funcionales medibles, con ID, origen, prioridad, criterio de aceptación y estado (*SRS.pdf*), y 11 casos de uso (*Casos_de_Uso.pdf*).
-- **Validación:** lista de verificación, prototipo y casos de prueba. La validación con usuario queda pendiente y se registra como riesgo R-05.
+- **Validación:** lista de verificación, prototipo, casos de prueba y entrevistas. La prueba de usabilidad con un usuario que opere la caja (CP-21) queda pendiente y se registra como riesgo R-05.
 
 ## 6. Diseño
 - Monolito modular en capas: un servidor HTTP del JDK, una SPA sin bibliotecas y persistencia en JSON con escritura atómica.

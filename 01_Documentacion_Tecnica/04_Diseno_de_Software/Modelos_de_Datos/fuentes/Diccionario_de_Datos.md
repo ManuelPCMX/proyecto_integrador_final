@@ -48,7 +48,7 @@ Las columnas «Columna lógica» indican el nombre en el modelo relacional de re
 | id | cliente.id (PK) | texto | Sí | `C-####` consecutivo | C-0001 |
 | nombre | cliente.nombre | texto | Sí | 2 a 60 letras (espacios normalizados) | Laura Gómez |
 | correo | cliente.correo (UK) | texto | Sí | Formato de correo; único (sin distinguir mayúsculas) | laura.gomez@correo.mx |
-| telefono | cliente.telefono | texto | Sí | 10 a 13 dígitos; dato personal, no se devuelve en la API | 5512345678 |
+| telefono | cliente.telefono | texto | No | Vacío o 10 a 13 dígitos (opcional desde SC-07); dato personal, no se devuelve en la API | 5512345678 |
 | hashContrasena | cliente.hash_contrasena | texto | Sí | PBKDF2 como en empleados | pbkdf2$… |
 | puntos | cliente.puntos | entero | Sí | ≥ 0; nivel derivado: < 300 BRONCE, ≥ 300 PLATA, ≥ 1000 ORO | 1240 |
 

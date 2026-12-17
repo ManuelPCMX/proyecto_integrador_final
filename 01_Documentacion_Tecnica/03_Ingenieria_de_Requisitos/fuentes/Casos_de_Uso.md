@@ -168,14 +168,14 @@ Diagrama general (detalles y relaciones «include»/«extend» en *Diagramas UML
 
 **Flujo principal**
 
-1. El barista abre Clientes y captura nombre, correo, teléfono y una contraseña que elige el cliente.
+1. El barista abre Clientes y captura nombre, correo, teléfono (opcional) y una contraseña que elige el cliente.
 2. El sistema valida, guarda el hash de la contraseña y asigna id C-####.
 3. Muestra el perfil sin datos sensibles.
 
 **Flujos alternos y excepciones**
 
 - 2a. Correo ya registrado: 409.
-- 2b. Teléfono o contraseña inválidos: 400 indicando el campo.
+- 2b. Teléfono escrito pero inválido, o contraseña inválida: 400 indicando el campo. Si el teléfono se deja vacío, se acepta.
 
 ## CU-09 · Consultar perfil y puntos
 

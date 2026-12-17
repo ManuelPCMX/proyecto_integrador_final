@@ -11,7 +11,7 @@ VERSION = "1.0.0"
 FECHA_ENTREGA = "19/12/2026"
 
 EJECUCION_LOCAL = {
-    "fecha": "15/12/2026",
+    "fecha": "16/12/2026",
     "entorno": "Linux, OpenJDK 21 (compilando para Java 17), scripts de 03_Software/scripts",
     "reporte": "02_Gestion_CI_CD/Evidencias_de_Ejecucion/locales/pruebas_local.txt",
     "total": 53,
@@ -62,9 +62,9 @@ REQUISITOS_FUNCIONALES = [
      "Al marcar LISTO el pedido P-0001 aparece 'HH:mm · Pedido P-0001 listo para <nombre>' en Avisos; otros cambios no generan aviso.",
      "CU-07", "ReportesYObservadoresTest.pantallaAvisaSoloAlEstarListo; correoSimuladoYTolerancia"),
     ("RF-08", "Registrar cliente de lealtad",
-     "Registrar nombre, correo único, teléfono (10 a 13 dígitos) y contraseña con política; se asigna id C-####.",
-     ORIGEN_DOC + " CU-09 Business Delegate; persona simulada Laura", "Must",
-     "Datos válidos crean el cliente con 0 puntos (BRONCE); correo repetido da 409; teléfono o contraseña inválidos dan 400 con el campo indicado.",
+     "Registrar nombre, correo único, teléfono opcional (10 a 13 dígitos si se captura) y contraseña con política; se asigna id C-####.",
+     ORIGEN_DOC + " CU-09 Business Delegate; entrevistas reales 16/12/2026 (teléfono opcional, SC-07)", "Must",
+     "Datos válidos crean el cliente con 0 puntos (BRONCE), con o sin teléfono; correo repetido da 409; teléfono escrito pero inválido o contraseña inválida dan 400 con el campo indicado.",
      "CU-08", "ApiIntegracionTest.registroDeClienteSinDatosSensibles; LealtadTest.politicaDeContrasenas"),
     ("RF-09", "Consultar perfil del cliente",
      "Buscar un cliente por id o correo y ver nombre, nivel, puntos, puntos para el siguiente nivel y correo enmascarado.",
@@ -147,7 +147,7 @@ CASOS_DE_PRUEBA = [
     ("CP-11", "RF-06", "Reglas de cancelación por API", "Sesión de barista", "Cancelar en RECIBIDO; cancelar un pedido LISTO", "200 y luego 409 con mensaje", "Integración", "ApiIntegracionTest.reglasDeCancelacion"),
     ("CP-12", "RF-04…RF-07, RF-10", "Flujo completo de pedido con cliente ORO", "Sesión de barista", "Registrar, avanzar hasta ENTREGADO, consultar avisos y perfil", "Aviso de listo, 18 puntos sumados", "Integración (extremo a extremo de API)", "ApiIntegracionTest.flujoCompletoDePedido"),
     ("CP-13", "RF-07", "Aviso solo al estar listo", "—", "Cambiar a EN_PREPARACION, LISTO y ENTREGADO", "Un solo aviso (LISTO)", "Unitaria", "ReportesYObservadoresTest.pantallaAvisaSoloAlEstarListo"),
-    ("CP-14", "RF-08 / RF-09 / RNF-05", "Registro de cliente sin datos sensibles", "Sesión de barista", "POST /api/clientes válido, repetido e inválido", "201 sin hash ni teléfono; 409; 400", "Integración", "ApiIntegracionTest.registroDeClienteSinDatosSensibles"),
+    ("CP-14", "RF-08 / RF-09 / RNF-05", "Registro de cliente sin datos sensibles", "Sesión de barista", "POST /api/clientes válido, repetido, inválido, sin teléfono y con teléfono corto", "201 sin hash ni teléfono; 409; 400; 201 sin teléfono; 400 con teléfono corto", "Integración", "ApiIntegracionTest.registroDeClienteSinDatosSensibles"),
     ("CP-15", "RF-11", "Reporte protegido por rol", "Sesiones de barista y gerente", "GET /api/reportes/ventas-hoy con cada rol", "403 barista; 200 gerente con totales de lo entregado", "Integración", "ApiIntegracionTest.reportesSoloParaGerencia"),
     ("CP-16", "RF-12 / RNF-11", "Persistencia y archivo dañado", "Carpeta temporal", "Guardar, recrear repositorios; dañar un JSON", "Datos recuperados; error claro sin perder el archivo", "Integración", "PersistenciaTest.pedidosSobrevivenAlReinicio; escrituraSeguraYArchivoDanado"),
     ("CP-17", "RNF-03 / RNF-04", "Bloqueo y expiración de sesión", "Reloj ajustable", "5 fallos; esperar 5 min; 30 min sin actividad", "429 y desbloqueo; sesión expirada", "Unitaria (reloj simulado)", "SeguridadTest.bloqueaTrasCincoFallos; sesionesExpiranPorInactividad"),
@@ -176,7 +176,7 @@ RESULTADOS["CP-22"] = ("Pasó", _E["fecha"], "02_Gestion_CI_CD/Evidencias_de_Eje
 # Defectos reales encontrados durante el desarrollo: (id, título, severidad, requisito, detectado en, estado, corrección, prueba posterior)
 DEFECTOS = [
     ("DEF-01", "Bajar el umbral de PLATA a 250 rompe la regla de niveles (fallo controlado del pipeline)", "Alta", "RF-05",
-     "Prueba LealtadTest.nivelesEnSusLimites (local 15/12/2026; ✍ en GitHub Actions)", "Corregido (revertido)",
+     "Prueba LealtadTest.nivelesEnSusLimites (local 16/12/2026; ✍ en GitHub Actions)", "Corregido (revertido)",
      "git revert del cambio; pipeline en verde. Ver Guía de evidencias, pasos 4 y 5.",
      "LealtadTest.nivelesEnSusLimites vuelve a pasar (53/53)"),
     ("DEF-02", "El control de XSS de calidad.sh marcaba 'innerHTML' dentro de un comentario (falso positivo)", "Baja", "RNF-08",
@@ -200,6 +200,7 @@ CAMBIOS = [
     ("SC-01", "Refactorizar el ciclo de vida del pedido con el patrón State", "Reglas de estado duplicadas en 3 lugares", "Dominio y mapeador; sin cambio visible", "Aprobado e integrado", "776189f / merge 52e7ca5"),
     ("SC-02", "Cambiar contraseñas del personal por línea de comandos", "Asignar contraseñas sin editar archivos ni publicarlas", "Aplicación y persistencia de empleados", "Aprobado e integrado", "c2b3132"),
     ("SC-05", "Entregar la semilla sin contraseñas del personal", "La tarea prohíbe publicar contraseñas (riesgo R-02)", "Semilla, autenticación, pruebas, manual y scripts", "Aprobado e integrado", "55482b1"),
+    ("SC-07", "Teléfono del cliente opcional al registrarse", "Entrevistas del 16/12/2026: ningún entrevistado daría los tres datos (H-05)", "Fachada (validación), formulario, esquema SQL, manual y pruebas", "Aprobado e integrado", "✍ commit «Teléfono opcional…»"),
     ("SC-06", "Fotos de productos en el menú, página de créditos, banner e infografía", "Facilitar reconocer los productos en caja (RNF-10) y presentar el proyecto", "Interfaz web, servidor de estáticos (lista blanca), manual y documentos", "Aprobado e integrado", "d53e865"),
     ("SC-03", "Pipeline CI/CD con liberación, despliegue y reversión", "Liberar de forma repetible y bloquear defectos", "Repositorio (.github)", "Aprobado e integrado", "7aca856"),
     ("SC-04", "Corregir codificación de la consola en los lanzadores", "DEF-03", "Scripts de instalación", "Aprobado e integrado", "06d8598"),
@@ -208,15 +209,15 @@ CAMBIOS = [
 # (id, riesgo, probabilidad, impacto, mitigación, estado, verificación de la mitigación)
 RIESGOS = [
     ("R-01", "Pérdida o corrupción de los archivos de datos", "Media", "Alto", "Escritura atómica, respaldo diario con respaldar.sh, restauración probada", "Abierto (mitigado)",
-     "PersistenciaTest.escrituraSeguraYArchivoDanado; simulacro de respaldo y restauración (CP-22) OK 15/12/2026"),
+     "PersistenciaTest.escrituraSeguraYArchivoDanado; simulacro de respaldo y restauración (CP-22) OK 16/12/2026"),
     ("R-02", "Contraseñas conocidas o publicadas permiten entrar al sistema", "Alta", "Alto", "Semilla sin contraseñas; aviso al arrancar; asignación con --cambiar-contrasena; hash PBKDF2", "Cerrado",
      "CP-26 (SeguridadTest.sinContrasenaAsignadaNadieEntra) OK; búsqueda en el repositorio sin contraseñas utilizables"),
     ("R-03", "Una liberación con defectos llega a la caja", "Media", "Alto", "Pipeline bloquea si fallan pruebas o calidad; reversión manual probada; SHA-256", "Abierto (mitigado)",
      "Fallo controlado DEF-01 reproducido localmente (53 pruebas, 1 falla); ✍ captura de la ejecución bloqueada en GitHub"),
     ("R-04", "El equipo de caja no tiene Java 17", "Media", "Medio", "Requisito en el Plan de Despliegue; verificación previa java -version", "Abierto",
      "Lista de verificación previa del Plan de Despliegue; pipeline instala desde el ZIP en un equipo limpio con Java 17"),
-    ("R-05", "Requisitos validados solo con personas simuladas", "Alta", "Medio", "Entrevistas reales con compañeros (guía de entrevista) y prueba CP-21", "Abierto",
-     "✍ Registro de entrevistas y acta de validación firmados con respuestas reales"),
+    ("R-05", "Requisitos validados solo con personas simuladas", "Media", "Medio", "Entrevistas reales con compañeros (guía de entrevista) y prueba CP-21", "Abierto (mitigado)",
+     "2 entrevistas reales el 16/12/2026 (Elicitación, Anexo A): 4 requisitos confirmados y cambio SC-07; ✍ falta la prueba de usabilidad CP-21"),
     ("R-06", "Retraso por la carga de otras materias antes del 19/12/2026", "Media", "Medio", "Cronograma con holgura; evidencias de GitHub en los primeros días", "Abierto",
      "✍ Avance del backlog (hoja Backlog, % de puntos terminados)"),
 ]

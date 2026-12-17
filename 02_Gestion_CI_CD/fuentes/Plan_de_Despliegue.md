@@ -59,7 +59,7 @@ Instalación de **The Bear 1.0.0** en el equipo de caja de una sucursal (entorno
   - Windows: copiar la carpeta `datos` a `respaldos\datos-FECHA` (el script `.bat` está pendiente; ver mantenimiento M-04).
 - **Retención:** 30 días; una copia semanal fuera del equipo (memoria USB).
 - **Restaurar:** `./restaurar.sh respaldos/datos-FECHA.tar.gz datos`. Los datos reemplazados se conservan como `datos.antes-de-restaurar-FECHA`.
-- **Probado:** simulacro del 15/12/2026 (`Evidencias_de_Ejecucion/locales/simulacro_respaldo_y_reversion.txt`).
+- **Probado:** simulacro del 16/12/2026 (`Evidencias_de_Ejecucion/locales/simulacro_respaldo_y_reversion.txt`).
 
 ## 7. Despliegue automático al entorno de pruebas
 Al publicar una etiqueta `vX.Y.Z`, las etapas 5 a 7 del pipeline liberan la versión, la instalan desde el ZIP
