@@ -106,7 +106,7 @@ jobs:
       - uses: actions/checkout@v4
       # Requiere el "dependency graph" de GitHub (activo en repositorios públicos). En un repositorio
       # privado sin GitHub Advanced Security no está disponible; por eso el paso es informativo.
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         continue-on-error: true
         with: { fail-on-severity: high }
 
